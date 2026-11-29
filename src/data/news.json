@@ -1,52 +1,61 @@
 {
-  "generatedAt": "2026-11-29T11:36:26.201Z",
+  "generatedAt": "2026-11-29T20:00:28.713Z",
   "items": [
     {
       "id": 1,
-      "title": "fix(agents): keep Gemini tool reads from failing the prompt-history c…",
-      "link": "https://github.com/openclaw/openclaw/commit/e9380efe7f42a1f8dba7df62fad342f6cb017be7",
-      "publishedAt": "2026-11-29T11:35:33Z",
-      "summary": "fix(agents): keep Gemini tool reads from failing the prompt-history check (#208191) Carry transient runtime-context metadata through tool-call ID normalization so Gemini can receive tool results on the next request. Compare the remaining message fingerprints in order so an edit on the same continuation still raises historyRewrite. Co-authored-by: daniel-lxs OpenClaw-Publication: 0b3ac47f-dd74-411c-bcb2-541c78687e57 OpenClaw-Publication: 7e6eff48-f90a-49b0-9d02-e213127c5c4c",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(agents): keep Gemini tool reads from failing the prompt-history c…",
-      "summaryZh": "重點：修正(agents): keep Gemini tool reads from failing the prompt-history check (#208191) Carry transient runtime-context metad..."
+      "title": "國際SASE廠商持續布局臺灣，Fortinet在臺自建資料中心正式啟用",
+      "link": "https://www.ithome.com.tw/news/180868",
+      "publishedAt": "2026-11-30 01:11:23",
+      "summary": "隨著軟體技術的日趨複雜，許多IT廠商最新發展的產品平臺都採用雲端服務架構，然而，對於業務性質敏感的政府與金融產業而言，往往受限於法規遵循的要求，面臨無法採用先進解決方案的困境，所幸這幾年全球數位主權意識高漲，透過IT廠商與雲端業者的合作，企業獲得更多系統建置的選擇。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 2,
-      "title": "fix(gateway): store whole-millisecond session activity times so fract…",
-      "link": "https://github.com/openclaw/openclaw/commit/7c0080f09ee2025c7780634f946cd15a753ea275",
-      "publishedAt": "2026-11-29T11:30:20Z",
-      "summary": "fix(gateway): store whole-millisecond session activity times so fractional Talk timestamps persist (#207876) Related: #206321 ## What Problem This Solves When a chat's latest visible reply has a sub-millisecond timestamp, saving the session's activity time fails, so the reply never reaches the session history. iPhone Talk transcripts carry such timestamps (for example `1795914508633.935`). The run finishes and the user sees the answer live, but after a reload, or in the next call's starting history, that answer is missing. The Gateway log shows SQLite rejecting the value: a REAL written into the integer column `session_nodes.last_activity_at`. `readVisibleSessionActivityAt` (added in #204281) passes the transcript timestamp straight through. ## User Impact Talk replies can settle normally even when the transcript carries fractional milliseconds. No migration or user action is required. ## Why This Change Was Made `readVisibleSessionActivityAt` truncates the timestamp to whole milliseconds before it becomes the session row's activity time. Transcript timestamps themselves are unchanged. ## Evidence - A new test in `session-row-transcript-backfill.test.ts` uses a fractional assistant timestamp. It fails on main and passes with this change. - Found during live iPhone Talk testing for #206321: on a production build, the answer appeared live but was missing from history afterwards. The same fix is on that branch and is being removed from it in favor of this PR. #206321 depends on this fix landing first or alongside it. **Gateway integration proof (AI-assisted).** Ran the same regression cases against `origin/main` at `7e676835a57` and the patched branch. The in-process Gateway suite scripts only model execution. It runs the Talk consult, closes the call before or after the final reply, and exercises the real terminal persistence and SQLite database. The test reopens the database and queries `chat.history` through the Gateway handler. ```text origin/main — Tests 2 failed | 20 skipped (22) Caused by: Error: cannot store REAL value in INTEGER column session_nodes.last_activity_at SQLite: last_activity_at = NULL (expected whole milliseconds) patched — Tests 2 passed | 20 skipped (22) Both cases: terminal settlement succeeds; SQLite stores trunc(replyTimestamp) with typeof(last_activity_at) = 'integer'; reopened chat.history contains the reply once. ``` This fixture reproduces the terminal write failure, not the missing history: its scripted model appends the transcript before settlement, so history also contains the reply on main. The missing reply was observed separately in the original iPhone run. Its redacted Gateway log: ```text 2026-11-29T01:08:57.911Z [gateway] terminal session persistence failed session=[redacted] run=[redacted] error=Error: cannot store REAL value in INTEGER column session_nodes.last_activity_at: code=ERR_SQLITE_ERROR ``` The previous [check-lint failure](https://github.com/openclaw/openclaw/actions/runs/46211916112/job/141188208993) flagged formatting in this PR's test file, not a UI guard. The formatting is fixed and the local format check passes on all three PR files. Co-authored-by: Ayaan Zaidi",
+      "title": "fix: show who answered a recovered Linux Quick Chat message (#208515)",
+      "link": "https://github.com/openclaw/openclaw/commit/1be5bd4ded351c0eb6b3f625091f5aa7e98b2dda",
+      "publishedAt": "2026-11-29T19:59:40Z",
+      "summary": "fix: show who answered a recovered Linux Quick Chat message (#208515) Keep the original agent's display name with a Quick Chat send so a recovered reply shows who answered when the Gateway default changes. Co-authored-by: daniel-lxs OpenClaw-Publication: 31cd1031-73b1-4ad1-8770-1aa7c5fb79f9",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Gateway): store whole-millisecond session activity times so fract…",
-      "summaryZh": "重點：修正(Gateway): store whole-millisecond session activity times so fractional Talk timestamps persist (#207876) Related: #20..."
+      "titleZh": "OpenClaw 程式碼更新：修正: show who answered a recovered Linux Quick Chat message (#208515)",
+      "summaryZh": "重點：修正: show who answered a recovered Linux Quick Chat message (#208515) Keep the original agent's display name with a Quick..."
     },
     {
       "id": 3,
-      "title": "fix(telegram): keep selected quotes on queued replies (#208064)",
-      "link": "https://github.com/openclaw/openclaw/commit/360713ea33da7c7383fb27feedbbd9a76b9e42ba",
-      "publishedAt": "2026-11-29T11:28:38Z",
-      "summary": "fix(telegram): keep selected quotes on queued replies (#208064) Keep the source turn’s selected quote with its queued final. Reuse Telegram’s implicit-target policy without changing explicit replies or the queue delivery owner. Co-authored-by: daniel-lxs OpenClaw-Publication: 3f8df26f-f2c1-485b-8c5a-f1f211f4a06d",
+      "title": "fix(release): keep Doctor deprecation deadlines from blocking frozen …",
+      "link": "https://github.com/openclaw/openclaw/commit/8649bbcaf856b52946f3fe2f5ca7820624cd8180",
+      "publishedAt": "2026-11-29T19:55:08Z",
+      "summary": "fix(release): keep Doctor deprecation deadlines from blocking frozen release sources (#207875) Release npm preflight now enforces the Doctor deprecation registry as of the source's main merge base, through a trusted harness preload. Deadlines reached after a release line leaves main are reported as warnings instead of blocking publication. Main CI and PR guards keep wall-clock enforcement. Co-authored-by: RomneyDa",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Telegram): keep selected quotes on queued replies (#208064)",
-      "summaryZh": "重點：修正(Telegram): keep selected quotes on queued replies (#208064) Keep the source turn’s selected quote with its queued fin..."
+      "titleZh": "OpenClaw 文件更新：修正(版本發布): keep 文件tor deprecation deadlines from blocking frozen …",
+      "summaryZh": "重點：修正(版本發布): keep 文件tor deprecation deadlines from blocking frozen 版本發布 sources (#207875) 版本發布 npm preflight now enforces t..."
     },
     {
       "id": 4,
-      "title": "fix: keep delegated chat approval tests independent of worker state (…",
-      "link": "https://github.com/openclaw/openclaw/commit/ccd7ae25e10b9b73ba3ea8d5dec34db67f2c50d0",
-      "publishedAt": "2026-11-29T11:25:28Z",
-      "summary": "fix: keep delegated chat approval tests independent of worker state (#208237) Prepare the plugin inventory after the delegated chat fixture selects its state directory. Reuse the inventory across cases and bind it for each operation so discovery stays clear of the worker-home database during maintenance. Co-authored-by: daniel-lxs OpenClaw-Publication: 5fe031c5-171a-4710-9c70-2b73a44460fc",
+      "title": "fix: reply to agent turns whose session key has uppercase letters (#2…",
+      "link": "https://github.com/openclaw/openclaw/commit/d754de88d4feaa7e27af40eb20ae162b7c3ca472",
+      "publishedAt": "2026-11-29T19:54:48Z",
+      "summary": "fix: reply to agent turns whose session key has uppercase letters (#208435) ## What Problem This Solves `openclaw agent --local` stops with no reply and no error when the session key contains an uppercase letter. Examples are a Slack channel id (`agent:main:channel:C0123ABCDEF`) or a mixed-case DM name (`agent:main:dm:Dana-Okafor`). - No model request is made. Stdout is empty. Node prints only `Warning: Detected unsettled top-level await` and exits with code 13. - Scripts, CI jobs, cron and evaluation harnesses that drive one-shot turns get nothing back. - The OpenAI-compatible HTTP endpoints (`/v1/chat/completions`, `/v1/responses`) with an uppercase `x-openclaw-session-key` never answer: the request hangs in the Gateway. - Lowercase keys, and the Gateway `agent` route, work. Regression from #175837 (one session controller for turns, queues and Stop), first released in v2026.11.5. 2026.10.x and 2026.11.1-11.4 reply normally. On the commit before #175837, both spellings reach the model step; on #175837, the uppercase spelling hangs. ## User Impact - One-shot `agent --local` turns and OpenAI-compatible HTTP requests with mixed-case session keys run and reply again. - They reach the same session as the lowercase spelling, as the Gateway route already does. - `--json` output now reports the stored (canonical) spelling of the session key, which is the spelling the Gateway route already prints. - Signal group ids and Matrix room ids keep their case. Two peers whose ids differ only by case stay two separate sessions. ## Why This Change Was Made The agent command claims a session twice, under two spellings of the same key: - `resolveSessionKeyForRequestInternal` (`src/agents/command/session.ts`) read the store with the canonical key (`normalizeStoreSessionKey`) but returned the request spelling. - The outer turn (`agentCommandInternal` → `withSessionTurn`) claimed the session under that request spelling. - The nested embedded run claims it under the canonical store key. - The session controller matches aliases exactly, so the nested claim did not join the outer turn. Both claims share the session id, so the nested claim queued on the same controller entry behind the outer turn and waited for it forever. - Nothing else was pending, so a one-shot Node process drained its event loop and exited 13. A Gateway process kept the HTTP request open instead. The fix returns the canonical key from the resolver's final path, as its session-id paths already do. `resolveSession`'s second normalize is removed. A request spelling no longer reaches the session controller. #142746 chose to keep the request spelling (\"routing keeps the request key\"). That choice was harmless until the session controller started matching aliases exactly. The table test that pinned the request spelling now pins the canonical locator, with a note that it supersedes #142746. Caller audit: | Reader | Effect | |---|---| | `resolveSession` → agent command (`--local`, Gateway ingress, HTTP, plugin runtime, hooks) | Gets the canonical key. The Gateway `agent` route already canonicalized, so it is unchanged. | | `resolveSessionKeyForRequestCore`: `session-bootstrap.ts` backfill and Gateway `agent-request-routing.ts` | Inputs are session ids only. These take the session-id paths, which were already canonical. Unchanged. | | `resolveSessionKeyForRequestCore`: `agent-via-gateway.ts` (Gateway route, non-agent-shaped keys) | The result is sent to the Gateway, which canonicalizes it with the same codec. No behavior change. | | `resolveExistingSessionKeyForRequest` (`run-session-target.ts`, `agent-request-routing.ts`) | Session-id lookups. Unchanged. | | `--deliver` | Targets come from `--to`/`--channel` or the session entry's stored route (`resolveAgentDeliveryPlanWithSessionRoute`), not from parsing the key. The outbound session key now equals the runner's key. The Gateway route already passed canonical keys here. | | `--json` | Prints the canonical spelling (the Gateway route already does). | ## Entry point audit: one canonicalizer There is one codec that turns a caller's session key into the stored spelling: `normalizeSessionKeyPreservingOpaquePeerIds` (`packages/session-url-contract/src/session-key-normalization.ts:117`). It lowercases the key except Signal group ids and Matrix room ids. Every other name is a thin wrapper over it: - `normalizeStoreSessionKey` (`src/config/sessions/store-entry.ts:16-18`) returns `normalizeSessionKeyPreservingOpaquePeerIds(sessionKey)` and nothing else. - `parseAgentSessionKey` (`session-key-normalization.ts:160-164`) parses the codec's output. `toAgentStoreSessionKey` (`src/routing/session-key.ts:91`) uses that parse and the codec. - The Gateway's `resolveSessionStoreKey` / `resolveSessionStoreIdentity` (`src/gateway/session-store-key.ts:144`, `:255`) call the codec directly. The nested embedded run always claims the session under this spelling (`src/agents/embedded-agent-runner/run/session-bootstrap.ts:328-338`), so every outer claim must use it too. | Entry point | Path to the session claim | Calls the codec? | |---|---|---| | Gateway `agent` | `src/gateway/agent-turn/agent-request-routing.ts:252` uses the store identity from `session-store-key.ts:255` → `agentCommandFromGatewayIngress` → `resolveSession` | Yes, already on `main` | | `agent --local` | `src/commands/agent-via-gateway.ts:845` → `agentCommand` → `src/agents/command/prepare.ts:242` `resolveSession` → `src/agents/command/session.ts:475-486` | **This PR.** `main` returned the typed spelling. Red-on-main test. | | `/v1/chat/completions` | `src/gateway/openai-http.ts:437` (raw header or `user` key) → `src/gateway/openai-compatible-agent-run.ts:177` → `resolveSession` | **This PR.** Red-on-main test. | | `/v1/responses` | `src/gateway/openresponses-http.ts:272` → `openai-compatible-agent-run.ts:177` → `resolveSession` | **This PR.** Red-on-main test. | | Hooks and webhooks | `src/gateway/server/hooks.ts:315` runs a cron turn with `session:`; `hooks.ts:449` builds its queue key with `resolveCronAgentSessionKey` | Yes, already on `main`, through the cron row | | Cron session targets | `src/cron/session-target.ts:29` → `src/cron/isolated-agent/run-prepare.ts:150` → `src/cron/isolated-agent/session-key.ts:15` `toAgentStoreSessionKey` (run: `agent:main:hook:GitHub-PR-1` → `agent:main:hook:github-pr-1`; `agent:main:signal:group:AbC123` unchanged) | Yes, already on `main` | | `sessions_send` by key | `src/agents/tools/sessions-send-executor.ts:334` `resolveSessionStoreKey`, then the Gateway `agent` method (`sessions-send-tool.delivery.ts:483`) | Yes, already on `main` | | ACP via the agent command or channel dispatch | `src/agents/command/prepare.ts:321` (`acpResolution` from `resolveSession`'s key); `src/auto-reply/reply/dispatch-acp.ts:127` (resolved ACP key) | Yes (agent-command ACP turns through this PR) | | ACP control plane | `src/acp/control-plane/manager.utils.ts:63-85` `resolveAcpSessionTarget` and `acpSessionActorKey` | **This PR.** `main` lowercased with a plain `toLowerCase` before the store codec, which merged case-distinct Signal/Matrix peers into one actor and pointed a mixed-case key at its lowercase neighbor's row. Both now use `normalizeStoreSessionKey`. Red-on-main test. | Also in this PR, `resolveSessionKeyForRequestInternal` normalizes before main-alias matching. `agent:main:MAIN` with a custom `session.mainKey` now reaches the configured main session instead of a separate `agent:main:main` row (red-on-main test). No other listed entry point bypasses the codec. ## Evidence Reproduced on `main` (2cd6be7e) through the published entry point (`node openclaw.mjs agent --local … --json`), with an isolated state dir and no provider (a turn that reaches the model step ends in a visible `Unknown model` error): - 8 of 8 runs with uppercase keys exited 13 with empty stdout and made no model request. 4 of 4 runs with lowercase keys reached the model step. - Swapping case moves the failure: `agent:main:channel:c3tt2oeiaj7` works and `agent:main:dm:Marcus-Lindqvist` fails, so the trigger is case, not the channel kind. - With a local fake OpenAI-compatible provider: `--local` with a lowercase key replied \"OK\"; with an uppercase key it exited 13 with 0 provider requests. The Gateway `agent` route with the uppercase key replied \"OK\". `POST /v1/chat/completions` with `x-openclaw-session-key: agent:main:openai:HttpUpper-ABC` got no response in 60 s (0 provider requests); the lowercase spelling answered 200. - An `async_hooks` trace located the pending promise in `claimSessionControllerTask` (the nested claim waiting behind the outer turn on the same controller entry). A probe showed the outer key `…Marcus-Lindqvist` and the nested key `…marcus-lindqvist`. Tests (red on the merge base, green on this branch): - `src/agents/command/session.exact-target.test.ts`: the resolver returns the persisted locator (ULID, Slack-style channel, mixed-case DM and case in the `agent:Main:Signal` prefix are red on base). Both spellings continue the same session. Signal and Matrix opaque peer ids keep their case. Peers that differ only by case (`signal:group:AbC123` / `abc123`, and the same for Matrix) stay separate sessions with separate entries and session ids. That test is green on base too: main already keeps them apart, and this change keeps that. - `src/commands/agent-local.session-key-case.test.ts`: real `agent --local` turns against a fake provider, each bounded by a 45 s race. The Slack-style channel and mixed-case DM rows are red on base (\"did not settle\"). The case-only Signal pair runs two turns with two distinct sessions. - `src/gateway/openai-compatible-session-key-case.server.test.ts`: `/v1/chat/completions` and `/v1/responses` with an uppercase `x-openclaw-session-key`. Both are red on base (\"did not answer\" within 45 s). On this branch both reach the model step. - `src/acp/control-plane/manager.utils.session-key-case.test.ts` (new): case-distinct Signal group and Matrix room pairs resolve to distinct ACP targets and actor keys, and the mixed-case target finds its own persisted row. Both rows are red on the merge base, where the targets came out lowercased and merged. - `session.exact-target.test.ts` main-alias rows: `agent:main:MAIN` / `agent:main:Main` with `session.mainKey: \"work\"` resolve to `agent:main:work`. Red on the merge base, which returned `agent:main:MAIN`. - ACP consumers green after the ACP change: `manager.test`, `manager.initialize-session`, `manager.cancel-session`, `manager.runtime-handle-ensure.reset`, `agent.acp`, plus the three session-key-case files (6 shards). - Consumers rerun green: `session-store`, `session.yielded-parent-reuse`, `agent-command.live-model-switch`, `embedded-agent-runner.e2e`, `session-bootstrap.detached`, `session-suspension`, `agent.session`, `agent-via-gateway` (8 shards). - `pnpm check:changed`: typecheck, lint, format and guards pass. The dead-export scan fails on five exports this change does not touch (the same on `main`). The same CLI reproduction on this branch: all 12 runs reach the model step and end with the visible `Unknown model` error (exit 1, JSON on stdout). None exits 13. | case | session key | exit | stdout | wall | stderr marker | |---|---|---|---|---|---| | lower 1 (fresh) | agent:main:dm:marcus-lindqvist | 1 | 260 B | 8s | Unknown model: openai/gpt-5-mini | | upper 1 (after DM) | agent:main:channel:C3TT2OEIAJ7 | 1 | 260 B | 5s | Unknown model: openai/gpt-5-mini | | upper 2 (repeat) | agent:main:channel:C3TT2OEIAJ7 | 1 | 260 B | 6s | Unknown model: openai/gpt-5-mini | | lower 2 (same session, lowercase) | agent:main:channel:c3tt2oeiaj7 | 1 | 260 B | 11s | Unknown model: openai/gpt-5-mini | | upper 3 (mixed-case DM) | agent:main:dm:Marcus-Lindqvist | 1 | 260 B | 6s | Unknown model: openai/gpt-5-mini | | upper 4 (mixed-case DM repeat) | agent:main:dm:Marcus-Lindqvist | 1 | 260 B | 6s | Unknown model: openai/gpt-5-mini | | lower 3 | agent:main:dm:marcus-lindqvist | 1 | 260 B | 9s | Unknown model: openai/gpt-5-mini | | upper 5 (fresh state, first turn) | agent:main:channel:C3TT2OEIAJ7 | 1 | 260 B | 7s | Unknown model: openai/gpt-5-mini | | upper 6 (Slack-style) | agent:main:slack:channel:C0123ABCDEF | 1 | 260 B | 9s | Unknown model: openai/gpt-5-mini | | upper 7 | agent:main:dm:Dana-Okafor | 1 | 260 B | 10s | Unknown model: openai/gpt-5-mini | | upper 8 (case in prefix) | agent:Main:Channel:C3TT2OEIAJ7 | 1 | 260 B | 12s | Unknown model: openai/gpt-5-mini | | lower 4 | agent:main:channel:c0123abcdef | 1 | 260 B | 8s | Unknown model: openai/gpt-5-mini | Merge danger: two-way door. No stored data, schema, config or protocol changes. Stored session rows already use the canonical key, so a revert restores the old behavior exactly. Blast radius: every caller of the agent command that passes a mixed-case session key. Co-authored-by: Ayaan Zaidi",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep delegated chat approval tests independent of worker state (…",
-      "summaryZh": "重點：修正: keep delegated chat approval tests independent of worker state (#208237) Prepare the plugin inventory after the dele..."
+      "titleZh": "OpenClaw 程式碼更新：修正: reply to agent turns whose session key has uppercase letters (#2…",
+      "summaryZh": "重點：修正: reply to agent turns whose session key has uppercase letters (#208435) ## What Problem This Solves `OpenClaw agent -..."
     },
     {
       "id": 5,
+      "title": "chore(ui): refresh control ui locales (#208547)",
+      "link": "https://github.com/openclaw/openclaw/commit/964196dea1fffea2342dd7da0a4c8be07eded150",
+      "publishedAt": "2026-11-29T19:52:53Z",
+      "summary": "chore(ui): refresh control ui locales (#208547) Co-authored-by: github-actions[bot]",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：chore(ui): refresh control ui locales (#208547)",
+      "summaryZh": "重點：chore(ui): refresh control ui locales (#208547) Co-authored-by: github-actions[bot]..."
+    },
+    {
+      "id": 6,
       "title": "Claude 過度謹慎引發爭議，AI 安全防護反成用戶眼中「破壞工作」",
       "link": "https://infosecu.technews.tw/2026/11/29/anthropic-says-claude-was-not-trained-to-sabotage-work/",
       "publishedAt": "Sun, 29 Nov 2026 10:34:12 +0000",
@@ -55,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 7,
       "title": "代謝副產物變救命能源，研究：乳酸成受損心臟關鍵供能來源",
       "link": "https://technews.tw/2026/11/29/lactic-acid-cardiometabolic-research/",
       "publishedAt": "Sun, 29 Nov 2026 08:00:21 +0000",
@@ -64,7 +73,7 @@
       "tag": "繁中"
     },
     {
-      "id": 7,
+      "id": 8,
       "title": "不買地也能保護棲息地，阿拉斯加用「保育地役權」守住北美最大海象聚集地",
       "link": "https://technews.tw/2026/11/29/200000-walruses-are-forced-ashore-in-alaska-as-sea-ice-melts-now-theres-a-plan-to-protect-them/",
       "publishedAt": "Sun, 29 Nov 2026 07:30:08 +0000",
@@ -73,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 8,
+      "id": 9,
       "title": "零售業者資安亮紅燈，萬家福網購系統、舊版全聯 App 遭駭",
       "link": "https://infosecu.technews.tw/2026/11/29/uni-prosperity-lifestyle-corp-s-online-shopping-system-suffered-a-cyberattack/",
       "publishedAt": "Sun, 29 Nov 2026 07:29:20 +0000",
@@ -82,20 +91,11 @@
       "tag": "繁中"
     },
     {
-      "id": 9,
+      "id": 10,
       "title": "用 ChatGPT 整理混亂思緒的四個實用技巧，把擔憂化為具體行動",
       "link": "https://technews.tw/2026/11/29/4-chatgpt-prompts-for-keeping-calm-during-stressful-times/",
       "publishedAt": "Sun, 29 Nov 2026 07:00:16 +0000",
       "summary": "在壓力與焦慮來襲時，ChatGPT 正被部分使用者當作整理思緒的工具，而不僅是查詢資訊的聊天機器人。根據相關整 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "從 OpenAI 出走到估值 1.5 兆美元，Anthropic 阿莫迪和奧特曼的 AI 對決進入上市戰場",
-      "link": "https://technews.tw/2026/11/29/anthropic-and-openai-face-off/",
-      "publishedAt": "Sun, 29 Nov 2026 06:30:57 +0000",
-      "summary": "美國人工智慧（AI）公司 Anthropic 於 11 月 20 日首次公開發行股票（IPO），募資 813 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     }
