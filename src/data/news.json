@@ -1,52 +1,88 @@
 {
-  "generatedAt": "2026-12-05T19:58:03.152Z",
+  "generatedAt": "2026-12-06T01:35:32.020Z",
   "items": [
     {
       "id": 1,
-      "title": "fix: clear three obsolete Add-sheet findings from the Apple dead-code…",
-      "link": "https://github.com/openclaw/openclaw/commit/df9dcab3982101ad704b93f2b26960b34046598f",
-      "publishedAt": "2026-12-05T19:57:34Z",
-      "summary": "fix: clear three obsolete Add-sheet findings from the Apple dead-code check Co-authored-by: daniel-lxs",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: clear three obsolete Add-sheet findings from the Apple dead-code…",
-      "summaryZh": "重點：修正: clear three obsolete Add-sheet findings from the Apple dead-code check Co-authored-by: daniel-lxs..."
+      "title": "《刺胳針》大型試驗揭曉：機器人輔助換膝關節與傳統手術無顯著差異，首年不具成本效益",
+      "link": "https://technews.tw/2026/12/06/worlds-largest-trial-of-robotic-knee-replacement-reveals-surprising-results/",
+      "publishedAt": "Sun, 06 Dec 2026 01:30:08 +0000",
+      "summary": "英國 RACER-Knee 隨機對照試驗發表於《刺胳針》，339 名病患術後 12 個月，機器人輔助組與傳統手 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
     },
     {
       "id": 2,
-      "title": "fix(codex): deny computer by disabling Computer Use plugins, not rest…",
-      "link": "https://github.com/openclaw/openclaw/commit/56dfeee3519609eeae294f9d0b10129352c72978",
-      "publishedAt": "2026-12-05T19:55:40Z",
-      "summary": "fix(codex): deny computer by disabling Computer Use plugins, not restricting the turn (#213330) ## Problem On the Codex harness, `tools.deny: [\"computer\"]` was not an audited safe deny. It moved the whole turn onto the restricted native surface. Computer Use went away, but shell, `view_image`, browser plugins and native code mode went with it. Users who only want to turn off desktop control lost the rest of the Codex tool surface. ## Why a feature flag does not work Codex has a `features.computer_use` key, but nothing in Codex reads it. At `rust-v0.174.0`, `Feature::ComputerUse` occurs only in its enum entry and spec (`codex-rs/features/src/lib.rs:412-415`, `:2142-2146`). Computer Use tools come from bundled plugins, not from a feature gate. Setting the flag does not remove the tools. ## Change `computer` is now in `CODEX_TOOL_POLICY_SAFE_DENY_NAMES`. When the effective deny contains it: - Attempt startup does not provision Computer Use (`ensureCodexComputerUse`) and does not start the Computer Use health monitor. - The thread/start and thread/resume config sets `plugins..enabled = false` for every Computer Use plugin identity: - the configured plugin name; - the legacy `computer-use` and unified `unified-computer-use` plugins; - each of those names under every marketplace OpenClaw installs Computer Use from (`openai-bundled`, `openai-curated`, `openai-api-curated`, `openai-curated-remote`, `local`), under every Codex remote marketplace (`openai-curated-remote`, `created-by-me-remote`, `workspace-directory`, `workspace-shared-with-me`, `workspace-shared-with-me-private`, `workspace-shared-with-me-unlisted`; `codex-rs/core-plugins/src/remote.rs:100-107`), and under the configured `marketplaceName`, whether or not it is installed yet; - the same names under any other marketplace that `config/read` reports at the thread's execution cwd, such as a custom local marketplace or a plugin that a trusted project's `.codex/config.toml` enables. The read passes `cwd` so project config layers count (`codex-rs/app-server-protocol/src/protocol/v2/config.rs:392-400`), and it runs after the execution cwd is resolved, so it uses the same cwd as `thread/start` and `thread/resume`. `computer-use.ts` owns these names; provisioning uses the same owner. - Codex loads a disabled plugin with no MCP servers (`codex-rs/core-plugins/src/loader.rs:838-852`). Only active plugins register servers (`codex-rs/core/src/config/mod.rs:2083-2122`). So chrome-internal's `node_repl` server stays, even though it uses the same server name as the Computer Use plugin's REPL. - Safe-denied tools are part of the thread fingerprint. A mid-session change to the deny therefore resumes the thread with the new plugin settings from the next turn. - Remote installs are covered. A plugin installed from the remote catalog does not appear in `config/read`; it comes from Codex's remote snapshot. Codex still applies `plugins..enabled` to it after merging the remote entry (`codex-rs/core-plugins/src/loader.rs:182-191`; `plugin_policy.allows_plugin` reads the session config, `codex-rs/config/src/types.rs:1195-1201`). Listing the remote ids unconditionally disables them. An `enabled = false` entry for a plugin that is not installed has no effect: the loader returns a disabled entry before it looks up an installation, so it registers nothing and reports no error (`codex-rs/core-plugins/src/loader.rs:850-852`). A disabled remote install is covered by `codex-rs/core-plugins/src/manager_tests.rs:3470-3479`. ## Managed pin fails closed The existing managed-config preflight (`assertCodexManagedConfigDoesNotPinDeniedFeatures`) now also checks the plugins that the thread disables. If a managed layer that session flags cannot override pins one of those plugins on, the turn fails before inference: `Codex tool policy cannot override managed plugin `. It does not silently run with Computer Use still active. The error text for feature pins does not change. ## Not covered - An MCP server that a user adds under their own name is not affected. The `image_generate` safe deny works the same way. - Gap: the real remote bundle download over https is not exercised. The tests pre-place the remote bundles in the plugin cache. ## Evidence - New real-binary test `run-attempt.computer-deny.native.test.ts`. It uses the pinned Codex app-server binary and a synthetic Responses endpoint. The Codex home has the legacy and unified Computer Use plugins and a sibling `node_repl` plugin installed and enabled. It also has two Computer Use plugins installed through Codex's remote catalog: `unified-computer-use@openai-curated-remote` and `computer-use@workspace-directory`. Result: pass. It checks these points: - Turn 1, no deny: all six plugin namespaces are present, including both remote installs and `computer-use@team-marketplace`, which only the trusted project's `.codex/config.toml` at the thread cwd enables. - Turn 2, same session, `computer` denied: the request is `thread/resume`, with the legacy, unified, `openai-curated-remote`, `workspace-directory` and project-enabled `team-marketplace` Computer Use plugins `enabled: false`. chrome-internal does not change. `mcp__computer_use`, `mcp__cua_repl`, both remote installs' servers and the project plugin's server are gone. `mcp__node_repl`, `exec_command`, `write_stdin` and `view_image` stay. - A model call to `computer` or `mcp__computer_use` returns `unsupported call`. - A managed pin of the legacy plugin fails before inference, with 0 upstream requests. - With the deny branch disabled, the same test fails at the `thread/resume` assertion. - A Computer Use plugin installed from `openai-curated-remote` through Codex's remote catalog is live in turn 1 and gone in turn 2. The fixture uses ChatGPT test auth and a local `/ps/plugins/installed` backend, with the bundle pre-placed in the plugin cache, because release Codex binaries download bundles only over https. A Computer Use plugin installed from `workspace-directory` (workspace scope, listed) is handled the same way. With the previous patch, which listed only `openai-curated-remote`, the workspace case fails. - Live run on an isolated Codex home with the real Responses API. Names only; both turns returned HTTP 200. - Restricted turn: no deferred namespaces and no Computer Use tools. - `computer` denied: the turn is not restricted. Deferred namespaces: `mcp__node_repl`, `multi_agent_v1`, `openclaw`. Native tools include `exec_command`, `write_stdin` and `view_image`. No Computer Use tools. - Touched tests and their importers, the extension typecheck, oxfmt and oxlint pass. The gateway tests that touch these names also pass (`computer-tool.gateway`, `codex-model-catalog.gateway`), and so does the `agent-bundle-mcp-tools` Docker lane. ## Size - Production: +160 / -61 across `attempt-startup.ts`, `computer-use.ts`, `thread-lifecycle-preflight.ts` and `native-tool-policy.ts`. The managed-pin preflight is generalized in place from feature keys to config paths. There is no second preflight. - Tests: +517 new real-binary test (it includes the remote-catalog fixture for `openai-curated-remote` and `workspace-directory`, and a trusted project config at the thread cwd). A static-list pin in `harness.test.ts` is deleted (-7). One expectation in `codex-subagent-tool-policy.test.ts` is updated, because `computer` is no longer an unsafe deny. - Docs: restricted-turns and the native-features guide. Refs #212209 Co-authored-by: Ayaan Zaidi",
+      "title": "fix: use the running Gateway port in local pairing QR codes (#213633)",
+      "link": "https://github.com/openclaw/openclaw/commit/00db52ddde42d6a64322ed071fedccdb271ef023",
+      "publishedAt": "2026-12-06T01:29:17Z",
+      "summary": "fix: use the running Gateway port in local pairing QR codes (#213633) Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(codex): deny computer by disabling Computer Use plugins, not rest…",
-      "summaryZh": "重點：修正(codex): deny computer by disabling Computer Use plugins, not restricting the turn (#213330) ## Problem On the Codex h..."
+      "titleZh": "OpenClaw 程式碼更新：修正: use the running Gateway port in local pairing QR codes (#213633)",
+      "summaryZh": "重點：修正: use the running Gateway port in local pairing QR codes (#213633) Co-authored-by: daniel-lxs..."
     },
     {
       "id": 3,
-      "title": "fix: distinguish inference rate limits from exhausted billing (#209913)",
-      "link": "https://github.com/openclaw/openclaw/commit/a03c2a23138e235c4378bb0d143f9850524a2f7d",
-      "publishedAt": "2026-12-05T19:54:54Z",
-      "summary": "fix: distinguish inference rate limits from exhausted billing (#209913) Co-authored-by: vyctorbrzezowski",
+      "title": "fix: reconnect approved browsers after a silent pairing disconnect (#…",
+      "link": "https://github.com/openclaw/openclaw/commit/6728df63ca85e47a3ef42ccb372d211fb60391ce",
+      "publishedAt": "2026-12-06T01:26:12Z",
+      "summary": "fix: reconnect approved browsers after a silent pairing disconnect (#213615) Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: distinguish inference rate limits from exhausted billing (#209913)",
-      "summaryZh": "重點：修正: distinguish inference rate limits from exhausted billing (#209913) Co-authored-by: vyctorbrzezowski..."
+      "titleZh": "OpenClaw 程式碼更新：修正: reconnect approved browsers after a silent pairing disconnect (#…",
+      "summaryZh": "重點：修正: reconnect approved browsers after a silent pairing disconnect (#213615) Co-authored-by: daniel-lxs..."
     },
     {
       "id": 4,
-      "title": "fix: keep the composer full-width on phones in Safari desktop mode",
-      "link": "https://github.com/openclaw/openclaw/commit/2733bfb1c747d1c9d876aa1795ad97b8b8d566f1",
-      "publishedAt": "2026-12-05T19:53:49Z",
-      "summary": "fix: keep the composer full-width on phones in Safari desktop mode Co-authored-by: hannesrudolph",
+      "title": "fix: let image description authenticate to Ollama with a secret refer…",
+      "link": "https://github.com/openclaw/openclaw/commit/be5820af9a05d64782615ad598feb11e664cff9b",
+      "publishedAt": "2026-12-06T01:22:02Z",
+      "summary": "fix: let image description authenticate to Ollama with a secret reference (#213528) Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep the composer full-width on phones in Safari desktop mode",
-      "summaryZh": "重點：修正: keep the composer full-width on phones in Safari desktop mode Co-authored-by: hannesrudolph..."
+      "titleZh": "OpenClaw 程式碼更新：修正: let image description authenticate to Ollama with a secret refer…",
+      "summaryZh": "重點：修正: let image description authenticate to Ollama with a secret reference (#213528) Co-authored-by: daniel-lxs..."
     },
     {
       "id": 5,
+      "title": "feat: expand portals beside the rail, pin them to it, and keep perman…",
+      "link": "https://github.com/openclaw/openclaw/commit/c0f0970b9b4a45d4eec0f20ed922d03323f7fcfe",
+      "publishedAt": "2026-12-06T01:20:48Z",
+      "summary": "feat: expand portals beside the rail, pin them to it, and keep permanent apps open across restarts (#213324) * feat(ui): open portals full screen * feat(gateway): keep config-pinned portals open across restarts * fix(gateway): type the pinned retry state without an assertion * fix(gateway): format the pinned portal retry warning with the shared helper * refactor(gateway): call config-declared portals permanent * feat(ui): expand portals in the content area and pin them to the rail * fix(ui): iterate portal directory listeners directly * feat(ui): keep portal pins with page pins above More * fix(ui): read the portal directory only from Gateways that advertise portals * perf(ui): load portal rail pins and the Pages portal group lazily * chore(ui): record the portal rail pin boot cost * feat(gateway): list closed permanent portals so they can be reopened * feat(ui): show only the app for pinned portals and confirm before closing * chore(ui): drop stray test screenshots * fix: load sidebar page renderers only when opened Let the initial chat rail load its click handler without loading either the Pages menu or the plugin-section renderer. Keep both behind the same lazy module and preserve the existing chat boot budget. Co-authored-by: VACInc --------- Co-authored-by: VACInc Co-authored-by: roboclaw-bot",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：新功能: expand portals beside the rail, pin them to it, and keep perman…",
+      "summaryZh": "重點：新功能: expand portals beside the rail, pin them to it, and keep permanent apps open across restarts (#213324) * 新功能(ui): o..."
+    },
+    {
+      "id": 6,
+      "title": "美國封鎖境外算力！AI 新雲風暴來襲，台廠供應鏈如何接招？",
+      "link": "https://technews.tw/2026/12/06/nvidia-general-counsel-attends-closed-door-congressional-hearing/",
+      "publishedAt": "Sun, 06 Dec 2026 01:00:06 +0000",
+      "summary": "美國川普政府祭出新政，對高階晶片流向中國再拉高層級，金融市場也因美中晶片大戰升級再引發一波震盪。由於此次美國出 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 7,
+      "title": "長輩突然變憂鬱要注意！新研究揭密：阿茲海默症相關蛋白恐在「失智前」就先影響情緒",
+      "link": "https://technews.tw/2026/12/06/depression-may-be-an-early-warning-sign-of-alzheimers-disease/",
+      "publishedAt": "Sun, 06 Dec 2026 00:30:53 +0000",
+      "summary": "布蘭戴斯大學（Brandeis University）團隊分析阿茲海默症神經影像計畫資料發現，認知功能正常的長 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 8,
+      "title": "營收創次高、股價卻腰斬！聯電 2026 雲霄飛車背後，為何市場對 2027 轉型仍存疑慮？",
+      "link": "https://finance.technews.tw/2026/12/06/umc-stock-price-volatility-operations-2027-transformation-challenges/",
+      "publishedAt": "Sun, 06 Dec 2026 00:00:05 +0000",
+      "summary": "今年以來，聯電股價經歷巨大波動，一度寫下 37 年來新高。但如今股價腰斬，市場對於聯電目前轉型的各項發展，也有 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 9,
       "title": "ALMA 捕捉恆星最後一次「心跳」，紅巨星告別前留下巨大氣體環",
       "link": "https://technews.tw/2026/12/06/thermal-pulses-before-a-star-death/",
       "publishedAt": "Sat, 05 Dec 2026 16:00:35 +0000",
@@ -55,47 +91,11 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 10,
       "title": "打一針效果持續數週，美國團隊開發退化性關節炎新型水凝膠",
       "link": "https://technews.tw/2026/12/06/a-single-injection-could-lubricate-joints-and-fight-osteoarthritis-for-weeks/",
       "publishedAt": "Sat, 05 Dec 2026 16:00:18 +0000",
       "summary": "美國紐約州立大學水牛城分校（University at Buffalo）研究團隊開發出一種新型可注射水凝膠，目 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "愛普*11月營收月減11.2%",
-      "link": "https://finance.technews.tw/2026/12/05/ap-memory-6531-202611-financial-report/",
-      "publishedAt": "Sat, 05 Dec 2026 14:40:03 +0000",
-      "summary": "愛普*（6531）公布 11 月合併營收 11.54 億元，較上（10）月成長 -11.2%，與去年同期相比為 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 8,
-      "title": "數產署釐清AI語音資料集爭議，示範語料未用於模型訓練，修正授權資訊後改採CC0重新釋出",
-      "link": "https://www.ithome.com.tw/news/181049",
-      "publishedAt": "2026-12-05 11:12:01",
-      "summary": "針對臺灣語音辨識專案Taiwan Tongues ASR CE的開源語音資料集爭議，數發部數位產業署於12月4日晚間10時發布最新說明，證實專案公開的國語、台語及英語資料集取自國際開放語料庫Mozilla Common Voice 22.0，但這些資料集為提供開發者測試用的示範語料，並未用於專案的語音辨識模型訓練。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 9,
-      "title": "MIT 開發高彈性暗物質模擬工具，跨尺度驗證粒子碰撞假說、探索宇宙 85% 未知物質",
-      "link": "https://technews.tw/2026/12/05/mit-elastic-simulation-dark-matter-fingerprints/",
-      "publishedAt": "Sat, 05 Dec 2026 09:00:21 +0000",
-      "summary": "暗物質占宇宙物質總量的 85%，但科學家至今仍不知道它的真面目。由於暗物質不與光（更精確地說是電磁輻射）發生交 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "免扎針也能測血糖，科學家研發「智慧牙線棒」每天剔牙就能搞定居家健檢",
-      "link": "https://technews.tw/2026/12/05/smart-dental-floss-pick-cleans-teeth-monitors-blood-sugar-levels/",
-      "publishedAt": "Sat, 05 Dec 2026 08:30:39 +0000",
-      "summary": "每天例行的潔牙習慣，未來可能成為無痛的居家健檢。由香港科技大學（HKUST）生物技術學家 Hnin Yin Y [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     }
