@@ -1,8 +1,52 @@
 {
-  "generatedAt": "2026-12-18T07:50:12.753Z",
+  "generatedAt": "2026-12-18T14:44:32.582Z",
   "items": [
     {
       "id": 1,
+      "title": "perf(audit): prune execution decision facts once per worker batch (#2…",
+      "link": "https://github.com/openclaw/openclaw/commit/4aebedd88f6c1071d85d37f2522922a547ca544e",
+      "publishedAt": "2026-12-18T14:43:06Z",
+      "summary": "perf(audit): prune execution decision facts once per worker batch (#227159) ## Problem Inside a batched `audit.writer.process` transaction, every `record-execution-decision` and `record-execution-decision-work` insert ran `decisionFactRetentionPruner.pruneAfterInsert` individually. When `execution_decision_facts` is at its retention cap or has expired rows, a batch of `N` decision receipts executed `N` separate `DELETE` and `MIN(occurred_at)` queries inside the same SQLite write transaction. ## Fix - Extend `createAuditRetentionPruner.pruneAfterInsert` in `src/audit/audit-retention-cache.ts` with an optional `insertedCount` parameter so batch callers update the cached row count once. - Add `deferPrune?: boolean` to `recordExecutionDecisionFactInDatabase` and `processExecutionDecisionWorkInDatabase`, and add `pruneExecutionDecisionFactsAfterBatchInDatabase` scaling `pruneBatchRows` by `insertedCount` to preserve the cumulative per-insert cleanup budget. - In `audit.writer.process` (`src/audit/audit-event-writer.worker.ts`), defer decision-fact retention pruning to once at the end of a batched transaction. If that deferred prune raises a non-contention error, roll back the batch and re-run with per-request isolation so unrelated audit writes in the batch still settle cleanly. ## User Impact Eliminates redundant per-row retention `DELETE` and `MIN(occurred_at)` queries during batched audit writes on high-volume gateways while preserving immediate dispatch for idle arrivals/lone tails, cumulative cleanup budgets, retention caps, and per-request error isolation. No schema, config, protocol, or dependency changes. ## Verification - Added a regression test in `src/audit/audit-event-writer.worker.test.ts` verifying that a batch of expired + fresh decision receipts executes a single `DELETE` cleanup pass, retains the expected receipt IDs, and falls back to per-request isolation to preserve unrelated audit events when deferred pruning fails. - Verified `audit-event-writer.worker.test.ts`, `audit-event-writer.lifecycle.test.ts`, and `execution-decision-facts.test.ts` pass. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：perf(audit): prune execution decision facts once per worker batch (#2…",
+      "summaryZh": "重點：perf(audit): prune execution decision facts once per worker batch (#227159) ## Problem Inside a batched `audit.writer.pr..."
+    },
+    {
+      "id": 2,
+      "title": "improve(agents): prepare turn instructions while history loads (#227167)",
+      "link": "https://github.com/openclaw/openclaw/commit/4f00be2726f4762bfce08dd31a7b60c6bd50154d",
+      "publishedAt": "2026-12-18T14:39:50Z",
+      "summary": "improve(agents): prepare turn instructions while history loads (#227167) * perf(agents): avoid a transcript wait for turn instructions Resolve the current attempt's transcript policy once and share it with prompt preparation and replay. Retain the history dependency for tool directories that consume frozen usage rankings. * test(agents): use default deferred types in preparation proof",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：improve(agents): prepare turn instructions while history loads (#227167)",
+      "summaryZh": "重點：improve(agents): prepare turn instructions while history loads (#227167) * perf(agents): avoid a transcript wait for tur..."
+    },
+    {
+      "id": 3,
+      "title": "refactor(tests): share maintenance locks and SQLite fixtures in state…",
+      "link": "https://github.com/openclaw/openclaw/commit/151e1d5c90ae9596063d59c917fc260c0cc9f8e5",
+      "publishedAt": "2026-12-18T14:37:09Z",
+      "summary": "refactor(tests): share maintenance locks and SQLite fixtures in state upgrade tests (#227152)",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：refactor(tests): share maintenance locks and SQLite 修正tures in state…",
+      "summaryZh": "重點：refactor(tests): share maintenance locks and SQLite 修正tures in state upgrade tests (#227152)..."
+    },
+    {
+      "id": 4,
+      "title": "chore(test): remove unused web-fetch environment override (#227172)",
+      "link": "https://github.com/openclaw/openclaw/commit/e27f450fccf8b2450e61dc809a456daaf1e6d334",
+      "publishedAt": "2026-12-18T14:36:57Z",
+      "summary": "chore(test): remove unused web-fetch environment override (#227172)",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：chore(test): remove unused web-fetch environment override (#227172)",
+      "summaryZh": "重點：chore(test): remove unused web-fetch environment override (#227172)..."
+    },
+    {
+      "id": 5,
       "title": "名錶品牌OMEGA線上商店漏洞被濫用，外洩2017至2021年下單客戶個資",
       "link": "https://www.ithome.com.tw/news/181469",
       "publishedAt": "2026-12-18 12:12:54",
@@ -11,7 +55,7 @@
       "tag": "繁中"
     },
     {
-      "id": 2,
+      "id": 6,
       "title": "美國CISA警告22個漏洞遭積極利用，涵蓋思科、Fortinet、Veeam、SAP等廠商的產品",
       "link": "https://www.ithome.com.tw/news/181468",
       "publishedAt": "2026-12-18 12:12:22",
@@ -20,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 3,
+      "id": 7,
       "title": "Anthropic強化Claude語音功能，支援跨App寫作及以語音交付任務",
       "link": "https://www.ithome.com.tw/news/181466",
       "publishedAt": "2026-12-18 11:12:57",
@@ -29,7 +73,7 @@
       "tag": "繁中"
     },
     {
-      "id": 4,
+      "id": 8,
       "title": "Mistral公布和Nvidia合作的Mistral 5 NemoChonks模型家族，規模小但效能強大",
       "link": "https://www.ithome.com.tw/news/181464",
       "publishedAt": "2026-12-18 11:12:49",
@@ -38,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 5,
+      "id": 9,
       "title": "PHP發布關鍵安全更新，修補存在逾20年的Apache元件重大漏洞",
       "link": "https://www.ithome.com.tw/news/181465",
       "publishedAt": "2026-12-18 11:12:38",
@@ -47,57 +91,13 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
-      "title": "Node.js 26解析JSON有重大漏洞，遠端攻擊者無須登入就能使應用程式當機",
-      "link": "https://www.ithome.com.tw/news/181462",
-      "publishedAt": "2026-12-18 10:12:30",
-      "summary": "12月17日Node.js專案揭露存在於JavaScript引擎V8的重大漏洞CVE-2026-143945，問題出在Node.js內建的JSON.parse()功能函式處理特定錯誤JSON資料時，可能引發記憶體破壞，讓攻擊者在不需要登入或取得任何權限的情況下，遠端造成應用程式服務中斷，甚至執行任意程式碼，CVSS嚴重程度達9.8分，影響Node.js 26.x與27測試版，不影響Node.js 22與24，開發團隊已發布",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "fix(gateway): use fallback titles in Control UI session previews (#22…",
-      "link": "https://github.com/openclaw/openclaw/commit/9c51cd8d8c3afc9797cc4f6c67a74215f2b86996",
-      "publishedAt": "2026-12-18T07:49:10Z",
-      "summary": "fix(gateway): use fallback titles in Control UI session previews (#221469) Use the same cached first-message title as the session list when a preview has no saved title. Keep saved names first. Co-authored-by: daniel-lxs",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Gateway): use fallback titles in Control UI session previews (#22…",
-      "summaryZh": "重點：修正(Gateway): use fallback titles in Control UI session previews (#221469) Use the same cached first-message title as the..."
-    },
-    {
-      "id": 8,
-      "title": "fix: preserve Gemini tool signatures in direct Chat Completions strea…",
-      "link": "https://github.com/openclaw/openclaw/commit/146a57766753f0fde7e34eccf36641275c10e25a",
-      "publishedAt": "2026-12-18T07:43:03Z",
-      "summary": "fix: preserve Gemini tool signatures in direct Chat Completions streams (#226839) Co-authored-by: stevenlee-oai",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: preserve Gemini tool signatures in direct Chat Completions strea…",
-      "summaryZh": "重點：修正: preserve Gemini tool signatures in direct Chat Completions streams (#226839) Co-authored-by: stevenlee-oai..."
-    },
-    {
-      "id": 9,
-      "title": "refactor(ui): simplify locale-aware formatting (#210870)",
-      "link": "https://github.com/openclaw/openclaw/commit/0d9a4988026f19d380556fc307898440dac149e9",
-      "publishedAt": "2026-12-18T07:42:24Z",
-      "summary": "refactor(ui): simplify locale-aware formatting (#210870) * refactor(ui): share reactive locale formatter observation Co-authored-by: vincentkoc * test(ui): reuse existing About locale coverage Co-authored-by: vincentkoc * refactor(ui): simplify locale-aware formatting Worked on by: - @vincentkoc Co-authored-by: vincentkoc OpenClaw-Publication: 09d3857c-beaf-4c0e-9b26-cf828e8514b4 * test(ui): follow active catalog in locale formatter proof * fix: refresh the reviewed correction baseline Baseline-Refresh: 0555c4175c32bc38bc516e71419634ff4aec6386 * test(ui): remove formatter test commentary Co-authored-by: vincentkoc Co-authored-by: Vincent Koc",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：refactor(ui): simplify locale-aware formatting (#210870)",
-      "summaryZh": "重點：refactor(ui): simplify locale-aware formatting (#210870) * refactor(ui): share reactive locale formatter observation Co-..."
-    },
-    {
       "id": 10,
-      "title": "fix: wait for reply attribution rows to settle (#226823)",
-      "link": "https://github.com/openclaw/openclaw/commit/56206f3062db39a6f7fef0b6995ee70196794b3e",
-      "publishedAt": "2026-12-18T07:39:37Z",
-      "summary": "fix: wait for reply attribution rows to settle (#226823)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: wait for reply attribution rows to settle (#226823)",
-      "summaryZh": "重點：修正: wait for reply attribution rows to settle (#226823)..."
+      "title": "瞄準模型合併與效能退化診斷，Appier 三篇論文獲學術會議 ICLR 肯定",
+      "link": "https://technews.tw/2026/12/18/three-appier-papers-accepted-to-iclr/",
+      "publishedAt": "Fri, 18 Dec 2026 10:24:20 +0000",
+      "summary": "Appier 研究團隊提出三篇論文，獲得全球 AI 學術頂級會議 ICLR（International Con [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
     }
   ]
 }
