@@ -1,52 +1,79 @@
 {
-  "generatedAt": "2026-12-18T14:44:32.582Z",
+  "generatedAt": "2026-12-18T19:31:49.824Z",
   "items": [
     {
       "id": 1,
-      "title": "perf(audit): prune execution decision facts once per worker batch (#2…",
-      "link": "https://github.com/openclaw/openclaw/commit/4aebedd88f6c1071d85d37f2522922a547ca544e",
-      "publishedAt": "2026-12-18T14:43:06Z",
-      "summary": "perf(audit): prune execution decision facts once per worker batch (#227159) ## Problem Inside a batched `audit.writer.process` transaction, every `record-execution-decision` and `record-execution-decision-work` insert ran `decisionFactRetentionPruner.pruneAfterInsert` individually. When `execution_decision_facts` is at its retention cap or has expired rows, a batch of `N` decision receipts executed `N` separate `DELETE` and `MIN(occurred_at)` queries inside the same SQLite write transaction. ## Fix - Extend `createAuditRetentionPruner.pruneAfterInsert` in `src/audit/audit-retention-cache.ts` with an optional `insertedCount` parameter so batch callers update the cached row count once. - Add `deferPrune?: boolean` to `recordExecutionDecisionFactInDatabase` and `processExecutionDecisionWorkInDatabase`, and add `pruneExecutionDecisionFactsAfterBatchInDatabase` scaling `pruneBatchRows` by `insertedCount` to preserve the cumulative per-insert cleanup budget. - In `audit.writer.process` (`src/audit/audit-event-writer.worker.ts`), defer decision-fact retention pruning to once at the end of a batched transaction. If that deferred prune raises a non-contention error, roll back the batch and re-run with per-request isolation so unrelated audit writes in the batch still settle cleanly. ## User Impact Eliminates redundant per-row retention `DELETE` and `MIN(occurred_at)` queries during batched audit writes on high-volume gateways while preserving immediate dispatch for idle arrivals/lone tails, cumulative cleanup budgets, retention caps, and per-request error isolation. No schema, config, protocol, or dependency changes. ## Verification - Added a regression test in `src/audit/audit-event-writer.worker.test.ts` verifying that a batch of expired + fresh decision receipts executes a single `DELETE` cleanup pass, retains the expected receipt IDs, and falls back to per-request isolation to preserve unrelated audit events when deferred pruning fails. - Verified `audit-event-writer.worker.test.ts`, `audit-event-writer.lifecycle.test.ts`, and `execution-decision-facts.test.ts` pass. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "title": "refactor(mac): share host script test registration and fixture tracki…",
+      "link": "https://github.com/openclaw/openclaw/commit/5d9d69c3e973d94df4cf672affc881e98b7f1038",
+      "publishedAt": "2026-12-18T19:27:36Z",
+      "summary": "refactor(mac): share host script test registration and fixture tracking (#227385)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：perf(audit): prune execution decision facts once per worker batch (#2…",
-      "summaryZh": "重點：perf(audit): prune execution decision facts once per worker batch (#227159) ## Problem Inside a batched `audit.writer.pr..."
+      "titleZh": "OpenClaw 程式碼更新：refactor(mac): share host script test registration and 修正ture tracki…",
+      "summaryZh": "重點：refactor(mac): share host script test registration and 修正ture tracking (#227385)..."
     },
     {
       "id": 2,
-      "title": "improve(agents): prepare turn instructions while history loads (#227167)",
-      "link": "https://github.com/openclaw/openclaw/commit/4f00be2726f4762bfce08dd31a7b60c6bd50154d",
-      "publishedAt": "2026-12-18T14:39:50Z",
-      "summary": "improve(agents): prepare turn instructions while history loads (#227167) * perf(agents): avoid a transcript wait for turn instructions Resolve the current attempt's transcript policy once and share it with prompt preparation and replay. Retain the history dependency for tool directories that consume frozen usage rankings. * test(agents): use default deferred types in preparation proof",
+      "title": "fix: use OpenClaw in Linux app messages (#227268)",
+      "link": "https://github.com/openclaw/openclaw/commit/947456accb6b559a7375c30455412205d911afa7",
+      "publishedAt": "2026-12-18T19:27:29Z",
+      "summary": "fix: use OpenClaw in Linux app messages (#227268) Use the installed app name and explain how to recover when saved Gateways cannot open or the local runtime is missing. Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：improve(agents): prepare turn instructions while history loads (#227167)",
-      "summaryZh": "重點：improve(agents): prepare turn instructions while history loads (#227167) * perf(agents): avoid a transcript wait for tur..."
+      "titleZh": "OpenClaw 程式碼更新：修正: use OpenClaw in Linux app messages (#227268)",
+      "summaryZh": "重點：修正: use OpenClaw in Linux app messages (#227268) Use the installed app name and explain how to recover when saved Gatewa..."
     },
     {
       "id": 3,
-      "title": "refactor(tests): share maintenance locks and SQLite fixtures in state…",
-      "link": "https://github.com/openclaw/openclaw/commit/151e1d5c90ae9596063d59c917fc260c0cc9f8e5",
-      "publishedAt": "2026-12-18T14:37:09Z",
-      "summary": "refactor(tests): share maintenance locks and SQLite fixtures in state upgrade tests (#227152)",
+      "title": "fix(update): allow non-Nix installations to update inside a Nix shell…",
+      "link": "https://github.com/openclaw/openclaw/commit/a3a2ec40c1ffcd6e0637a2be8da73ad6ac4e4def",
+      "publishedAt": "2026-12-18T19:25:19Z",
+      "summary": "fix(update): allow non-Nix installations to update inside a Nix shell (#227199) * fix(update): distinguish Nix-managed installs from Nix shells * fix(update): judge Nix ownership by Nix mode and the install path A Nix development shell (IN_NIX_SHELL) says nothing about who owns the install, so npm and Git installs updated from nix develop or direnv were refused. Preflight now refuses only explicit Nix mode (OPENCLAW_NIX_MODE=1), which Gateway update.run reaches without the CLI's config guard, and installs that resolve into /nix/store. Co-authored-by: obviyus --------- Co-authored-by: Ayaan Zaidi Co-authored-by: obviyus",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：refactor(tests): share maintenance locks and SQLite 修正tures in state…",
-      "summaryZh": "重點：refactor(tests): share maintenance locks and SQLite 修正tures in state upgrade tests (#227152)..."
+      "titleZh": "OpenClaw 程式碼更新：修正(update): allow non-Nix installations to update inside a Nix shell…",
+      "summaryZh": "重點：修正(update): allow non-Nix installations to update inside a Nix shell (#227199) * 修正(update): distinguish Nix-managed ins..."
     },
     {
       "id": 4,
-      "title": "chore(test): remove unused web-fetch environment override (#227172)",
-      "link": "https://github.com/openclaw/openclaw/commit/e27f450fccf8b2450e61dc809a456daaf1e6d334",
-      "publishedAt": "2026-12-18T14:36:57Z",
-      "summary": "chore(test): remove unused web-fetch environment override (#227172)",
+      "title": "fix(update): skip non-directory PATH entries when updating Git wrappe…",
+      "link": "https://github.com/openclaw/openclaw/commit/97480b995e5f0478338c871f8b8513d3932ec223",
+      "publishedAt": "2026-12-18T19:24:51Z",
+      "summary": "fix(update): skip non-directory PATH entries when updating Git wrappers (#227190) * fix(update): skip non-directory PATH entries when scanning Git wrappers * fix(update): skip missing wrapper candidates in the inspect catch A PATH entry that is a file makes lstat fail with ENOTDIR. Treat it like a missing wrapper where the inspect error is already handled, so later PATH directories are still checked. An lstat result for a symlink never reports isFile(), so the separate symlink check was dead. Co-authored-by: obviyus --------- Co-authored-by: Ayaan Zaidi Co-authored-by: obviyus",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：chore(test): remove unused web-fetch environment override (#227172)",
-      "summaryZh": "重點：chore(test): remove unused web-fetch environment override (#227172)..."
+      "titleZh": "OpenClaw 程式碼更新：修正(update): skip non-directory PATH entries when updating Git wrappe…",
+      "summaryZh": "重點：修正(update): skip non-directory PATH entries when updating Git wrappers (#227190) * 修正(update): skip non-directory PATH e..."
     },
     {
       "id": 5,
+      "title": "十款 AI 皮膚癌檢測 App 實測，沒有一款能同時通過準確度門檻",
+      "link": "https://technews.tw/2026/12/19/stop-trusting-ai-dermatology-apps/",
+      "publishedAt": "Fri, 18 Dec 2026 16:00:59 +0000",
+      "summary": "美國西北大學（Northwestern University）醫學團隊近期進行的一項研究指出，市面上 10 款 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
+      "title": "最年輕「死亡」星系仍藏大量氣體，恆星停產之謎加深",
+      "link": "https://technews.tw/2026/12/19/massive-gas-reserves-persist-around-a-dead-galaxy/",
+      "publishedAt": "Fri, 18 Dec 2026 16:00:25 +0000",
+      "summary": "天文學家在目前已知最早停止形成恆星的星系周圍，發現了大量可用來形成新恆星的氣體。這個名為 RUBIES-UDS [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 7,
+      "title": "天王星與海王星磁極恐在數十年內劇烈漂移，電腦模擬揭冰巨星異常磁場之謎",
+      "link": "https://technews.tw/2026/12/19/uranus-neptune-magnetic-poles-drift-decades/",
+      "publishedAt": "Fri, 18 Dec 2026 16:00:05 +0000",
+      "summary": "美國德州大學奧斯汀分校（UT Austin）等研究團隊的電腦模擬顯示，天王星與海王星內部的極端條件，可能讓兩顆 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 8,
       "title": "名錶品牌OMEGA線上商店漏洞被濫用，外洩2017至2021年下單客戶個資",
       "link": "https://www.ithome.com.tw/news/181469",
       "publishedAt": "2026-12-18 12:12:54",
@@ -55,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 9,
       "title": "美國CISA警告22個漏洞遭積極利用，涵蓋思科、Fortinet、Veeam、SAP等廠商的產品",
       "link": "https://www.ithome.com.tw/news/181468",
       "publishedAt": "2026-12-18 12:12:22",
@@ -64,39 +91,12 @@
       "tag": "繁中"
     },
     {
-      "id": 7,
+      "id": 10,
       "title": "Anthropic強化Claude語音功能，支援跨App寫作及以語音交付任務",
       "link": "https://www.ithome.com.tw/news/181466",
       "publishedAt": "2026-12-18 11:12:57",
       "summary": "Anthropic周四（12/17）宣布大幅強化Claude的語音功能，包括為既有語音模式（Voice Mode）新增任務執行能力，於行動版推出即時語音翻譯（Live Translation）功能，以及於桌面版推出Quick Write功能，讓使用者能在各種App中以語音輸入文字或指揮Claude寫作。",
       "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 8,
-      "title": "Mistral公布和Nvidia合作的Mistral 5 NemoChonks模型家族，規模小但效能強大",
-      "link": "https://www.ithome.com.tw/news/181464",
-      "publishedAt": "2026-12-18 11:12:49",
-      "summary": "法國AI新創公司Mistral AI週四（12/17）以預覽版公布和Nvidia Nemotron團隊合作的模型系列Mistral 5 NemoChonks，強調規模小但具有媲美前沿模型的推理效能。 Mistral 5 NemoChonks是專指與Nvidia Nemotron團隊合作完成的Mistral 5系列。模型是在DSX AI Factory平臺上訓練，在預訓練階段由Nvidia Nemotron團隊與Mistral合作，後訓練則由Mistral獨立完成。這個名稱中的chonk隱含具備大模型等級的威力。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 9,
-      "title": "PHP發布關鍵安全更新，修補存在逾20年的Apache元件重大漏洞",
-      "link": "https://www.ithome.com.tw/news/181465",
-      "publishedAt": "2026-12-18 11:12:38",
-      "summary": "近日PHP開發團隊預告將於臺灣時間12月17日晚上10時至10時30分發布新一輪關鍵安全更新，該團隊17日也一如預期推出8.2.37、8.3.38、8.4.29、8.5.14，以及8.6.1版，修補15個漏洞，其中5個有重大風險、3個有高風險，以及7個有中度風險。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "瞄準模型合併與效能退化診斷，Appier 三篇論文獲學術會議 ICLR 肯定",
-      "link": "https://technews.tw/2026/12/18/three-appier-papers-accepted-to-iclr/",
-      "publishedAt": "Fri, 18 Dec 2026 10:24:20 +0000",
-      "summary": "Appier 研究團隊提出三篇論文，獲得全球 AI 學術頂級會議 ICLR（International Con [&#8230;]",
-      "source": "TechNews",
       "tag": "繁中"
     }
   ]
