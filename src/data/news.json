@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-18T19:31:49.824Z",
+  "generatedAt": "2026-12-18T23:23:48.788Z",
   "items": [
     {
       "id": 1,
-      "title": "refactor(mac): share host script test registration and fixture tracki…",
-      "link": "https://github.com/openclaw/openclaw/commit/5d9d69c3e973d94df4cf672affc881e98b7f1038",
-      "publishedAt": "2026-12-18T19:27:36Z",
-      "summary": "refactor(mac): share host script test registration and fixture tracking (#227385)",
+      "title": "test(cron): align one-shot startup fixtures with deferred admission (…",
+      "link": "https://github.com/openclaw/openclaw/commit/7716b7d2dd0d6de7ab4e2df73cc8deeb5e52941e",
+      "publishedAt": "2026-12-18T23:17:29Z",
+      "summary": "test(cron): align one-shot startup fixtures with deferred admission (#227540)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：refactor(mac): share host script test registration and 修正ture tracki…",
-      "summaryZh": "重點：refactor(mac): share host script test registration and 修正ture tracking (#227385)..."
+      "titleZh": "OpenClaw 程式碼更新：test(排程): align one-shot startup 修正tures with deferred admission (…",
+      "summaryZh": "重點：test(排程): align one-shot startup 修正tures with deferred admission (#227540)..."
     },
     {
       "id": 2,
-      "title": "fix: use OpenClaw in Linux app messages (#227268)",
-      "link": "https://github.com/openclaw/openclaw/commit/947456accb6b559a7375c30455412205d911afa7",
-      "publishedAt": "2026-12-18T19:27:29Z",
-      "summary": "fix: use OpenClaw in Linux app messages (#227268) Use the installed app name and explain how to recover when saved Gateways cannot open or the local runtime is missing. Co-authored-by: daniel-lxs",
+      "title": "improve(ui): skip session preview lookups when the previous roster ha…",
+      "link": "https://github.com/openclaw/openclaw/commit/28930a239bc4dae86d880fea30a8b942dc1f9e7d",
+      "publishedAt": "2026-12-18T23:17:13Z",
+      "summary": "improve(ui): skip session preview lookups when the previous roster has none (#227533)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: use OpenClaw in Linux app messages (#227268)",
-      "summaryZh": "重點：修正: use OpenClaw in Linux app messages (#227268) Use the installed app name and explain how to recover when saved Gatewa..."
+      "titleZh": "OpenClaw 程式碼更新：improve(ui): skip session preview lookups when the previous roster ha…",
+      "summaryZh": "重點：improve(ui): skip session preview lookups when the previous roster has none (#227533)..."
     },
     {
       "id": 3,
-      "title": "fix(update): allow non-Nix installations to update inside a Nix shell…",
-      "link": "https://github.com/openclaw/openclaw/commit/a3a2ec40c1ffcd6e0637a2be8da73ad6ac4e4def",
-      "publishedAt": "2026-12-18T19:25:19Z",
-      "summary": "fix(update): allow non-Nix installations to update inside a Nix shell (#227199) * fix(update): distinguish Nix-managed installs from Nix shells * fix(update): judge Nix ownership by Nix mode and the install path A Nix development shell (IN_NIX_SHELL) says nothing about who owns the install, so npm and Git installs updated from nix develop or direnv were refused. Preflight now refuses only explicit Nix mode (OPENCLAW_NIX_MODE=1), which Gateway update.run reaches without the CLI's config guard, and installs that resolve into /nix/store. Co-authored-by: obviyus --------- Co-authored-by: Ayaan Zaidi Co-authored-by: obviyus",
+      "title": "perf(gateway): avoid cloning chat phase details (#227527)",
+      "link": "https://github.com/openclaw/openclaw/commit/f6772e0dd5bdd157e87edce63437dce76622bc29",
+      "publishedAt": "2026-12-18T23:16:28Z",
+      "summary": "perf(gateway): avoid cloning chat phase details (#227527) Reuse the diagnostic queue immutable snapshot path for producer-owned chat phase details. This reduces main-thread work for chat diagnostics while preserving report timing and delivery.",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(update): allow non-Nix installations to update inside a Nix shell…",
-      "summaryZh": "重點：修正(update): allow non-Nix installations to update inside a Nix shell (#227199) * 修正(update): distinguish Nix-managed ins..."
+      "titleZh": "OpenClaw 程式碼更新：perf(Gateway): avoid cloning chat phase details (#227527)",
+      "summaryZh": "重點：perf(Gateway): avoid cloning chat phase details (#227527) Reuse the diagnostic queue immutable snapshot path for produce..."
     },
     {
       "id": 4,
-      "title": "fix(update): skip non-directory PATH entries when updating Git wrappe…",
-      "link": "https://github.com/openclaw/openclaw/commit/97480b995e5f0478338c871f8b8513d3932ec223",
-      "publishedAt": "2026-12-18T19:24:51Z",
-      "summary": "fix(update): skip non-directory PATH entries when updating Git wrappers (#227190) * fix(update): skip non-directory PATH entries when scanning Git wrappers * fix(update): skip missing wrapper candidates in the inspect catch A PATH entry that is a file makes lstat fail with ENOTDIR. Treat it like a missing wrapper where the inspect error is already handled, so later PATH directories are still checked. An lstat result for a symlink never reports isFile(), so the separate symlink check was dead. Co-authored-by: obviyus --------- Co-authored-by: Ayaan Zaidi Co-authored-by: obviyus",
+      "title": "perf(sessions): defer transcript excerpts until matches are visible (…",
+      "link": "https://github.com/openclaw/openclaw/commit/d22b466a56d3e0eb8c2ec93affe913eb539646b1",
+      "publishedAt": "2026-12-18T23:04:54Z",
+      "summary": "perf(sessions): defer transcript excerpts until matches are visible (#227512) * perf(sessions): defer transcript excerpts until matches are visible * fix(sessions): compare recent SQLite search timestamps numerically * fix(sessions): align undated search matches with decoded timestamps * fix(sessions): use numeric timestamps for equal-score search pages * refactor(sessions): share search result row type across readers * fix(sessions): stop filtered search when the selected window is empty",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(update): skip non-directory PATH entries when updating Git wrappe…",
-      "summaryZh": "重點：修正(update): skip non-directory PATH entries when updating Git wrappers (#227190) * 修正(update): skip non-directory PATH e..."
+      "titleZh": "OpenClaw 程式碼更新：perf(sessions): defer transcript excerpts until matches are visible (…",
+      "summaryZh": "重點：perf(sessions): defer transcript excerpts until matches are visible (#227512) * perf(sessions): defer transcript excerpt..."
     },
     {
       "id": 5,
