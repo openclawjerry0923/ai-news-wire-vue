@@ -1,52 +1,79 @@
 {
-  "generatedAt": "2026-12-19T15:42:21.065Z",
+  "generatedAt": "2026-12-19T19:33:45.030Z",
   "items": [
     {
       "id": 1,
-      "title": "improve(gateway): skip resending unchanged model lists on reconnect (…",
-      "link": "https://github.com/openclaw/openclaw/commit/1d0939eb9326ee29bb041397a47a0b2d656ba476",
-      "publishedAt": "2026-12-19T15:38:48Z",
-      "summary": "improve(gateway): skip resending unchanged model lists on reconnect (#218203) Let capable clients offer the revision of their held model catalog. The Gateway still authorizes and computes the current projection, but can acknowledge a match without resending the catalog. Non-negotiating clients retain the full snapshot contract. Cover independent model and hello-feature negotiation, stale offers, legacy clients and unchanged, denied and changed catalog reads. Co-authored-by: Marvinthebored Co-authored-by: Vyctor H. Brzezowski",
+      "title": "test: remove unused fixture defaults and duplicate assertions (#228266)",
+      "link": "https://github.com/openclaw/openclaw/commit/cd98174b9a823df4da410ce2eed3579064d426d3",
+      "publishedAt": "2026-12-19T19:29:29Z",
+      "summary": "test: remove unused fixture defaults and duplicate assertions (#228266)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：improve(Gateway): skip resending unchanged 模型 lists on reconnect (…",
-      "summaryZh": "重點：improve(Gateway): skip resending unchanged 模型 lists on reconnect (#218203) Let capable clients offer the revision of the..."
+      "titleZh": "OpenClaw 程式碼更新：test: remove unused 修正ture defaults and duplicate assertions (#228266)",
+      "summaryZh": "重點：test: remove unused 修正ture defaults and duplicate assertions (#228266)..."
     },
     {
       "id": 2,
-      "title": "fix: stop the model picker showing an error during startup (#228129)",
-      "link": "https://github.com/openclaw/openclaw/commit/20110c539ec0f1b0cfd97f3c97f21be8d419df0d",
-      "publishedAt": "2026-12-19T15:38:40Z",
-      "summary": "fix: stop the model picker showing an error during startup (#228129) Co-authored-by: daniel-lxs",
+      "title": "fix(ci): stabilize the Send tracing browser check (#228260)",
+      "link": "https://github.com/openclaw/openclaw/commit/727315d776a33d97cfddabb5915ef646acc01f94",
+      "publishedAt": "2026-12-19T19:23:41Z",
+      "summary": "fix(ci): stabilize the Send tracing browser check (#228260)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: stop the 模型 picker showing an error during startup (#228129)",
-      "summaryZh": "重點：修正: stop the 模型 picker showing an error during startup (#228129) Co-authored-by: daniel-lxs..."
+      "titleZh": "OpenClaw 程式碼更新：修正(ci): stabilize the Send tracing browser check (#228260)",
+      "summaryZh": "重點：修正(ci): stabilize the Send tracing browser check (#228260)..."
     },
     {
       "id": 3,
-      "title": "fix(ci): bound npm core lint for frozen sources predating the resourc…",
-      "link": "https://github.com/openclaw/openclaw/commit/c8a965d3fc9048a295fb6c1a04c1fb61825cc0bc",
-      "publishedAt": "2026-12-19T15:38:17Z",
-      "summary": "fix(ci): bound npm core lint for frozen sources predating the resource hint (#228142) Apply the #222166 worker budget only when the candidate lacks the npm marker and classifies its own host as roomy. Preserve candidate-owned selectors, explicit Go tuning, and constrained workers. Co-authored-by: vincentkoc Co-authored-by: RomneyDa",
+      "title": "improve: reduce Gateway work for streamed model replies (#228252)",
+      "link": "https://github.com/openclaw/openclaw/commit/af997aa15c3ce58ddbfd475c1dff2388665b351c",
+      "publishedAt": "2026-12-19T19:22:27Z",
+      "summary": "improve: reduce Gateway work for streamed model replies (#228252) * perf(ai): coalesce text deltas within provider SSE reads Batch adjacent text for the same item and content part before projecting provider events to the assistant stream. Flush at each body read and preserve tool, reasoning, terminal, and error order. * test(ai): align SSE coalescing proof with repository checks",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(ci): bound npm core lint for frozen sources predating the resourc…",
-      "summaryZh": "重點：修正(ci): bound npm core lint for frozen sources predating the resource hint (#228142) Apply the #222166 worker budget onl..."
+      "titleZh": "OpenClaw 程式碼更新：improve: reduce Gateway work for streamed 模型 replies (#228252)",
+      "summaryZh": "重點：improve: reduce Gateway work for streamed 模型 replies (#228252) * perf(ai): coalesce text deltas within provider SSE read..."
     },
     {
       "id": 4,
-      "title": "fix: let Antigravity manage sign-in for restricted chats (#228041)",
-      "link": "https://github.com/openclaw/openclaw/commit/ed6485f1b9f499f1ad995326e52bc27dcc9eb478",
-      "publishedAt": "2026-12-19T15:36:11Z",
-      "summary": "fix: let Antigravity manage sign-in for restricted chats (#228041) Let the native CLI determine sign-in status while preserving the legacy token link and containment controls. Exercise containment restoration with and without the token file. Co-authored-by: daniel-lxs",
+      "title": "improve(ui): reuse the selected session matcher across sidebar search…",
+      "link": "https://github.com/openclaw/openclaw/commit/0ca555b5b9773e0937b8eadee5b9b730c7a0b4af",
+      "publishedAt": "2026-12-19T19:22:00Z",
+      "summary": "improve(ui): reuse the selected session matcher across sidebar searches (#228259)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: let Antigravity manage sign-in for restricted chats (#228041)",
-      "summaryZh": "重點：修正: let Antigravity manage sign-in for restricted chats (#228041) Let the native CLI determine sign-in status while pres..."
+      "titleZh": "OpenClaw 程式碼更新：improve(ui): reuse the selected session matcher across sidebar search…",
+      "summaryZh": "重點：improve(ui): reuse the selected session matcher across sidebar searches (#228259)..."
     },
     {
       "id": 5,
+      "title": "宇宙 22 億歲時就已成形，天文學家確認目前已知最遙遠的大質量星系團",
+      "link": "https://technews.tw/2026/12/20/most-distant-massive-galaxy-cluster-ever-discovered/",
+      "publishedAt": "Sat, 19 Dec 2026 16:00:58 +0000",
+      "summary": "星系團是宇宙中由大量星系、氣體與暗物質組成的大型結構，研究其形成與演化，有助於了解宇宙大尺度結構的成長。研究團 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
+      "title": "為何女性普遍比男性長壽？大型研究曝新線索：血中「酪胺酸」偏高恐讓男性少活 0.91 年",
+      "link": "https://technews.tw/2026/12/20/higher-tyrosine-concentration-associated-shorter-lifespan-men/",
+      "publishedAt": "Sat, 19 Dec 2026 16:00:55 +0000",
+      "summary": "一項分析超過 27 萬人資料的大型研究發現，血液中「酪胺酸」濃度較高，與男性預期壽命較短有關，遺傳分析推估可能 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 7,
+      "title": "大霹靂後 13 億年即「熄火」，天文團隊確認已知最古老靜止星系群",
+      "link": "https://technews.tw/2026/12/20/universe-stopped-star-formation-subaru-telescope-earliest-galaxy-group/",
+      "publishedAt": "Sat, 19 Dec 2026 16:00:49 +0000",
+      "summary": "天文學家發現一個極為古老的星系群，其中一個星系在宇宙大霹靂後僅 13 億年就已停止形成新恆星，鄰近的數個星系卻 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 8,
       "title": "德晉遭美列入出口管制實體清單，重訊強調為前員工個人行為",
       "link": "https://finance.technews.tw/2026/12/19/dejin-added-to-u-s-export-control-entity-list/",
       "publishedAt": "Sat, 19 Dec 2026 13:30:12 +0000",
@@ -55,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 9,
       "title": "AI 比價成購物新常態，零售商面臨顧客跳槽危機",
       "link": "https://technews.tw/2026/12/19/ai-shopping-threatens-retail-loyalty-as-customers-hunt-deals/",
       "publishedAt": "Sat, 19 Dec 2026 08:30:31 +0000",
@@ -64,38 +91,11 @@
       "tag": "繁中"
     },
     {
-      "id": 7,
+      "id": 10,
       "title": "〈大衛像〉都已經 500 歲了，為何 Netflix 電影拿來開玩笑還會被告？",
       "link": "https://technews.tw/2026/12/19/why-is-netflix-being-sued-over-jokes-about-michelangelo-david/",
       "publishedAt": "Sat, 19 Dec 2026 08:00:51 +0000",
       "summary": "還記得 Netflix 動作電影〈鬼影特攻：以暴制暴〉（Six Underground）中，有一幕是劇中角色在 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 8,
-      "title": "同問題換個語言問 AI，耗電量可能差上百倍",
-      "link": "https://technews.tw/2026/12/19/ask-ai-the-same-question-in-another-language-and-its-energy-use-can-soar/",
-      "publishedAt": "Sat, 19 Dec 2026 07:55:48 +0000",
-      "summary": "最近美國密西根大學（University of Michigan）電腦科學家發現，同道題目換種語言問 AI，耗 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 9,
-      "title": "叫 AI 一次做完常後悔？OpenAI 工程師分享五步驟心法：先做原型再分段實作",
-      "link": "https://technews.tw/2026/12/19/ai-development-practical-insights/",
-      "publishedAt": "Sat, 19 Dec 2026 07:30:23 +0000",
-      "summary": "OpenAI 工程師 Thariq Shihipar 近日分享了他使用 AI 代理開發複雜專案的工作流程，強調 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "OLED 電視亮度忽明忽暗，關閉自動調光設定可改善",
-      "link": "https://technews.tw/2026/12/19/heres-what-you-should-do-if-your-oled-tv-is-randomly-getting-brighter/",
-      "publishedAt": "Sat, 19 Dec 2026 06:30:33 +0000",
-      "summary": "不少 OLED 電視用戶發現，畫面會在觀看時無預警變亮或變暗，常誤以為面板故障。科技媒體 Engadget 整 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     }
