@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-19T19:33:45.030Z",
+  "generatedAt": "2026-12-19T22:49:28.579Z",
   "items": [
     {
       "id": 1,
-      "title": "test: remove unused fixture defaults and duplicate assertions (#228266)",
-      "link": "https://github.com/openclaw/openclaw/commit/cd98174b9a823df4da410ce2eed3579064d426d3",
-      "publishedAt": "2026-12-19T19:29:29Z",
-      "summary": "test: remove unused fixture defaults and duplicate assertions (#228266)",
+      "title": "improve: show which code queued a slow session write (#228264)",
+      "link": "https://github.com/openclaw/openclaw/commit/22189dc7cff7cee828848659ee4ff11f3a4111f2",
+      "publishedAt": "2026-12-19T22:46:34Z",
+      "summary": "improve: show which code queued a slow session write (#228264) * improve: show which code queued a slow session write Slow session entry writes reported only their operation label, and more than 70 files write through that path, so a busy agent database writer queue could not be traced to the code that fills it. Record a stack at the two session entry write funnels while the caller is still on the synchronous stack, and add a short caller field to the slow SQLite session write warning and the openclaw.session.write diagnostics channel. Formatting runs only for slow writes or when a subscriber is attached. Anonymous frames keep only the file name; constructor and aliased method frames keep their function name. Runtime frames, Promise combinator frames included, are skipped. * improve: list the session write caller in the PR wrapper inventory The new session-write-caller module is imported by the session entry write path, which the trusted-anchor PR wrapper extracts. Without it in scripts/pr-lib/wrapper-components.txt, the wrapper inventory test and the wrapper source closure test fail on the PR.",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：test: remove unused 修正ture defaults and duplicate assertions (#228266)",
-      "summaryZh": "重點：test: remove unused 修正ture defaults and duplicate assertions (#228266)..."
+      "titleZh": "OpenClaw 程式碼更新：improve: show which code queued a slow session write (#228264)",
+      "summaryZh": "重點：improve: show which code queued a slow session write (#228264) * improve: show which code queued a slow session write Sl..."
     },
     {
       "id": 2,
-      "title": "fix(ci): stabilize the Send tracing browser check (#228260)",
-      "link": "https://github.com/openclaw/openclaw/commit/727315d776a33d97cfddabb5915ef646acc01f94",
-      "publishedAt": "2026-12-19T19:23:41Z",
-      "summary": "fix(ci): stabilize the Send tracing browser check (#228260)",
+      "title": "perf(database): cache and linearize SQL normalization in statement ob…",
+      "link": "https://github.com/openclaw/openclaw/commit/62691679d6bc05942083a26421cad897fdbba8ee",
+      "publishedAt": "2026-12-19T22:37:53Z",
+      "summary": "perf(database): cache and linearize SQL normalization in statement observation (#228361) Adds a bounded per-engine LRU cache (2,048 entries, Co-authored-by: Ayaan Zaidi",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(ci): stabilize the Send tracing browser check (#228260)",
-      "summaryZh": "重點：修正(ci): stabilize the Send tracing browser check (#228260)..."
+      "titleZh": "OpenClaw 程式碼更新：perf(database): cache and linearize SQL normalization in statement ob…",
+      "summaryZh": "重點：perf(database): cache and linearize SQL normalization in statement observation (#228361) Adds a bounded per-engine LRU c..."
     },
     {
       "id": 3,
-      "title": "improve: reduce Gateway work for streamed model replies (#228252)",
-      "link": "https://github.com/openclaw/openclaw/commit/af997aa15c3ce58ddbfd475c1dff2388665b351c",
-      "publishedAt": "2026-12-19T19:22:27Z",
-      "summary": "improve: reduce Gateway work for streamed model replies (#228252) * perf(ai): coalesce text deltas within provider SSE reads Batch adjacent text for the same item and content part before projecting provider events to the assistant stream. Flush at each body read and preserve tool, reasoning, terminal, and error order. * test(ai): align SSE coalescing proof with repository checks",
+      "title": "perf(trajectory): reuse serialized snapshot fragments for integrity (…",
+      "link": "https://github.com/openclaw/openclaw/commit/8a823035b64f0cc44236b782edd3eef6843b6c8e",
+      "publishedAt": "2026-12-19T22:28:23Z",
+      "summary": "perf(trajectory): reuse serialized snapshot fragments for integrity (#228355)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：improve: reduce Gateway work for streamed 模型 replies (#228252)",
-      "summaryZh": "重點：improve: reduce Gateway work for streamed 模型 replies (#228252) * perf(ai): coalesce text deltas within provider SSE read..."
+      "titleZh": "OpenClaw 程式碼更新：perf(trajectory): reuse serialized snapshot fragments for integrity (…",
+      "summaryZh": "重點：perf(trajectory): reuse serialized snapshot fragments for integrity (#228355)..."
     },
     {
       "id": 4,
-      "title": "improve(ui): reuse the selected session matcher across sidebar search…",
-      "link": "https://github.com/openclaw/openclaw/commit/0ca555b5b9773e0937b8eadee5b9b730c7a0b4af",
-      "publishedAt": "2026-12-19T19:22:00Z",
-      "summary": "improve(ui): reuse the selected session matcher across sidebar searches (#228259)",
+      "title": "test(ci): report missing Send trace relationships (#228359)",
+      "link": "https://github.com/openclaw/openclaw/commit/fd43af46086c3857edd6e22673283c6733d88aa9",
+      "publishedAt": "2026-12-19T22:27:53Z",
+      "summary": "test(ci): report missing Send trace relationships (#228359)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：improve(ui): reuse the selected session matcher across sidebar search…",
-      "summaryZh": "重點：improve(ui): reuse the selected session matcher across sidebar searches (#228259)..."
+      "titleZh": "OpenClaw 程式碼更新：test(ci): report missing Send trace relationships (#228359)",
+      "summaryZh": "重點：test(ci): report missing Send trace relationships (#228359)..."
     },
     {
       "id": 5,
