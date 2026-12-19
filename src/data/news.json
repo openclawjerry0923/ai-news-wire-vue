@@ -1,52 +1,61 @@
 {
-  "generatedAt": "2026-12-19T10:29:28.546Z",
+  "generatedAt": "2026-12-19T15:42:21.065Z",
   "items": [
     {
       "id": 1,
-      "title": "fix(ci): distinguish the November Gateway handoff from a duplicate in…",
-      "link": "https://github.com/openclaw/openclaw/commit/4b137c7738f2cda6d35b0112b5d4b2530ceb9797",
-      "publishedAt": "2026-12-19T10:24:30Z",
-      "summary": "fix(ci): distinguish the November Gateway handoff from a duplicate installer start (#227972) Follow up #227954 on the conventional published 2026.11.33 to 2026.11.34 route. Require the full recorded installation-replacement SIGUSR2 trigger, both owned endpoints, ordered manager and boot identities, and one verified Doctor restoration. A missing-chunks label alone is not proof. Preserve the one-start default and independent snapshots. Co-authored-by: vincentkoc Co-authored-by: RomneyDa",
+      "title": "improve(gateway): skip resending unchanged model lists on reconnect (…",
+      "link": "https://github.com/openclaw/openclaw/commit/1d0939eb9326ee29bb041397a47a0b2d656ba476",
+      "publishedAt": "2026-12-19T15:38:48Z",
+      "summary": "improve(gateway): skip resending unchanged model lists on reconnect (#218203) Let capable clients offer the revision of their held model catalog. The Gateway still authorizes and computes the current projection, but can acknowledge a match without resending the catalog. Non-negotiating clients retain the full snapshot contract. Cover independent model and hello-feature negotiation, stale offers, legacy clients and unchanged, denied and changed catalog reads. Co-authored-by: Marvinthebored Co-authored-by: Vyctor H. Brzezowski",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(ci): distinguish the November Gateway handoff from a duplicate in…",
-      "summaryZh": "重點：修正(ci): distinguish the November Gateway handoff from a duplicate installer start (#227972) Follow up #227954 on the con..."
+      "titleZh": "OpenClaw 程式碼更新：improve(Gateway): skip resending unchanged 模型 lists on reconnect (…",
+      "summaryZh": "重點：improve(Gateway): skip resending unchanged 模型 lists on reconnect (#218203) Let capable clients offer the revision of the..."
     },
     {
       "id": 2,
-      "title": "docs(maintainer): flag XYDT and PR farming patterns in triage (#227982)",
-      "link": "https://github.com/openclaw/openclaw/commit/d3aaa73981ed748bc06c6cd72af9ad4341cd756b",
-      "publishedAt": "2026-12-19T10:22:17Z",
-      "summary": "docs(maintainer): flag XYDT and PR farming patterns in triage (#227982) ## What Problem This Solves Maintainers keep spending review time on PRs from accounts that farm contributions: a high volume of fixes for problems no user has reported, often linked to an issue the same account filed shortly before. One group, XYDT (xydigit.com), sends a large share of these. The maintainer guide had nothing on spotting this pattern or how to handle it. ## User Impact Maintainers can spot farmed PRs early and handle them consistently, without spending review or proof time on PRs that don't meet the contribution rules. ## Why This Change Was Made Adds a \"PR farming\" section to the maintainer triage reference: - names XYDT as an example, with how to check commit emails and the login patterns they use - lists signals that apply to any author (self-filed issue then a PR soon after, code-reading bugs with no real-run evidence, one fix split into a PR per caller, accounts staying just under the open-PR limit) - handling: apply the \"Fix problems people actually hit\" rule in CONTRIBUTING.md; a real bug class gets one root-cause fix; bulk closes and blocks still need maintainer authority The main maintainer skill gets a one-line pointer to it. ## Evidence Docs-only. `git diff --check` is clean and the relative links resolve. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "title": "fix: stop the model picker showing an error during startup (#228129)",
+      "link": "https://github.com/openclaw/openclaw/commit/20110c539ec0f1b0cfd97f3c97f21be8d419df0d",
+      "publishedAt": "2026-12-19T15:38:40Z",
+      "summary": "fix: stop the model picker showing an error during startup (#228129) Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：文件(maintainer): flag XYDT and PR farming patterns in triage (#227982)",
-      "summaryZh": "重點：文件(maintainer): flag XYDT and PR farming patterns in triage (#227982) ## What Problem This Solves Maintainers keep spend..."
+      "titleZh": "OpenClaw 程式碼更新：修正: stop the 模型 picker showing an error during startup (#228129)",
+      "summaryZh": "重點：修正: stop the 模型 picker showing an error during startup (#228129) Co-authored-by: daniel-lxs..."
     },
     {
       "id": 3,
-      "title": "chore: remove unused test inputs and redundant membership checks (#22…",
-      "link": "https://github.com/openclaw/openclaw/commit/e829ca0e43187e2cbc9c4c593d5f7df8e63f46df",
-      "publishedAt": "2026-12-19T10:19:40Z",
-      "summary": "chore: remove unused test inputs and redundant membership checks (#227978)",
+      "title": "fix(ci): bound npm core lint for frozen sources predating the resourc…",
+      "link": "https://github.com/openclaw/openclaw/commit/c8a965d3fc9048a295fb6c1a04c1fb61825cc0bc",
+      "publishedAt": "2026-12-19T15:38:17Z",
+      "summary": "fix(ci): bound npm core lint for frozen sources predating the resource hint (#228142) Apply the #222166 worker budget only when the candidate lacks the npm marker and classifies its own host as roomy. Preserve candidate-owned selectors, explicit Go tuning, and constrained workers. Co-authored-by: vincentkoc Co-authored-by: RomneyDa",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：chore: remove unused test inputs and redundant membership checks (#22…",
-      "summaryZh": "重點：chore: remove unused test inputs and redundant membership checks (#227978)..."
+      "titleZh": "OpenClaw 程式碼更新：修正(ci): bound npm core lint for frozen sources predating the resourc…",
+      "summaryZh": "重點：修正(ci): bound npm core lint for frozen sources predating the resource hint (#228142) Apply the #222166 worker budget onl..."
     },
     {
       "id": 4,
-      "title": "fix: prewarm recent sandbox templates after Gateway restart (#227967)",
-      "link": "https://github.com/openclaw/openclaw/commit/8c61133f77af54f4b46c094a44176428fac44d0a",
-      "publishedAt": "2026-12-19T10:17:36Z",
-      "summary": "fix: prewarm recent sandbox templates after Gateway restart (#227967) Restore recent managed source recipes from ready templates so idle prewarm can refresh them before the next sandbox start. Retry busy startup admission promptly and preserve the existing sandbox eligibility and checkout path.",
+      "title": "fix: let Antigravity manage sign-in for restricted chats (#228041)",
+      "link": "https://github.com/openclaw/openclaw/commit/ed6485f1b9f499f1ad995326e52bc27dcc9eb478",
+      "publishedAt": "2026-12-19T15:36:11Z",
+      "summary": "fix: let Antigravity manage sign-in for restricted chats (#228041) Let the native CLI determine sign-in status while preserving the legacy token link and containment controls. Exercise containment restoration with and without the token file. Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: prewarm recent sandbox templates after Gateway restart (#227967)",
-      "summaryZh": "重點：修正: prewarm recent sandbox templates after Gateway restart (#227967) Restore recent managed source recipes from ready te..."
+      "titleZh": "OpenClaw 程式碼更新：修正: let Antigravity manage sign-in for restricted chats (#228041)",
+      "summaryZh": "重點：修正: let Antigravity manage sign-in for restricted chats (#228041) Let the native CLI determine sign-in status while pres..."
     },
     {
       "id": 5,
+      "title": "德晉遭美列入出口管制實體清單，重訊強調為前員工個人行為",
+      "link": "https://finance.technews.tw/2026/12/19/dejin-added-to-u-s-export-control-entity-list/",
+      "publishedAt": "Sat, 19 Dec 2026 13:30:12 +0000",
+      "summary": "美國商務部工業與安全局（BIS）於18日宣布，新增47個實體列入出口管制「實體清單」（Entity List） [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
       "title": "AI 比價成購物新常態，零售商面臨顧客跳槽危機",
       "link": "https://technews.tw/2026/12/19/ai-shopping-threatens-retail-loyalty-as-customers-hunt-deals/",
       "publishedAt": "Sat, 19 Dec 2026 08:30:31 +0000",
@@ -55,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 7,
       "title": "〈大衛像〉都已經 500 歲了，為何 Netflix 電影拿來開玩笑還會被告？",
       "link": "https://technews.tw/2026/12/19/why-is-netflix-being-sued-over-jokes-about-michelangelo-david/",
       "publishedAt": "Sat, 19 Dec 2026 08:00:51 +0000",
@@ -64,7 +73,7 @@
       "tag": "繁中"
     },
     {
-      "id": 7,
+      "id": 8,
       "title": "同問題換個語言問 AI，耗電量可能差上百倍",
       "link": "https://technews.tw/2026/12/19/ask-ai-the-same-question-in-another-language-and-its-energy-use-can-soar/",
       "publishedAt": "Sat, 19 Dec 2026 07:55:48 +0000",
@@ -73,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 8,
+      "id": 9,
       "title": "叫 AI 一次做完常後悔？OpenAI 工程師分享五步驟心法：先做原型再分段實作",
       "link": "https://technews.tw/2026/12/19/ai-development-practical-insights/",
       "publishedAt": "Sat, 19 Dec 2026 07:30:23 +0000",
@@ -82,20 +91,11 @@
       "tag": "繁中"
     },
     {
-      "id": 9,
+      "id": 10,
       "title": "OLED 電視亮度忽明忽暗，關閉自動調光設定可改善",
       "link": "https://technews.tw/2026/12/19/heres-what-you-should-do-if-your-oled-tv-is-randomly-getting-brighter/",
       "publishedAt": "Sat, 19 Dec 2026 06:30:33 +0000",
       "summary": "不少 OLED 電視用戶發現，畫面會在觀看時無預警變亮或變暗，常誤以為面板故障。科技媒體 Engadget 整 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "Google 一年狂推四款第八代 TPU：改採封裝、記憶體升級，為何牽動台灣供應鏈？",
-      "link": "https://finance.technews.tw/2026/12/19/why-google-tpus-getting-smaller-ai-agent-era/",
-      "publishedAt": "Sat, 19 Dec 2026 06:00:28 +0000",
-      "summary": "今年 4 月的 Google Cloud Next 上，Google 首度在同一代 TPU 中推出兩款產品，分 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     }
