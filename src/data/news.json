@@ -1,52 +1,79 @@
 {
-  "generatedAt": "2026-12-19T22:49:28.579Z",
+  "generatedAt": "2026-12-20T01:42:53.178Z",
   "items": [
     {
       "id": 1,
-      "title": "improve: show which code queued a slow session write (#228264)",
-      "link": "https://github.com/openclaw/openclaw/commit/22189dc7cff7cee828848659ee4ff11f3a4111f2",
-      "publishedAt": "2026-12-19T22:46:34Z",
-      "summary": "improve: show which code queued a slow session write (#228264) * improve: show which code queued a slow session write Slow session entry writes reported only their operation label, and more than 70 files write through that path, so a busy agent database writer queue could not be traced to the code that fills it. Record a stack at the two session entry write funnels while the caller is still on the synchronous stack, and add a short caller field to the slow SQLite session write warning and the openclaw.session.write diagnostics channel. Formatting runs only for slow writes or when a subscriber is attached. Anonymous frames keep only the file name; constructor and aliased method frames keep their function name. Runtime frames, Promise combinator frames included, are skipped. * improve: list the session write caller in the PR wrapper inventory The new session-write-caller module is imported by the session entry write path, which the trusted-anchor PR wrapper extracts. Without it in scripts/pr-lib/wrapper-components.txt, the wrapper inventory test and the wrapper source closure test fail on the PR.",
+      "title": "perf(trajectory): reuse prepared snapshot message JSON (#228472)",
+      "link": "https://github.com/openclaw/openclaw/commit/637cd8022599a90df5c8fbfb3b078af2538eb4a7",
+      "publishedAt": "2026-12-20T01:40:16Z",
+      "summary": "perf(trajectory): reuse prepared snapshot message JSON (#228472)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：improve: show which code queued a slow session write (#228264)",
-      "summaryZh": "重點：improve: show which code queued a slow session write (#228264) * improve: show which code queued a slow session write Sl..."
+      "titleZh": "OpenClaw 程式碼更新：perf(trajectory): reuse prepared snapshot message JSON (#228472)",
+      "summaryZh": "重點：perf(trajectory): reuse prepared snapshot message JSON (#228472)..."
     },
     {
       "id": 2,
-      "title": "perf(database): cache and linearize SQL normalization in statement ob…",
-      "link": "https://github.com/openclaw/openclaw/commit/62691679d6bc05942083a26421cad897fdbba8ee",
-      "publishedAt": "2026-12-19T22:37:53Z",
-      "summary": "perf(database): cache and linearize SQL normalization in statement observation (#228361) Adds a bounded per-engine LRU cache (2,048 entries, Co-authored-by: Ayaan Zaidi",
+      "title": "fix: report ignored video durations for Runway edits, Comfy, Kie and …",
+      "link": "https://github.com/openclaw/openclaw/commit/4c7f85d1b9c162819a7b2c1e61a31449c1fd2335",
+      "publishedAt": "2026-12-20T01:40:03Z",
+      "summary": "fix: report ignored video durations for Runway edits, Comfy, Kie and Vydra (#228455) Use the existing video capability declarations to report when a provider omits the requested duration. Preserve supported duration controls and the measured length of the attachment. Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：perf(database): cache and linearize SQL normalization in statement ob…",
-      "summaryZh": "重點：perf(database): cache and linearize SQL normalization in statement observation (#228361) Adds a bounded per-engine LRU c..."
+      "titleZh": "OpenClaw 程式碼更新：修正: report ignored video durations for Runway edits, Comfy, Kie and …",
+      "summaryZh": "重點：修正: report ignored video durations for Runway edits, Comfy, Kie and Vydra (#228455) Use the existing video capability de..."
     },
     {
       "id": 3,
-      "title": "perf(trajectory): reuse serialized snapshot fragments for integrity (…",
-      "link": "https://github.com/openclaw/openclaw/commit/8a823035b64f0cc44236b782edd3eef6843b6c8e",
-      "publishedAt": "2026-12-19T22:28:23Z",
-      "summary": "perf(trajectory): reuse serialized snapshot fragments for integrity (#228355)",
+      "title": "test: simplify private fixture inputs and scanner assertions (#228475)",
+      "link": "https://github.com/openclaw/openclaw/commit/abb6341e2a100a9c71deac0e8a24ada52a5fb2ae",
+      "publishedAt": "2026-12-20T01:33:26Z",
+      "summary": "test: simplify private fixture inputs and scanner assertions (#228475)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：perf(trajectory): reuse serialized snapshot fragments for integrity (…",
-      "summaryZh": "重點：perf(trajectory): reuse serialized snapshot fragments for integrity (#228355)..."
+      "titleZh": "OpenClaw 程式碼更新：test: simplify private 修正ture inputs and scanner assertions (#228475)",
+      "summaryZh": "重點：test: simplify private 修正ture inputs and scanner assertions (#228475)..."
     },
     {
       "id": 4,
-      "title": "test(ci): report missing Send trace relationships (#228359)",
-      "link": "https://github.com/openclaw/openclaw/commit/fd43af46086c3857edd6e22673283c6733d88aa9",
-      "publishedAt": "2026-12-19T22:27:53Z",
-      "summary": "test(ci): report missing Send trace relationships (#228359)",
+      "title": "chore: prevent intermittent timeouts in background exec follow-up tes…",
+      "link": "https://github.com/openclaw/openclaw/commit/fbeb9ad167510bdf548f130d94c3a4678dbf09cb",
+      "publishedAt": "2026-12-20T01:30:22Z",
+      "summary": "chore: prevent intermittent timeouts in background exec follow-up tests (#228456) Check for the release file immediately and every 50 ms so the child cannot miss it while the watcher starts. Keep the existing assertions and timeouts. Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：test(ci): report missing Send trace relationships (#228359)",
-      "summaryZh": "重點：test(ci): report missing Send trace relationships (#228359)..."
+      "titleZh": "OpenClaw 程式碼更新：chore: prevent intermittent timeouts in background exec follow-up tes…",
+      "summaryZh": "重點：chore: prevent intermittent timeouts in background exec follow-up tests (#228456) Check for the 版本發布 file immediately an..."
     },
     {
       "id": 5,
+      "title": "記憶體漲價衝擊 PC 買氣！宏碁陳俊聖：筆電短期難降價，消化近千億存貨成當務之急",
+      "link": "https://finance.technews.tw/2026/12/20/memory-price-hikes-hurt-pc-demand-acer-jason-chen-laptop-price-drops/",
+      "publishedAt": "Sun, 20 Dec 2026 01:00:53 +0000",
+      "summary": "記憶體漲價，終於讓消費者買不下手了。《財訊》報導，宏碁董事長暨執行長陳俊聖 16 日透露，記憶體與固態硬碟（S [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
+      "title": "Joytel 創辦人推新創 SNX，宣稱以 AI 打造去中心化軌道網路並自建兩座美國地面站",
+      "link": "https://technews.tw/2026/12/20/joytel-founder-launches-snx-ai-satellite-constellations/",
+      "publishedAt": "Sun, 20 Dec 2026 00:30:23 +0000",
+      "summary": "網路與光纖業者 Joytel 創辦人 Mark Marques 近日公布新事業 SNX（Space Netwo [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 7,
+      "title": "台股鬼故事變多時，指數就可能超跌！富邦投顧喊明年上 5 萬 5，怎麼選股一表看",
+      "link": "https://finance.technews.tw/2026/12/20/taiwan-stocks-ghost-stories-oversold-fubon-55000-stock-selection/",
+      "publishedAt": "Sun, 20 Dec 2026 00:00:38 +0000",
+      "summary": "展望明年，富邦投顧董事長陳奕光認為，美國聯準會貨幣政策將「由緊轉鬆」，而受惠 AI 投資效益持續發酵，有益企業 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 8,
       "title": "宇宙 22 億歲時就已成形，天文學家確認目前已知最遙遠的大質量星系團",
       "link": "https://technews.tw/2026/12/20/most-distant-massive-galaxy-cluster-ever-discovered/",
       "publishedAt": "Sat, 19 Dec 2026 16:00:58 +0000",
@@ -55,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 9,
       "title": "為何女性普遍比男性長壽？大型研究曝新線索：血中「酪胺酸」偏高恐讓男性少活 0.91 年",
       "link": "https://technews.tw/2026/12/20/higher-tyrosine-concentration-associated-shorter-lifespan-men/",
       "publishedAt": "Sat, 19 Dec 2026 16:00:55 +0000",
@@ -64,38 +91,11 @@
       "tag": "繁中"
     },
     {
-      "id": 7,
+      "id": 10,
       "title": "大霹靂後 13 億年即「熄火」，天文團隊確認已知最古老靜止星系群",
       "link": "https://technews.tw/2026/12/20/universe-stopped-star-formation-subaru-telescope-earliest-galaxy-group/",
       "publishedAt": "Sat, 19 Dec 2026 16:00:49 +0000",
       "summary": "天文學家發現一個極為古老的星系群，其中一個星系在宇宙大霹靂後僅 13 億年就已停止形成新恆星，鄰近的數個星系卻 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 8,
-      "title": "德晉遭美列入出口管制實體清單，重訊強調為前員工個人行為",
-      "link": "https://finance.technews.tw/2026/12/19/dejin-added-to-u-s-export-control-entity-list/",
-      "publishedAt": "Sat, 19 Dec 2026 13:30:12 +0000",
-      "summary": "美國商務部工業與安全局（BIS）於18日宣布，新增47個實體列入出口管制「實體清單」（Entity List） [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 9,
-      "title": "AI 比價成購物新常態，零售商面臨顧客跳槽危機",
-      "link": "https://technews.tw/2026/12/19/ai-shopping-threatens-retail-loyalty-as-customers-hunt-deals/",
-      "publishedAt": "Sat, 19 Dec 2026 08:30:31 +0000",
-      "summary": "最新研究指出，人工智慧正從購物助手變成零售商維繫顧客關係的新變數。隨著越來越多消費者在購物時使用 AI 比價、 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "〈大衛像〉都已經 500 歲了，為何 Netflix 電影拿來開玩笑還會被告？",
-      "link": "https://technews.tw/2026/12/19/why-is-netflix-being-sued-over-jokes-about-michelangelo-david/",
-      "publishedAt": "Sat, 19 Dec 2026 08:00:51 +0000",
-      "summary": "還記得 Netflix 動作電影〈鬼影特攻：以暴制暴〉（Six Underground）中，有一幕是劇中角色在 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     }
