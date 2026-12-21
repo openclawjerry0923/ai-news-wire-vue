@@ -1,17 +1,88 @@
 {
-  "generatedAt": "2026-12-21T04:24:57.738Z",
+  "generatedAt": "2026-12-21T12:40:22.176Z",
   "items": [
     {
       "id": 1,
-      "title": "AWS警告AI代理自主攻擊大多數透過曝露的憑證而得逞",
+      "title": "Revert \"fix(ui): install fewer optional translation files for older u…",
+      "link": "https://github.com/openclaw/openclaw/commit/ffa0b042a545ce3430fd7142a05121f4c0ea6acf",
+      "publishedAt": "2026-12-21T12:34:06Z",
+      "summary": "Revert \"fix(ui): install fewer optional translation files for older updaters (#229356)\" (#229452) This reverts commit 57a9c109ed7d16ad2ab463feeb9a683adb3b8358. The first-fit grouping of optional translation dictionaries was a release-branch workaround for the older-updater installed-entry budget; the entry count is being reduced in the bundler instead (#229411). Co-authored-by: RomneyDa",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：Revert \"修正(ui): install fewer optional translation files for older u…",
+      "summaryZh": "重點：Revert \"修正(ui): install fewer optional translation files for older updaters (#229356)\" (#229452) This reverts 提交 57a9c10..."
+    },
+    {
+      "id": 2,
+      "title": "fix(status): read update history for recovery estimates on large stat…",
+      "link": "https://github.com/openclaw/openclaw/commit/66a63b28250ec3de9704a7f7ceea0496bde26259",
+      "publishedAt": "2026-12-21T12:19:27Z",
+      "summary": "fix(status): read update history for recovery estimates on large state databases (#229459) ## What Problem This Solves `openclaw status` and read-only Doctor report recovery copies as an **Incomplete estimate** on essentially every install. To read update history (which decides whether an update capture can be retired), the estimate required the state database, its `-wal` and `-shm` to fit the scan's 2 MiB metadata byte budget. A seeded `openclaw.sqlite` is already about 3 MB, so history was skipped, history-dependent copies were counted as protected, and status disagreed with `openclaw update cleanup --dry-run`. Reported in #229417. ## Change The metadata byte budget bounds reads of manifests and receipts that are loaded whole. Status reads the state database live, where the history query reads SQLite pages on demand, so file size doesn't measure its cost. In the live read scope (status), the state database family still goes through the file-safety checks (regular file, single link, no symlinked directory) and the scan's time and entry limits, but isn't charged against the byte budget. Other scopes keep the existing bound. Doctor reads through snapshots, and on a snapshot miss reading history would mean copying the whole database, so its estimate stays bounded and partial for large databases, as before. Manifests, receipts and the release trial record are still charged everywhere. ## Proof Real CLI on Linux: two succeeded update runs, a capture for the superseded one, and a state database padded to 300 MiB. `openclaw status --json`, same state: | | Before | After | | --- | --- | --- | | recovery estimate | `incomplete: true` (`metadata-byte-limit`, `eligibility-not-verified`, `unreadable-update-history`) | `incomplete: false` | | retirable | 0 | 1 (4096 bytes) | | wall time (3 runs, same host) | 5.6–9.0 s | 5.2–5.9 s | - Same state, ordinary non-repair `openclaw doctor`: exit 0, estimate stays incomplete as before, peak temp usage 24 KiB (no private database copy). - New regression in `recovery-disk-usage.test.ts`: under live reads a state DB over 2 MiB still reads history and finds the retirable capture (fails on the original code); under snapshot reuse the same state stays bounded at `metadata-byte-limit`. - `recovery-disk-usage` and `status-json` tests: 15/15. Fixes #229417 Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(status): read update history for recovery estimates on large stat…",
+      "summaryZh": "重點：修正(status): read update history for recovery estimates on large state databases (#229459) ## What Problem This Solves `O..."
+    },
+    {
+      "id": 3,
+      "title": "perf(gateway): skip unused session disclosure comparisons at startup …",
+      "link": "https://github.com/openclaw/openclaw/commit/645a8b093c9b73fd54bc45e353ff9cc48c9b4c26",
+      "publishedAt": "2026-12-21T12:18:47Z",
+      "summary": "perf(gateway): skip unused session disclosure comparisons at startup (#229457)",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：perf(Gateway): skip unused session disclosure comparisons at startup …",
+      "summaryZh": "重點：perf(Gateway): skip unused session disclosure comparisons at startup (#229457)..."
+    },
+    {
+      "id": 4,
+      "title": "fix(gateway): revalidate node placement grants after transient write …",
+      "link": "https://github.com/openclaw/openclaw/commit/72a7ecfa2ff978c060ee89b6fdfbe2a94ae59a85",
+      "publishedAt": "2026-12-21T12:14:08Z",
+      "summary": "fix(gateway): revalidate node placement grants after transient write contention (#229444) Keep the released consume signature and defer transient contention before revalidating the standing grant. Co-authored-by: RomneyDa",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(Gateway): revalidate node placement grants after transient write …",
+      "summaryZh": "重點：修正(Gateway): revalidate node placement grants after transient write contention (#229444) Keep the 版本發布d consume signatur..."
+    },
+    {
+      "id": 5,
+      "title": "AWS首度揭露與自主AI代理攻擊交手的情況，用戶外洩憑證是入侵受害組織主要管道",
       "link": "https://www.ithome.com.tw/news/181502",
       "publishedAt": "2026-12-21 12:12:28",
-      "summary": "近期攻擊者利用AI代理攻擊框架（AOF）進行活動的現象越來越氾濫，其中最常出現在資安事故的AOF是ARTEX,，由於這類活動的攻擊以機器自動化速度快速進行，對於防守方而言往往難以應付。雲端服務公司AWS在12月18日於一篇部落格文章中，透露他們對相關攻擊活動的觀察．指出大部分的攻擊活動存在共通的特徵，那就是藉由曝露或外流的憑證成功入侵受害組織內部環境。",
+      "summary": "近期攻擊者利用AI代理攻擊框架（AOF）進行活動的現象越來越氾濫，其中最常出現在資安事故的AOF是ARTEX，由於這類活動的攻擊以機器自動化速度快速進行，對於防守方而言往往難以應付。雲端服務公司AWS在12月18日透露，根據該公司對相關攻擊活動的事件回應與觀察，大部分的事故存在共通特徵，那就是藉由曝露或外流的憑證成功入侵受害組織內部環境。",
       "source": "iThome",
       "tag": "繁中"
     },
     {
-      "id": 2,
+      "id": 6,
+      "title": "Google開源程式碼圖譜工具SpannerCG，AI程式開發代理人Token用量最多減半",
+      "link": "https://www.ithome.com.tw/news/181494",
+      "publishedAt": "2026-12-21 12:12:16",
+      "summary": "Google Cloud於12月19日推出開源程式碼圖譜工具Spanner Code Graph（SpannerCG），透過旗下資料庫Spanner的圖形功能Spanner Graph，將程式碼之間的相依關係建成圖譜，減少AI程式開發代理人反覆搜尋及讀",
+      "source": "iThome",
+      "tag": "繁中"
+    },
+    {
+      "id": 7,
+      "title": "Acronis的cPanel與WHM備份外掛程式存在6個漏洞，其中兩個已遭實際利用",
+      "link": "https://www.ithome.com.tw/news/181504",
+      "publishedAt": "2026-12-21 12:12:11",
+      "summary": "Acronis用於搭配cPanel與WebHost Manager（WHM）的備份外掛程式，於12月15日發布更新，一共修補6個資安漏洞，其中5個為高風險、一個為中度風險。Acronis於12月17日更新公告，指出其中兩個漏洞CVE-2026-152070與CVE-2026-152079，已遭攻擊者用於有限且具針對性的攻擊。",
+      "source": "iThome",
+      "tag": "繁中"
+    },
+    {
+      "id": 8,
+      "title": "OpenAI揭AI動態漏洞利用新手法，過去難以利用的記憶體安全漏洞恐面臨更高風險",
+      "link": "https://www.ithome.com.tw/news/181505",
+      "publishedAt": "2026-12-21 12:12:10",
+      "summary": "AI對軟體安全帶來的威脅，不僅在於加快漏洞挖掘速度，也在於提高漏洞利用的成功率，以及降低開發可靠漏洞利用程式的技術門檻。OpenAI於12月15日公布一項資安研究成果，揭露名為Dynamic Weird Machine Programming的漏洞利用新手法，並呼籲防禦方重新檢視既有的漏洞可利用性評估及修補優先順序。",
+      "source": "iThome",
+      "tag": "繁中"
+    },
+    {
+      "id": 9,
       "title": "微軟揭露Azure儲存大規模服務中斷原因，內部安全掃描觸發主機代理程式潛藏缺陷",
       "link": "https://www.ithome.com.tw/news/181501",
       "publishedAt": "2026-12-21 11:12:57",
@@ -20,84 +91,13 @@
       "tag": "繁中"
     },
     {
-      "id": 3,
+      "id": 10,
       "title": "Google Search限制桌機版未登入使用者僅能瀏覽前3頁搜尋結果",
       "link": "https://www.ithome.com.tw/news/181499",
       "publishedAt": "2026-12-21 11:12:54",
       "summary": "Google近日針對桌機版搜尋服務實施新的登入要求，未登入Google帳號者最多只能瀏覽前3頁搜尋結果，若要繼續瀏覽則須登入帳號。 Search Engine Roundtable報導這項變更。若使用者未登入Google帳號，或是在無痕模式（Incognito）下使用Google Search，就只會顯示前3頁搜尋結果，共30筆搜尋結果。 這項變更日前已悄悄上線。目前只限於桌機版，尚未確認是否以及何時會推向手機版。",
       "source": "iThome",
       "tag": "繁中"
-    },
-    {
-      "id": 4,
-      "title": "日本國產AI模型計畫首度交出成果，瞄準實體AI及機器人市場",
-      "link": "https://www.ithome.com.tw/news/181498",
-      "publishedAt": "2026-12-21 11:12:50",
-      "summary": "日本新能源暨產業技術綜合開發機構（NEDO）與日本AI新創Noetra周五（12/18）共同宣布，由日本政府主導的國產AI基礎模型開發計畫FRONTia已取得首項開發成果，推出具備1,100億及2,260億參數的兩款大型語言模型，為日本發展實體AI（Physical AI）及AI機器人奠定基礎。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 5,
-      "title": "國泰世華網銀及智能助理服務遭駭客攻擊，銀行確認攻擊者未能成功登入，但實際攻擊規模及手法仍待釐清",
-      "link": "https://www.ithome.com.tw/news/181500",
-      "publishedAt": "2026-12-21 11:12:02",
-      "summary": "國泰世華銀行多名客戶於星期日（12月20日）上午陸續在臉書社群平臺發文，表示並未操作銀行相關服務，卻收到智能助理阿發傳來的身分驗證簡訊，更有客戶發現自己的網銀登入紀錄中，出現多筆來自境外IP位址的登入失敗事件，引發外界對於銀行系統及客戶帳戶安全的疑慮。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 6,
-      "title": "Meta發表本地端模型Muse Glimmer 1.5，效能媲美數千億參數模型",
-      "link": "https://www.ithome.com.tw/news/181496",
-      "publishedAt": "2026-12-21 10:12:48",
-      "summary": "Meta週五（12/18）公布新版地端開放權重多模態模型Muse Glimmer 1.5，可在單顆相容的消費級GPU上執行AI代理任務及複雜程式撰寫，並具備數千億參數模型等級的效能。 Muse Glimmer 1.5是今年8月Meta恢復開放模型路線發布1.0版後的最新版本。Muse Glimmer 1.5為300億參數的稠密因果語言模型，具備專屬感知編碼器（perception encoder），專為本地部署的商務工作流程和開發工作打造。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "improve: shrink the cloud worker archive by sharing code between its …",
-      "link": "https://github.com/openclaw/openclaw/commit/1cdbd5741230b14d0ef278d5ddf9dcbf225bd49b",
-      "publishedAt": "2026-12-21T04:21:05Z",
-      "summary": "improve: shrink the cloud worker archive by sharing code between its helper workers (#226282)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：improve: shrink the cloud worker archive by sharing code between its …",
-      "summaryZh": "重點：improve: shrink the cloud worker archive by sharing code between its helper workers (#226282)..."
-    },
-    {
-      "id": 8,
-      "title": "fix(test): reset readers before the capacity regression (#229227)",
-      "link": "https://github.com/openclaw/openclaw/commit/db9b06cedf5b25976b873348dfab5bdf743659a8",
-      "publishedAt": "2026-12-21T04:19:41Z",
-      "summary": "fix(test): reset readers before the capacity regression (#229227)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(test): reset readers before the capacity regression (#229227)",
-      "summaryZh": "重點：修正(test): reset readers before the capacity regression (#229227)..."
-    },
-    {
-      "id": 9,
-      "title": "fix: keep chats connected when changing composer predictions (#229035)",
-      "link": "https://github.com/openclaw/openclaw/commit/14089c977fb50b31799014e9c2038faf14d6b266",
-      "publishedAt": "2026-12-21T04:18:22Z",
-      "summary": "fix: keep chats connected when changing composer predictions (#229035)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep chats connected when changing composer predictions (#229035)",
-      "summaryZh": "重點：修正: keep chats connected when changing composer predictions (#229035)..."
-    },
-    {
-      "id": 10,
-      "title": "fix: show Claude CLI progress notes once after chat reconnects (#229034)",
-      "link": "https://github.com/openclaw/openclaw/commit/0b1e807171090d4140b6e9eb06c14346850d0f9e",
-      "publishedAt": "2026-12-21T04:16:03Z",
-      "summary": "fix: show Claude CLI progress notes once after chat reconnects (#229034) * fix: show Claude CLI tool commentary once after chat reconnects * fix: preserve repeated tool commentary across history refreshes",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: show Claude CLI progress notes once after chat reconnects (#229034)",
-      "summaryZh": "重點：修正: show Claude CLI progress notes once after chat reconnects (#229034) * 修正: show Claude CLI tool commentary once after..."
     }
   ]
 }
