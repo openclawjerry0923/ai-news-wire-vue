@@ -1,52 +1,61 @@
 {
-  "generatedAt": "2026-12-21T12:40:22.176Z",
+  "generatedAt": "2026-12-21T21:29:02.510Z",
   "items": [
     {
       "id": 1,
-      "title": "Revert \"fix(ui): install fewer optional translation files for older u…",
-      "link": "https://github.com/openclaw/openclaw/commit/ffa0b042a545ce3430fd7142a05121f4c0ea6acf",
-      "publishedAt": "2026-12-21T12:34:06Z",
-      "summary": "Revert \"fix(ui): install fewer optional translation files for older updaters (#229356)\" (#229452) This reverts commit 57a9c109ed7d16ad2ab463feeb9a683adb3b8358. The first-fit grouping of optional translation dictionaries was a release-branch workaround for the older-updater installed-entry budget; the entry count is being reduced in the bundler instead (#229411). Co-authored-by: RomneyDa",
+      "title": "docs: show how to use TinyFish for web search (#229830)",
+      "link": "https://github.com/openclaw/openclaw/commit/4425d7df7cb1d8f379ae96cbe32c56bc7ec3d4ef",
+      "publishedAt": "2026-12-21T21:26:19Z",
+      "summary": "docs: show how to use TinyFish for web search (#229830)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：Revert \"修正(ui): install fewer optional translation files for older u…",
-      "summaryZh": "重點：Revert \"修正(ui): install fewer optional translation files for older updaters (#229356)\" (#229452) This reverts 提交 57a9c10..."
+      "titleZh": "OpenClaw 文件更新：文件: show how to use TinyFish for web search (#229830)",
+      "summaryZh": "重點：文件: show how to use TinyFish for web search (#229830)..."
     },
     {
       "id": 2,
-      "title": "fix(status): read update history for recovery estimates on large stat…",
-      "link": "https://github.com/openclaw/openclaw/commit/66a63b28250ec3de9704a7f7ceea0496bde26259",
-      "publishedAt": "2026-12-21T12:19:27Z",
-      "summary": "fix(status): read update history for recovery estimates on large state databases (#229459) ## What Problem This Solves `openclaw status` and read-only Doctor report recovery copies as an **Incomplete estimate** on essentially every install. To read update history (which decides whether an update capture can be retired), the estimate required the state database, its `-wal` and `-shm` to fit the scan's 2 MiB metadata byte budget. A seeded `openclaw.sqlite` is already about 3 MB, so history was skipped, history-dependent copies were counted as protected, and status disagreed with `openclaw update cleanup --dry-run`. Reported in #229417. ## Change The metadata byte budget bounds reads of manifests and receipts that are loaded whole. Status reads the state database live, where the history query reads SQLite pages on demand, so file size doesn't measure its cost. In the live read scope (status), the state database family still goes through the file-safety checks (regular file, single link, no symlinked directory) and the scan's time and entry limits, but isn't charged against the byte budget. Other scopes keep the existing bound. Doctor reads through snapshots, and on a snapshot miss reading history would mean copying the whole database, so its estimate stays bounded and partial for large databases, as before. Manifests, receipts and the release trial record are still charged everywhere. ## Proof Real CLI on Linux: two succeeded update runs, a capture for the superseded one, and a state database padded to 300 MiB. `openclaw status --json`, same state: | | Before | After | | --- | --- | --- | | recovery estimate | `incomplete: true` (`metadata-byte-limit`, `eligibility-not-verified`, `unreadable-update-history`) | `incomplete: false` | | retirable | 0 | 1 (4096 bytes) | | wall time (3 runs, same host) | 5.6–9.0 s | 5.2–5.9 s | - Same state, ordinary non-repair `openclaw doctor`: exit 0, estimate stays incomplete as before, peak temp usage 24 KiB (no private database copy). - New regression in `recovery-disk-usage.test.ts`: under live reads a state DB over 2 MiB still reads history and finds the retirable capture (fails on the original code); under snapshot reuse the same state stays bounded at `metadata-byte-limit`. - `recovery-disk-usage` and `status-json` tests: 15/15. Fixes #229417 Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "title": "chore(ci): clear inherited TUI mock and assertion failures in strict …",
+      "link": "https://github.com/openclaw/openclaw/commit/1f59d5f5522b816490afcb47cb4e4cec05e28b9a",
+      "publishedAt": "2026-12-21T21:21:52Z",
+      "summary": "chore(ci): clear inherited TUI mock and assertion failures in strict PR checks (#229820) Preserve real module exports in the CLI and TUI test mocks and lower the unused recovery assertion allowance from two to one. Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(status): read update history for recovery estimates on large stat…",
-      "summaryZh": "重點：修正(status): read update history for recovery estimates on large state databases (#229459) ## What Problem This Solves `O..."
+      "titleZh": "OpenClaw 程式碼更新：chore(ci): clear inherited TUI mock and assertion failures in strict …",
+      "summaryZh": "重點：chore(ci): clear inherited TUI mock and assertion failures in strict PR checks (#229820) Preserve real module exports in..."
     },
     {
       "id": 3,
-      "title": "perf(gateway): skip unused session disclosure comparisons at startup …",
-      "link": "https://github.com/openclaw/openclaw/commit/645a8b093c9b73fd54bc45e353ff9cc48c9b4c26",
-      "publishedAt": "2026-12-21T12:18:47Z",
-      "summary": "perf(gateway): skip unused session disclosure comparisons at startup (#229457)",
+      "title": "feat: let remote gateways sign in to MCP servers that require OpenCla…",
+      "link": "https://github.com/openclaw/openclaw/commit/df9a50582e8dcc41063deced7ae106a6809570ba",
+      "publishedAt": "2026-12-21T21:17:14Z",
+      "summary": "feat: let remote gateways sign in to MCP servers that require OpenClaw's published client ID (#227957) * feat(gateway): relay Control UI MCP OAuth callbacks for metadata clients * docs(mcp): explain Control UI OAuth callback relay selection * fix(gateway): keep relayed sign-ins recoverable after a provider denial A relay callback is single use, so a denial consumed the browser's pending relay state while the Gateway kept the attempt open and told the user to go back and allow access. Allowing then returned to a relay that refused the callback. A denied relayed sign-in now returns through the relay start page, which records the state again, and the Gateway shows the denial from its continue route. Going back and allowing completes the same attempt. Direct callbacks are unchanged.",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：perf(Gateway): skip unused session disclosure comparisons at startup …",
-      "summaryZh": "重點：perf(Gateway): skip unused session disclosure comparisons at startup (#229457)..."
+      "titleZh": "OpenClaw 程式碼更新：新功能: let remote Gateways sign in to MCP servers that require OpenCla…",
+      "summaryZh": "重點：新功能: let remote Gateways sign in to MCP servers that require OpenClaw's published client ID (#227957) * 新功能(Gateway): re..."
     },
     {
       "id": 4,
-      "title": "fix(gateway): revalidate node placement grants after transient write …",
-      "link": "https://github.com/openclaw/openclaw/commit/72a7ecfa2ff978c060ee89b6fdfbe2a94ae59a85",
-      "publishedAt": "2026-12-21T12:14:08Z",
-      "summary": "fix(gateway): revalidate node placement grants after transient write contention (#229444) Keep the released consume signature and defer transient contention before revalidating the standing grant. Co-authored-by: RomneyDa",
+      "title": "fix: recognize missing Gateway units on systemd 239 (#204096)",
+      "link": "https://github.com/openclaw/openclaw/commit/8bcf0116b1ac146e8ce22e304923681db42a15b9",
+      "publishedAt": "2026-12-21T21:12:42Z",
+      "summary": "fix: recognize missing Gateway units on systemd 239 (#204096) systemd 239 reports a missing unit without the `Call failed: ` prefix that later versions add. OpenClaw treated that reply as a failed inspection, so a first source build could refuse to run on RHEL 8 family hosts. One rule now recognizes both forms. The check for a system-level unit that already owns the Gateway name had its own reader, which needed a JSON option systemd 239 lacks. It now uses the shared query, which falls back to text output. Closes #200026 Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Gateway): revalidate node placement grants after transient write …",
-      "summaryZh": "重點：修正(Gateway): revalidate node placement grants after transient write contention (#229444) Keep the 版本發布d consume signatur..."
+      "titleZh": "OpenClaw 程式碼更新：修正: recognize missing Gateway units on systemd 239 (#204096)",
+      "summaryZh": "重點：修正: recognize missing Gateway units on systemd 239 (#204096) systemd 239 reports a missing unit without the `Call failed..."
     },
     {
       "id": 5,
+      "title": "NASA 影像揭露火星冰層上的近乎完美圓洞",
+      "link": "https://technews.tw/2026/12/21/a-perfect-crater-on-mars/",
+      "publishedAt": "Mon, 21 Dec 2026 14:00:42 +0000",
+      "summary": "在火星南極終年冰封的荒原上，布滿著一層層淺淺的凹陷，看起來宛如一片巨大的乳酪。然而，在 2017 年美國太空總 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
       "title": "AWS首度揭露與自主AI代理攻擊交手的情況，用戶外洩憑證是入侵受害組織主要管道",
       "link": "https://www.ithome.com.tw/news/181502",
       "publishedAt": "2026-12-21 12:12:28",
@@ -55,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 7,
       "title": "Google開源程式碼圖譜工具SpannerCG，AI程式開發代理人Token用量最多減半",
       "link": "https://www.ithome.com.tw/news/181494",
       "publishedAt": "2026-12-21 12:12:16",
@@ -64,7 +73,7 @@
       "tag": "繁中"
     },
     {
-      "id": 7,
+      "id": 8,
       "title": "Acronis的cPanel與WHM備份外掛程式存在6個漏洞，其中兩個已遭實際利用",
       "link": "https://www.ithome.com.tw/news/181504",
       "publishedAt": "2026-12-21 12:12:11",
@@ -73,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 8,
+      "id": 9,
       "title": "OpenAI揭AI動態漏洞利用新手法，過去難以利用的記憶體安全漏洞恐面臨更高風險",
       "link": "https://www.ithome.com.tw/news/181505",
       "publishedAt": "2026-12-21 12:12:10",
@@ -82,20 +91,11 @@
       "tag": "繁中"
     },
     {
-      "id": 9,
+      "id": 10,
       "title": "微軟揭露Azure儲存大規模服務中斷原因，內部安全掃描觸發主機代理程式潛藏缺陷",
       "link": "https://www.ithome.com.tw/news/181501",
       "publishedAt": "2026-12-21 11:12:57",
       "summary": "微軟12月18日公布Azure Storage大規模服務中斷的初步調查報告，指出12月13日發生的故障，是內部安全掃描觸發主機代理程式（Host Agent）潛藏的軟體缺陷所致。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "Google Search限制桌機版未登入使用者僅能瀏覽前3頁搜尋結果",
-      "link": "https://www.ithome.com.tw/news/181499",
-      "publishedAt": "2026-12-21 11:12:54",
-      "summary": "Google近日針對桌機版搜尋服務實施新的登入要求，未登入Google帳號者最多只能瀏覽前3頁搜尋結果，若要繼續瀏覽則須登入帳號。 Search Engine Roundtable報導這項變更。若使用者未登入Google帳號，或是在無痕模式（Incognito）下使用Google Search，就只會顯示前3頁搜尋結果，共30筆搜尋結果。 這項變更日前已悄悄上線。目前只限於桌機版，尚未確認是否以及何時會推向手機版。",
       "source": "iThome",
       "tag": "繁中"
     }
