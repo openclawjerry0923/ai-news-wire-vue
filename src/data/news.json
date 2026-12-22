@@ -1,103 +1,103 @@
 {
-  "generatedAt": "2026-12-21T21:29:02.510Z",
+  "generatedAt": "2026-12-22T03:03:55.084Z",
   "items": [
     {
       "id": 1,
-      "title": "docs: show how to use TinyFish for web search (#229830)",
-      "link": "https://github.com/openclaw/openclaw/commit/4425d7df7cb1d8f379ae96cbe32c56bc7ec3d4ef",
-      "publishedAt": "2026-12-21T21:26:19Z",
-      "summary": "docs: show how to use TinyFish for web search (#229830)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：文件: show how to use TinyFish for web search (#229830)",
-      "summaryZh": "重點：文件: show how to use TinyFish for web search (#229830)..."
+      "title": "Akamai旗下Guardicore技術環境遭未經授權存取，已通知客戶並展開調查",
+      "link": "https://www.ithome.com.tw/news/181544",
+      "publishedAt": "2026-12-22 10:12:33",
+      "summary": "根據以色列媒體Calcalist旗下科技新聞網站CTech報導，12月20日Akamai著手調查一起未經授權存取事件，攻擊者曾進入Guardicore的技術環境。Akamai將這起事件描述為有限範圍的未授權存取，目前尚未公布攻擊者身分、入侵途徑及實際取得的資料或系統權限。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 2,
-      "title": "chore(ci): clear inherited TUI mock and assertion failures in strict …",
-      "link": "https://github.com/openclaw/openclaw/commit/1f59d5f5522b816490afcb47cb4e4cec05e28b9a",
-      "publishedAt": "2026-12-21T21:21:52Z",
-      "summary": "chore(ci): clear inherited TUI mock and assertion failures in strict PR checks (#229820) Preserve real module exports in the CLI and TUI test mocks and lower the unused recovery assertion allowance from two to one. Co-authored-by: daniel-lxs",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：chore(ci): clear inherited TUI mock and assertion failures in strict …",
-      "summaryZh": "重點：chore(ci): clear inherited TUI mock and assertion failures in strict PR checks (#229820) Preserve real module exports in..."
+      "title": "印度國營銀行遭駭，逾9億盧比遭非法移轉，警方調查指向OTP及交易核准機制",
+      "link": "https://www.ithome.com.tw/news/181543",
+      "publishedAt": "2026-12-22 10:12:10",
+      "summary": "印度近日發生一起值得金融業高度關注的資安事故，不僅有約9.25億盧比（3.31億元）遭非法移轉，攻擊者更疑似直接入侵銀行系統，使一次性密碼（OTP）驗證及交易雙人覆核兩道重要的安全控管機制失效，並在短短數日內執行逾千筆未經授權的轉帳交易。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 3,
-      "title": "feat: let remote gateways sign in to MCP servers that require OpenCla…",
-      "link": "https://github.com/openclaw/openclaw/commit/df9a50582e8dcc41063deced7ae106a6809570ba",
-      "publishedAt": "2026-12-21T21:17:14Z",
-      "summary": "feat: let remote gateways sign in to MCP servers that require OpenClaw's published client ID (#227957) * feat(gateway): relay Control UI MCP OAuth callbacks for metadata clients * docs(mcp): explain Control UI OAuth callback relay selection * fix(gateway): keep relayed sign-ins recoverable after a provider denial A relay callback is single use, so a denial consumed the browser's pending relay state while the Gateway kept the attempt open and told the user to go back and allow access. Allowing then returned to a relay that refused the callback. A denied relayed sign-in now returns through the relay start page, which records the state again, and the Gateway shows the denial from its continue route. Going back and allowing completes the same attempt. Direct callbacks are unchanged.",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：新功能: let remote Gateways sign in to MCP servers that require OpenCla…",
-      "summaryZh": "重點：新功能: let remote Gateways sign in to MCP servers that require OpenClaw's published client ID (#227957) * 新功能(Gateway): re..."
+      "title": "跨平臺多媒體函式庫SDL 3.6進入Beta測試，GPU API新增WebGPU及OpenXR支援",
+      "link": "https://www.ithome.com.tw/news/181540",
+      "publishedAt": "2026-12-22 09:12:58",
+      "summary": "開源跨平臺多媒體函式庫SDL（Simple DirectMedia Layer）開發團隊釋出SDL 3.6 Beta測試版，在GPU API加入WebGPU及OpenXR支援，開發者可透過同一套繪圖介面，開發在瀏覽器及虛擬實境（VR）與擴增實境（AR）頭戴式裝置上執行的應用程式。新版也新增GPU效能分析功能，並改善Linux Wayland環境的視窗管理及畫面縮放機制。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 4,
-      "title": "fix: recognize missing Gateway units on systemd 239 (#204096)",
-      "link": "https://github.com/openclaw/openclaw/commit/8bcf0116b1ac146e8ce22e304923681db42a15b9",
-      "publishedAt": "2026-12-21T21:12:42Z",
-      "summary": "fix: recognize missing Gateway units on systemd 239 (#204096) systemd 239 reports a missing unit without the `Call failed: ` prefix that later versions add. OpenClaw treated that reply as a failed inspection, so a first source build could refuse to run on RHEL 8 family hosts. One rule now recognizes both forms. The check for a system-level unit that already owns the Gateway name had its own reader, which needed a JSON option systemd 239 lacks. It now uses the shared query, which falls back to text output. Closes #200026 Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: recognize missing Gateway units on systemd 239 (#204096)",
-      "summaryZh": "重點：修正: recognize missing Gateway units on systemd 239 (#204096) systemd 239 reports a missing unit without the `Call failed..."
+      "title": "Anthropic推出Claude 5.6，強化空間推理及科研安全限制",
+      "link": "https://www.ithome.com.tw/news/181542",
+      "publishedAt": "2026-12-22 09:12:20",
+      "summary": "Anthropic周一（12/21）宣布推出Claude Opus 5.6及Claude Sonnet 5.6，大幅提升兩款模型的程式設計、視覺及空間推理能力，維持原有定價，同時強化生物學、網路安全、密碼學及AI研究等高風險領域的安全防護措施。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 5,
-      "title": "NASA 影像揭露火星冰層上的近乎完美圓洞",
-      "link": "https://technews.tw/2026/12/21/a-perfect-crater-on-mars/",
-      "publishedAt": "Mon, 21 Dec 2026 14:00:42 +0000",
-      "summary": "在火星南極終年冰封的荒原上，布滿著一層層淺淺的凹陷，看起來宛如一片巨大的乳酪。然而，在 2017 年美國太空總 [&#8230;]",
-      "source": "TechNews",
+      "title": "Palo Alto Networks併購Clutch Security，擴大身分安全布局，強化AI代理的身分識別及存取權限控管",
+      "link": "https://www.ithome.com.tw/news/181509",
+      "publishedAt": "2026-12-22 08:12:00",
+      "summary": "美國資安業者Palo Alto Networks於12月17日宣布，已簽署正式協議，將併購專注於AI代理及非人類身分（Non-Human Identity，NHI）安全的業者Clutch Security，計畫將相關技術納入旗下AI安全平臺Prisma AIRS，並與身分安全平臺Idira整合，預計",
+      "source": "iThome",
       "tag": "繁中"
     },
     {
       "id": 6,
-      "title": "AWS首度揭露與自主AI代理攻擊交手的情況，用戶外洩憑證是入侵受害組織主要管道",
-      "link": "https://www.ithome.com.tw/news/181502",
-      "publishedAt": "2026-12-21 12:12:28",
-      "summary": "近期攻擊者利用AI代理攻擊框架（AOF）進行活動的現象越來越氾濫，其中最常出現在資安事故的AOF是ARTEX，由於這類活動的攻擊以機器自動化速度快速進行，對於防守方而言往往難以應付。雲端服務公司AWS在12月18日透露，根據該公司對相關攻擊活動的事件回應與觀察，大部分的事故存在共通特徵，那就是藉由曝露或外流的憑證成功入侵受害組織內部環境。",
+      "title": "法國700家超市冷凍、冷藏系統遭駭，歐盟制裁伊朗網軍及3名軍方人員",
+      "link": "https://www.ithome.com.tw/news/181493",
+      "publishedAt": "2026-12-22 08:12:00",
+      "summary": "歐盟理事會12月14日宣布，對伊朗伊斯蘭革命衛隊旗下網路攻擊單位Shahid Kaveh及3名軍方人員實施制裁。歐盟指控該單位曾對法國及其他國家的工業控制系統（ICS）發動大規模破壞性網路攻擊。",
       "source": "iThome",
       "tag": "繁中"
     },
     {
       "id": 7,
-      "title": "Google開源程式碼圖譜工具SpannerCG，AI程式開發代理人Token用量最多減半",
-      "link": "https://www.ithome.com.tw/news/181494",
-      "publishedAt": "2026-12-21 12:12:16",
-      "summary": "Google Cloud於12月19日推出開源程式碼圖譜工具Spanner Code Graph（SpannerCG），透過旗下資料庫Spanner的圖形功能Spanner Graph，將程式碼之間的相依關係建成圖譜，減少AI程式開發代理人反覆搜尋及讀",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "fix(ci): keep chat boot within its byte budget (#229993)",
+      "link": "https://github.com/openclaw/openclaw/commit/883efbc92ff7833b9103dc660ff2553d190a1637",
+      "publishedAt": "2026-12-22T03:02:06Z",
+      "summary": "fix(ci): keep chat boot within its byte budget (#229993)",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(ci): keep chat boot within its byte budget (#229993)",
+      "summaryZh": "重點：修正(ci): keep chat boot within its byte budget (#229993)..."
     },
     {
       "id": 8,
-      "title": "Acronis的cPanel與WHM備份外掛程式存在6個漏洞，其中兩個已遭實際利用",
-      "link": "https://www.ithome.com.tw/news/181504",
-      "publishedAt": "2026-12-21 12:12:11",
-      "summary": "Acronis用於搭配cPanel與WebHost Manager（WHM）的備份外掛程式，於12月15日發布更新，一共修補6個資安漏洞，其中5個為高風險、一個為中度風險。Acronis於12月17日更新公告，指出其中兩個漏洞CVE-2026-152070與CVE-2026-152079，已遭攻擊者用於有限且具針對性的攻擊。",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "test(ci): compare effective worker limits in the hybrid planner (#229…",
+      "link": "https://github.com/openclaw/openclaw/commit/902de7fd0ef2a322d75b76461952b003ccc05ee3",
+      "publishedAt": "2026-12-22T02:59:57Z",
+      "summary": "test(ci): compare effective worker limits in the hybrid planner (#229979) Allow the planner to move a worker limit between a job and its groups. Keep checking the environment each child process receives. Co-authored-by: daniel-lxs",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：test(ci): compare effective worker limits in the hybrid planner (#229…",
+      "summaryZh": "重點：test(ci): compare effective worker limits in the hybrid planner (#229979) Allow the planner to move a worker limit betwe..."
     },
     {
       "id": 9,
-      "title": "OpenAI揭AI動態漏洞利用新手法，過去難以利用的記憶體安全漏洞恐面臨更高風險",
-      "link": "https://www.ithome.com.tw/news/181505",
-      "publishedAt": "2026-12-21 12:12:10",
-      "summary": "AI對軟體安全帶來的威脅，不僅在於加快漏洞挖掘速度，也在於提高漏洞利用的成功率，以及降低開發可靠漏洞利用程式的技術門檻。OpenAI於12月15日公布一項資安研究成果，揭露名為Dynamic Weird Machine Programming的漏洞利用新手法，並呼籲防禦方重新檢視既有的漏洞可利用性評估及修補優先順序。",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "fix: keep outgoing media cleanup moving after session read pressure (…",
+      "link": "https://github.com/openclaw/openclaw/commit/892a06f475ccfad5da133529e84a6a2875191364",
+      "publishedAt": "2026-12-22T02:55:40Z",
+      "summary": "fix: keep outgoing media cleanup moving after session read pressure (#229988)",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正: keep outgoing media cleanup moving after session read pressure (…",
+      "summaryZh": "重點：修正: keep outgoing media cleanup moving after session read pressure (#229988)..."
     },
     {
       "id": 10,
-      "title": "微軟揭露Azure儲存大規模服務中斷原因，內部安全掃描觸發主機代理程式潛藏缺陷",
-      "link": "https://www.ithome.com.tw/news/181501",
-      "publishedAt": "2026-12-21 11:12:57",
-      "summary": "微軟12月18日公布Azure Storage大規模服務中斷的初步調查報告，指出12月13日發生的故障，是內部安全掃描觸發主機代理程式（Host Agent）潛藏的軟體缺陷所致。",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "fix: restore the Gateway when doctor --fix is stopped by SIGTERM or a…",
+      "link": "https://github.com/openclaw/openclaw/commit/0fc889fc21c40ba3c9b2f2102e8e1132cf368c1f",
+      "publishedAt": "2026-12-22T02:40:52Z",
+      "summary": "fix: restore the Gateway when doctor --fix is stopped by SIGTERM or a closed terminal (#216879) Related: #182683 ## What Problem This Solves `openclaw doctor --fix` stops the managed Gateway while it repairs shared state. On Linux with a systemd user service, interrupting Doctor during that repair left the Gateway stopped until someone started it by hand. ## User Impact If Doctor is interrupted by Ctrl+C, SIGTERM, SIGHUP or a closed terminal, it now restarts the Gateway it stopped before exiting. SIGKILL still leaves the Gateway stopped, because Doctor gets no chance to clean up. ## Why This Change Was Made The interrupt cancelled the CLI command scope, and Doctor tried to restore the Gateway inside that cancelled scope. Restoration now runs in the CLI's cleanup scope, which outlives the cancellation. The updater already does the same for its rollback. ## Evidence Tested on Linux with a real systemd user service. Doctor was interrupted about 2 seconds after it stopped the Gateway, and the service was checked 45 seconds after Doctor exited: | Interrupted by | Before | After | | --- | --- | --- | | SIGTERM (2 runs) | stopped | running and ready | | Ctrl+C | stopped | running and ready | | Closed terminal | stopped | running and ready | An uninterrupted `doctor --fix` works before and after. The interruption test passes with this change and fails without it. Not tested on macOS or Windows, so #182683 stays open for its macOS report. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 文件更新：修正: restore the Gateway when 文件tor --修正 is stopped by SIGTERM or a…",
+      "summaryZh": "重點：修正: restore the Gateway when 文件tor --修正 is stopped by SIGTERM or a closed terminal (#216879) Related: #182683 ## What Pr..."
     }
   ]
 }
