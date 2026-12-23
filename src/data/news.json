@@ -1,52 +1,61 @@
 {
-  "generatedAt": "2026-12-23T13:14:23.073Z",
+  "generatedAt": "2026-12-23T19:47:44.599Z",
   "items": [
     {
       "id": 1,
-      "title": "test(release): cover ClawHub bootstrap planning without target depend…",
-      "link": "https://github.com/openclaw/openclaw/commit/215be30b3c1cfb3d348e3eb1f847c4dd2db4cd17",
-      "publishedAt": "2026-12-23T13:07:51Z",
-      "summary": "test(release): cover ClawHub bootstrap planning without target dependencies (#231270) Run the real planning steps from a checkout without node_modules, so a loader that resolves from the target checkout fails before release.",
+      "title": "fix: stop telling people to resend files the reply couldn't deliver (…",
+      "link": "https://github.com/openclaw/openclaw/commit/5178ae0114b4b039725fd99ca46cd029190ab45c",
+      "publishedAt": "2026-12-23T19:47:26Z",
+      "summary": "fix: stop telling people to resend files the reply couldn't deliver (#231510) When a file in a reply couldn't be delivered, the notice said \"Try sending this file again\", although the file came from the reply and not from the person reading it. It now says \"Delivery failed. Try again.\" /context map also exposed its temporary file name in that notice. The picture is now called context-map.png and sits in its own temporary directory. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：test(版本發布): cover ClawHub bootstrap planning without target depend…",
-      "summaryZh": "重點：test(版本發布): cover ClawHub bootstrap planning without target dependencies (#231270) Run the real planning steps from a ch..."
+      "titleZh": "OpenClaw 程式碼更新：修正: stop telling people to resend files the reply couldn't deliver (…",
+      "summaryZh": "重點：修正: stop telling people to resend files the reply couldn't deliver (#231510) When a file in a reply couldn't be delivere..."
     },
     {
       "id": 2,
-      "title": "fix: keep the selected chat full width on narrow tablets (#230762)",
-      "link": "https://github.com/openclaw/openclaw/commit/9d6542e8e6abdfd41ae94a52b7880c4a5644afec",
-      "publishedAt": "2026-12-23T12:56:16Z",
-      "summary": "fix: keep the selected chat full width on narrow tablets (#230762) Open Home full screen when the saved sidebar would crowd the selected chat. Keep quotes in the Home draft and restore the previous conversation on return. Closes #230690 Co-authored-by: daniel-lxs",
+      "title": "fix: refuse Nace score questions with more than 10 levels before send…",
+      "link": "https://github.com/openclaw/openclaw/commit/e2cfe4b974778f854a60626e19c9c183185da0aa",
+      "publishedAt": "2026-12-23T19:38:42Z",
+      "summary": "fix: refuse Nace score questions with more than 10 levels before sending them (#225837) Reject Nace score rubrics with more than ten levels before sending a request. Keep the existing choice limit. Thanks to @mkaratayev for the fix. Co-authored-by: VACInc Co-authored-by: Mukhamejan Karatayev",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep the selected chat full width on narrow tablets (#230762)",
-      "summaryZh": "重點：修正: keep the selected chat full width on narrow tablets (#230762) Open Home full screen when the saved sidebar would cro..."
+      "titleZh": "OpenClaw 程式碼更新：修正: refuse Nace score questions with more than 10 levels before send…",
+      "summaryZh": "重點：修正: refuse Nace score questions with more than 10 levels before sending them (#225837) Reject Nace score rubrics with mo..."
     },
     {
       "id": 3,
-      "title": "feat: change Telegram privacy mode during channel setup (#231247)",
-      "link": "https://github.com/openclaw/openclaw/commit/6e9587969ea1ebac562187a7d13379540033332f",
-      "publishedAt": "2026-12-23T12:54:17Z",
-      "summary": "feat: change Telegram privacy mode during channel setup (#231247) Related: #223110 ## What Problem This Solves A Telegram bot in a group normally sees only commands, replies and messages Telegram decides are meant for it. People who want their agent to follow the whole conversation have to know that this is called privacy mode, open @BotFather, find `/setprivacy` and change it by hand. Until they do, ordinary group messages never reach OpenClaw. Setup can now make the change. After checking the bot, `openclaw channels add` asks: > Let @my_bot receive every message in all its groups? (Telegram privacy mode is on) The default answer keeps the bot as it is, so pressing Enter changes nothing. Running setup again and answering No turns privacy mode back on. Setup only asks when it can read the bot's current setting. ## Why This Change Was Made - **A person decides.** Turning privacy mode off lets the bot read every message in all its groups, so OpenClaw never changes it on connect or at startup. - **Nothing changes until the configuration is saved.** Cancelling setup leaves the bot alone. If the bot is no longer the active one in the saved configuration, setup skips the change and says so. - **Only this setting is sent.** `setMySettings` is called with `can_read_all_group_messages` alone, then checked with `getMe`. If that fails, the error gives the BotFather steps. - **No dependency change.** grammY 1.48.0 also has this method. The call goes directly to the Bot API instead, so it uses the same proxy, API address and time limits as the check setup has just made on the bot. Undoing the change means running setup again with a saved token. Several setup steps failed on a token held in protected storage because they resolved it only to read other account settings. Those steps now read the settings without resolving the token. ## Evidence **Live, Telegram Test Server.** The real `openclaw channels add` ran against a leased test bot with its token in protected storage. The bot was not a group admin and one Gateway process ran throughout. | Answer | Privacy mode afterwards | Plain group message | | --- | --- | --- | | Enter | on | not delivered | | Yes | off | delivered, bot replied | | Cancel | off (unchanged) | not sent | | No | on | not delivered | After each plain message, a `/status` command addressed to the bot was answered, so the undelivered messages were withheld by Telegram rather than missed. The bot was not removed or re-added, and its topic and group-join settings did not change. That run used `a6d2ebd692d5`. Later commits tighten which saved account may make the change and how a failed reply is read. The same four answers were repeated on `e553faf02486` with the real command against a local stand-in for the Bot API. **Tests.** The cases for a protected token, a deleted account, an unavailable token file and editing allowed senders fail on the earlier code and pass here. **Not tested:** supergroups, forum topics and production Telegram. **Known limits:** - In untargeted setup, choosing to name an account while keeping a protected token can still stop setup before it saves. That step is in the shared setup code and needs its own fix. - A Telegram rate limit is reported as a failure with the manual steps; setup does not retry it. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "title": "fix: avoid false worktree cleanup stalls when Git deferrals fall outs…",
+      "link": "https://github.com/openclaw/openclaw/commit/9ce687ac5445d0e1c6059c2175d305117d4531c5",
+      "publishedAt": "2026-12-23T19:35:58Z",
+      "summary": "fix: avoid false worktree cleanup stalls when Git deferrals fall outside the issue sample (#229303) Avoid false cleanup warnings when deferred Git maintenance falls outside the sampled worktree details. Thanks to @vinny4820 for the fix. Co-authored-by: VACInc Co-authored-by: vinny4820",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：新功能: change Telegram privacy mode during channel setup (#231247)",
-      "summaryZh": "重點：新功能: change Telegram privacy mode during channel setup (#231247) Related: #223110 ## What Problem This Solves A Telegram..."
+      "titleZh": "OpenClaw 程式碼更新：修正: avoid false worktree cleanup stalls when Git deferrals fall outs…",
+      "summaryZh": "重點：修正: avoid false worktree cleanup stalls when Git deferrals fall outside the issue sample (#229303) Avoid false cleanup w..."
     },
     {
       "id": 4,
-      "title": "fix(doctor): preserve profiles in account, device, and crash hints (#…",
-      "link": "https://github.com/openclaw/openclaw/commit/42ee879877634dc18d8250d9e5dbceda38461c9a",
-      "publishedAt": "2026-12-23T12:49:37Z",
-      "summary": "fix(doctor): preserve profiles in account, device, and crash hints (#230989) Keep the selected profile when copying Doctor commands to inspect accounts, list devices, retry Doctor or check crash history. Preserve existing dev behavior. Co-authored-by: daniel-lxs",
+      "title": "fix: keep other people's access requests waiting when you approve one…",
+      "link": "https://github.com/openclaw/openclaw/commit/1d867f38325c554f1ea62cab338abb57e67c2e0c",
+      "publishedAt": "2026-12-23T19:35:53Z",
+      "summary": "fix: keep other people's access requests waiting when you approve one (#231499) * fix: keep other people's access requests waiting when you approve one * test: cover signing again after membership changes",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：修正(文件tor): preserve profiles in account, device, and crash hints (#…",
-      "summaryZh": "重點：修正(文件tor): preserve profiles in account, device, and crash hints (#230989) Keep the selected profile when copying 文件tor ..."
+      "titleZh": "OpenClaw 程式碼更新：修正: keep other people's access requests waiting when you approve one…",
+      "summaryZh": "重點：修正: keep other people's access requests waiting when you approve one (#231499) * 修正: keep other people's access requests..."
     },
     {
       "id": 5,
+      "title": "火星「乳酪地形」驚現神祕圓洞，科學家揭開極地冰層塌陷之謎",
+      "link": "https://technews.tw/2026/12/23/nasa-images-reveal-perfect-circular-hole-mars-ice/",
+      "publishedAt": "Wed, 23 Dec 2026 14:03:47 +0000",
+      "summary": "在火星南極終年冰封的荒原上，布滿著一層層淺淺的凹陷，看起來宛如一片巨大的乳酪。然而，在 2017 年美國太空總 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
       "title": "OpenWrt發布更新，修補存在13年的網頁伺服器元件重大漏洞",
       "link": "https://www.ithome.com.tw/news/181610",
       "publishedAt": "2026-12-23 12:12:54",
@@ -55,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 7,
       "title": "美國起訴兩名駭客組織ShinyHunters嫌犯，其中一人涉嫌勒索至少30家企業、索取逾3,000萬美元",
       "link": "https://www.ithome.com.tw/news/181611",
       "publishedAt": "2026-12-23 12:12:37",
@@ -64,7 +73,7 @@
       "tag": "繁中"
     },
     {
-      "id": 7,
+      "id": 8,
       "title": "Intel揭露自家產品PQC最新發展布局，強調Xeon 6已導入後量子防護，預定2030年完成全面整合",
       "link": "https://www.ithome.com.tw/news/181612",
       "publishedAt": "2026-12-23 12:12:23",
@@ -73,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 8,
+      "id": 9,
       "title": "駭客濫用官方發布流程，向量資料庫Milvus的Python套件遭植入竊密程式",
       "link": "https://www.ithome.com.tw/news/181606",
       "publishedAt": "2026-12-23 12:12:18",
@@ -82,20 +91,11 @@
       "tag": "繁中"
     },
     {
-      "id": 9,
+      "id": 10,
       "title": "Vals AI利用大型語言模型直接設計小型模型，省略傳統訓練程序",
       "link": "https://www.ithome.com.tw/news/181607",
       "publishedAt": "2026-12-23 12:12:15",
       "summary": "AI評測業者Vals AI周一（12/21）公布一項實驗成果，利用OpenAI的GPT-Ada模型驅動200個Codex代理人，在73小時內打造出具備1億參數的Transformer語言模型Loch，完全省略新模型的訓練程序。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "日本已有公部門機構宣布新年長假預防性停機，PMDA將暫停藥品電子申請及副作用線上通報等服務近一週",
-      "link": "https://www.ithome.com.tw/news/181608",
-      "publishedAt": "2026-12-23 12:12:03",
-      "summary": "日本政府日前發布新年長假資安防護建議，提出預防性暫停非必要系統運作的風險因應選項。如今，日本也出現公務機構主動採取預防性停機措施的具體案例。日本厚生勞動省所管轄的獨立行政法人醫藥品醫療機器綜合機構（PMDA），於12月21日公布新年長假期間業務系統暫停運作計畫，為防範網路攻擊，將預防性暫停多項業務系統運作。",
       "source": "iThome",
       "tag": "繁中"
     }
