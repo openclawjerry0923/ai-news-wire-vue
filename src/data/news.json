@@ -1,8 +1,52 @@
 {
-  "generatedAt": "2026-12-23T05:03:54.230Z",
+  "generatedAt": "2026-12-23T13:14:23.073Z",
   "items": [
     {
       "id": 1,
+      "title": "test(release): cover ClawHub bootstrap planning without target depend…",
+      "link": "https://github.com/openclaw/openclaw/commit/215be30b3c1cfb3d348e3eb1f847c4dd2db4cd17",
+      "publishedAt": "2026-12-23T13:07:51Z",
+      "summary": "test(release): cover ClawHub bootstrap planning without target dependencies (#231270) Run the real planning steps from a checkout without node_modules, so a loader that resolves from the target checkout fails before release.",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：test(版本發布): cover ClawHub bootstrap planning without target depend…",
+      "summaryZh": "重點：test(版本發布): cover ClawHub bootstrap planning without target dependencies (#231270) Run the real planning steps from a ch..."
+    },
+    {
+      "id": 2,
+      "title": "fix: keep the selected chat full width on narrow tablets (#230762)",
+      "link": "https://github.com/openclaw/openclaw/commit/9d6542e8e6abdfd41ae94a52b7880c4a5644afec",
+      "publishedAt": "2026-12-23T12:56:16Z",
+      "summary": "fix: keep the selected chat full width on narrow tablets (#230762) Open Home full screen when the saved sidebar would crowd the selected chat. Keep quotes in the Home draft and restore the previous conversation on return. Closes #230690 Co-authored-by: daniel-lxs",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正: keep the selected chat full width on narrow tablets (#230762)",
+      "summaryZh": "重點：修正: keep the selected chat full width on narrow tablets (#230762) Open Home full screen when the saved sidebar would cro..."
+    },
+    {
+      "id": 3,
+      "title": "feat: change Telegram privacy mode during channel setup (#231247)",
+      "link": "https://github.com/openclaw/openclaw/commit/6e9587969ea1ebac562187a7d13379540033332f",
+      "publishedAt": "2026-12-23T12:54:17Z",
+      "summary": "feat: change Telegram privacy mode during channel setup (#231247) Related: #223110 ## What Problem This Solves A Telegram bot in a group normally sees only commands, replies and messages Telegram decides are meant for it. People who want their agent to follow the whole conversation have to know that this is called privacy mode, open @BotFather, find `/setprivacy` and change it by hand. Until they do, ordinary group messages never reach OpenClaw. Setup can now make the change. After checking the bot, `openclaw channels add` asks: > Let @my_bot receive every message in all its groups? (Telegram privacy mode is on) The default answer keeps the bot as it is, so pressing Enter changes nothing. Running setup again and answering No turns privacy mode back on. Setup only asks when it can read the bot's current setting. ## Why This Change Was Made - **A person decides.** Turning privacy mode off lets the bot read every message in all its groups, so OpenClaw never changes it on connect or at startup. - **Nothing changes until the configuration is saved.** Cancelling setup leaves the bot alone. If the bot is no longer the active one in the saved configuration, setup skips the change and says so. - **Only this setting is sent.** `setMySettings` is called with `can_read_all_group_messages` alone, then checked with `getMe`. If that fails, the error gives the BotFather steps. - **No dependency change.** grammY 1.48.0 also has this method. The call goes directly to the Bot API instead, so it uses the same proxy, API address and time limits as the check setup has just made on the bot. Undoing the change means running setup again with a saved token. Several setup steps failed on a token held in protected storage because they resolved it only to read other account settings. Those steps now read the settings without resolving the token. ## Evidence **Live, Telegram Test Server.** The real `openclaw channels add` ran against a leased test bot with its token in protected storage. The bot was not a group admin and one Gateway process ran throughout. | Answer | Privacy mode afterwards | Plain group message | | --- | --- | --- | | Enter | on | not delivered | | Yes | off | delivered, bot replied | | Cancel | off (unchanged) | not sent | | No | on | not delivered | After each plain message, a `/status` command addressed to the bot was answered, so the undelivered messages were withheld by Telegram rather than missed. The bot was not removed or re-added, and its topic and group-join settings did not change. That run used `a6d2ebd692d5`. Later commits tighten which saved account may make the change and how a failed reply is read. The same four answers were repeated on `e553faf02486` with the real command against a local stand-in for the Bot API. **Tests.** The cases for a protected token, a deleted account, an unavailable token file and editing allowed senders fail on the earlier code and pass here. **Not tested:** supergroups, forum topics and production Telegram. **Known limits:** - In untargeted setup, choosing to name an account while keeping a protected token can still stop setup before it saves. That step is in the shared setup code and needs its own fix. - A Telegram rate limit is reported as a failure with the manual steps; setup does not retry it. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：新功能: change Telegram privacy mode during channel setup (#231247)",
+      "summaryZh": "重點：新功能: change Telegram privacy mode during channel setup (#231247) Related: #223110 ## What Problem This Solves A Telegram..."
+    },
+    {
+      "id": 4,
+      "title": "fix(doctor): preserve profiles in account, device, and crash hints (#…",
+      "link": "https://github.com/openclaw/openclaw/commit/42ee879877634dc18d8250d9e5dbceda38461c9a",
+      "publishedAt": "2026-12-23T12:49:37Z",
+      "summary": "fix(doctor): preserve profiles in account, device, and crash hints (#230989) Keep the selected profile when copying Doctor commands to inspect accounts, list devices, retry Doctor or check crash history. Preserve existing dev behavior. Co-authored-by: daniel-lxs",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 文件更新：修正(文件tor): preserve profiles in account, device, and crash hints (#…",
+      "summaryZh": "重點：修正(文件tor): preserve profiles in account, device, and crash hints (#230989) Keep the selected profile when copying 文件tor ..."
+    },
+    {
+      "id": 5,
       "title": "OpenWrt發布更新，修補存在13年的網頁伺服器元件重大漏洞",
       "link": "https://www.ithome.com.tw/news/181610",
       "publishedAt": "2026-12-23 12:12:54",
@@ -11,7 +55,7 @@
       "tag": "繁中"
     },
     {
-      "id": 2,
+      "id": 6,
       "title": "美國起訴兩名駭客組織ShinyHunters嫌犯，其中一人涉嫌勒索至少30家企業、索取逾3,000萬美元",
       "link": "https://www.ithome.com.tw/news/181611",
       "publishedAt": "2026-12-23 12:12:37",
@@ -20,8 +64,8 @@
       "tag": "繁中"
     },
     {
-      "id": 3,
-      "title": "Intel揭露產品平臺PQC發展布局，Xeon 6已導入後量子防護、預定於2030年完成全面整合目標",
+      "id": 7,
+      "title": "Intel揭露自家產品PQC最新發展布局，強調Xeon 6已導入後量子防護，預定2030年完成全面整合",
       "link": "https://www.ithome.com.tw/news/181612",
       "publishedAt": "2026-12-23 12:12:23",
       "summary": "Intel近日公布後量子密碼學（PQC）發展策略與產品導入進度，從資料中心的Xeon處理器、用戶端Core Ultra系列，到網路及嵌入式產品線，逐步將PQC技術整合至硬體、韌體及軟體，並以2030年讓所有新平臺全面整合PQC",
@@ -29,7 +73,7 @@
       "tag": "繁中"
     },
     {
-      "id": 4,
+      "id": 8,
       "title": "駭客濫用官方發布流程，向量資料庫Milvus的Python套件遭植入竊密程式",
       "link": "https://www.ithome.com.tw/news/181606",
       "publishedAt": "2026-12-23 12:12:18",
@@ -38,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 5,
+      "id": 9,
       "title": "Vals AI利用大型語言模型直接設計小型模型，省略傳統訓練程序",
       "link": "https://www.ithome.com.tw/news/181607",
       "publishedAt": "2026-12-23 12:12:15",
@@ -47,57 +91,13 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 10,
       "title": "日本已有公部門機構宣布新年長假預防性停機，PMDA將暫停藥品電子申請及副作用線上通報等服務近一週",
       "link": "https://www.ithome.com.tw/news/181608",
       "publishedAt": "2026-12-23 12:12:03",
       "summary": "日本政府日前發布新年長假資安防護建議，提出預防性暫停非必要系統運作的風險因應選項。如今，日本也出現公務機構主動採取預防性停機措施的具體案例。日本厚生勞動省所管轄的獨立行政法人醫藥品醫療機器綜合機構（PMDA），於12月21日公布新年長假期間業務系統暫停運作計畫，為防範網路攻擊，將預防性暫停多項業務系統運作。",
       "source": "iThome",
       "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "chore(ui): refresh control ui locales (#230994)",
-      "link": "https://github.com/openclaw/openclaw/commit/756746bd6eca6d5354496a7f117ae492a4e79f94",
-      "publishedAt": "2026-12-23T05:02:50Z",
-      "summary": "chore(ui): refresh control ui locales (#230994)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：chore(ui): refresh control ui locales (#230994)",
-      "summaryZh": "重點：chore(ui): refresh control ui locales (#230994)..."
-    },
-    {
-      "id": 8,
-      "title": "fix(gateway): reject unrepresentable cron.runs agent filters (#227644)",
-      "link": "https://github.com/openclaw/openclaw/commit/0bbdc5521f04b2819a1086dccb6e48e3db6469dd",
-      "publishedAt": "2026-12-23T05:01:27Z",
-      "summary": "fix(gateway): reject unrepresentable cron.runs agent filters (#227644) Reject explicit agent IDs that would silently select main before looking up run history. Keep valid and omitted filters working for both all-history and job-specific requests. Closes #227643 Co-authored-by: daniel-lxs",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Gateway): reject unrepresentable 排程.runs agent filters (#227644)",
-      "summaryZh": "重點：修正(Gateway): reject unrepresentable 排程.runs agent filters (#227644) Reject explicit agent IDs that would silently select..."
-    },
-    {
-      "id": 9,
-      "title": "fix(gateway): preserve profile in auth-token recovery hints (#230628)",
-      "link": "https://github.com/openclaw/openclaw/commit/8d1f89919cb435bc28005f73d3ce1ced004714b3",
-      "publishedAt": "2026-12-23T05:00:12Z",
-      "summary": "fix(gateway): preserve profile in auth-token recovery hints (#230628) Keep the selected profile or container when retrying gateway auth-token, repairing invalid config or generating a token. Preserve an explicit default profile even when the shell selects another profile. Closes #230627 Co-authored-by: daniel-lxs",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Gateway): preserve profile in auth-token recovery hints (#230628)",
-      "summaryZh": "重點：修正(Gateway): preserve profile in auth-token recovery hints (#230628) Keep the selected profile or container when retryin..."
-    },
-    {
-      "id": 10,
-      "title": "fix: keep shell approvals tied to the script that runs (#230699)",
-      "link": "https://github.com/openclaw/openclaw/commit/b278609a64ff4b1255fcdcf4f78dd6e597bfa325",
-      "publishedAt": "2026-12-23T04:49:59Z",
-      "summary": "fix: keep shell approvals tied to the script that runs (#230699) * fix(exec): bind shell script approvals at the end of options Use the script position selected during option scanning for both allowlist matching and saved arguments. Bind the same file during approval and keep option-like filenames out of the startup scan. * fix(exec): keep shell approvals tied to the selected file and arguments * fix(exec): check shell startup, wrappers and script paths before trusting a file rule * fix(exec): share current launcher identities and shell expansion checks for script rules * fix(exec): bind dispatched shell scripts and restrict approval replay * fix(exec): refuse literal snapshots of expanding shell script paths * fix(exec): require stable shell script selection before approval * fix(exec): bind shell scripts through literal environment prefixes * fix(exec): bind shell launchers and scripts through environment wrappers * fix(exec): retain shell launchers across approval and revalidation * fix(exec): check shell launchers and working directories before dispatch * fix(exec): verify grants for retained shell launchers and bind script inputs * fix(exec): check nested scripts and enforce the Gateway timeout plan * fix(exec): check direct script bindings and disambiguate launcher paths * fix(exec): preserve blank shell operands and bind the selected launchers * fix(exec): keep direct arguments intact and verify the selected shell * fix(exec): preserve selected executable identity through grant replay * fix(exec): distinguish shell lookups and refuse ambiguous launchers * fix(exec): preserve installed system launchers and shell builtin lookups * fix(exec): require literal shell arguments for exact grants and preserve command lookups * fix(exec): preserve utility boundaries and bound Linux shell grants * fix(exec): keep ambiguous launchers and login-relative scripts out of approval replay * fix(exec): verify shell and retained launchers before applying script rules * fix(exec): preserve the selected shell entry and check launchers before approval * test(exec): check launcher refusal and revalidate forwarded approvals * refactor(exec): distinguish the login interpreter from its launchers * fix(exec): verify shell receivers before saving or preparing script approvals * fix(exec): follow mksh and zsh option boundaries and reject ambiguous fish scripts * fix(exec): preserve directory-bound approval patterns and direct wrapper imports * test(exec): isolate the cron login shell from inherited startup files * fix(exec): distinguish shell command and startup modes before script approval",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep shell approvals tied to the script that runs (#230699)",
-      "summaryZh": "重點：修正: keep shell approvals tied to the script that runs (#230699) * 修正(exec): bind shell script approvals at the end of op..."
     }
   ]
 }
