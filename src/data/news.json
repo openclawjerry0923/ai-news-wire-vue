@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-24T19:48:41.611Z",
+  "generatedAt": "2026-12-24T23:56:39.190Z",
   "items": [
     {
       "id": 1,
-      "title": "fix: deliver helper results to an agent that is still resuming after …",
-      "link": "https://github.com/openclaw/openclaw/commit/04d8c7c85d2d73165508bd93c19a4b916c4758a4",
-      "publishedAt": "2026-12-24T19:48:07Z",
-      "summary": "fix: deliver helper results to an agent that is still resuming after a restart (#232062) Check the parent’s interrupted run and queued restart turn before retiring saved helper results. Keep stopped chats stopped. Co-authored-by: daniel-lxs",
+      "title": "fix: keep npm installs from adding two extra OpenTelemetry copies (#2…",
+      "link": "https://github.com/openclaw/openclaw/commit/6412819ee70e70ec69fe009d1b7bcc42de82183d",
+      "publishedAt": "2026-12-24T23:52:35Z",
+      "summary": "fix: keep npm installs from adding two extra OpenTelemetry copies (#232342) The MCP client and server need @opentelemetry/api ~1.9.0, while npm resolves the Anthropic SDK's wider range to 1.10.0. npm then nests a separate copy in each MCP package and pushes the installed tree over its entry budget. Declare the version the lockfile already uses so all three share one copy.",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: deliver helper results to an agent that is still resuming after …",
-      "summaryZh": "重點：修正: deliver helper results to an agent that is still resuming after a restart (#232062) Check the parent’s interrupted r..."
+      "titleZh": "OpenClaw 程式碼更新：修正: keep npm installs from adding two extra OpenTelemetry copies (#2…",
+      "summaryZh": "重點：修正: keep npm installs from adding two extra OpenTelemetry copies (#232342) The MCP client and server need @opentelemetry..."
     },
     {
       "id": 2,
-      "title": "fix: preserve long release-check timeout budgets (#232228)",
-      "link": "https://github.com/openclaw/openclaw/commit/ec06646c1151ecc070baf7aefcb145e74db2ac6f",
-      "publishedAt": "2026-12-24T19:40:55Z",
-      "summary": "fix: preserve long release-check timeout budgets (#232228) Preserve the complete release-check timeout with the existing monotonic absolute-deadline scheduler. Very large --timeout values no longer become immediate native timer expirations. The option remains in seconds, with unchanged ordinary behavior and default. No live update was performed.",
+      "title": "fix: let a reconnect restore a device's full access after a read-only…",
+      "link": "https://github.com/openclaw/openclaw/commit/7543eaf02441d715b631b29b79621ca8cb9a22e4",
+      "publishedAt": "2026-12-24T23:52:11Z",
+      "summary": "fix: let a reconnect restore a device's full access after a read-only command (#232257) Restore saved device scopes on a full-access reconnect with the same device token. Preserve wider scopes across read-only commands and let Doctor recognize equivalent grants. Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: preserve long 版本發布-check timeout budgets (#232228)",
-      "summaryZh": "重點：修正: preserve long 版本發布-check timeout budgets (#232228) Preserve the complete 版本發布-check timeout with the existing monoto..."
+      "titleZh": "OpenClaw 程式碼更新：修正: let a reconnect restore a device's full access after a read-only…",
+      "summaryZh": "重點：修正: let a reconnect restore a device's full access after a read-only command (#232257) Restore saved device scopes on a ..."
     },
     {
       "id": 3,
-      "title": "fix(deep-research): keep findings when an audit reason is long (#232225)",
-      "link": "https://github.com/openclaw/openclaw/commit/d01395fb004d7af42f90d966c27108447c9ebc07",
-      "publishedAt": "2026-12-24T19:40:32Z",
-      "summary": "fix(deep-research): keep findings when an audit reason is long (#232225) Remove the 500-character limit on audit explanations so a long reason no longer discards supported findings. Co-authored-by: daniel-lxs",
+      "title": "fix(telegram): send a refused voice message as a file (#232343)",
+      "link": "https://github.com/openclaw/openclaw/commit/732333714c060a143eb31dbd997d93591f8da2ae",
+      "publishedAt": "2026-12-24T23:47:26Z",
+      "summary": "fix(telegram): send a refused voice message as a file (#232343) People who block voice messages in Telegram lost a voice file the agent had chosen: Telegram refused it, and OpenClaw sent only the text. The file now goes out again as a document, with its caption, reply, topic, buttons and silent mode. An answer read aloud still falls back to text only. Sends from the message tool now carry a mark for speech, without the spoken text, so hooks and saved history stay the same. Audio made with the tts tool arrives as a document too, because the agent chose to make it. If Telegram refuses the voice message and the agent's final answer includes the same file again, the person now gets it twice. On `main`, that already happens when Telegram accepts the voice message or the file is sent as ordinary audio. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(deep-research): keep findings when an audit reason is long (#232225)",
-      "summaryZh": "重點：修正(deep-research): keep findings when an audit reason is long (#232225) Remove the 500-character limit on audit explanat..."
+      "titleZh": "OpenClaw 程式碼更新：修正(Telegram): send a refused voice message as a file (#232343)",
+      "summaryZh": "重點：修正(Telegram): send a refused voice message as a file (#232343) People who block voice messages in Telegram lost a voice ..."
     },
     {
       "id": 4,
-      "title": "fix: count all model calls in Copilot reply usage (#232226)",
-      "link": "https://github.com/openclaw/openclaw/commit/1f0393d004c198afcd7dbff5ecbf4da873b0416e",
-      "publishedAt": "2026-12-24T19:39:24Z",
-      "summary": "fix: count all model calls in Copilot reply usage (#232226) Count every keyed model-call receipt once for reply usage, keep the latest call's context separate, and mark incomplete usage unavailable. Saved history is untouched. Mixed keyed and unkeyed receipts remain a known limit: no real SDK producer has been demonstrated, and main reports only the last call in that case today. No live Copilot account was used.",
+      "title": "refactor(test): share Xiaomi off-turn request capture (#232222)",
+      "link": "https://github.com/openclaw/openclaw/commit/a2646628f419dc4d10c407cd33bb8936789f9704",
+      "publishedAt": "2026-12-24T23:46:47Z",
+      "summary": "refactor(test): share Xiaomi off-turn request capture (#232222) Co-authored-by: hannesrudolph",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: count all 模型 calls in Copilot reply usage (#232226)",
-      "summaryZh": "重點：修正: count all 模型 calls in Copilot reply usage (#232226) Count every keyed 模型-call receipt once for reply usage, keep the..."
+      "titleZh": "OpenClaw 程式碼更新：refactor(test): share Xiaomi off-turn request capture (#232222)",
+      "summaryZh": "重點：refactor(test): share Xiaomi off-turn request capture (#232222) Co-authored-by: hannesrudolph..."
     },
     {
       "id": 5,
