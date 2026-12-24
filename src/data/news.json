@@ -1,8 +1,52 @@
 {
-  "generatedAt": "2026-12-24T05:51:01.264Z",
+  "generatedAt": "2026-12-24T13:24:02.683Z",
   "items": [
     {
       "id": 1,
+      "title": "chore(gateway): stop-chat test no longer fails when a queued run star…",
+      "link": "https://github.com/openclaw/openclaw/commit/bfe66762df4e537700ba78347157d83173103f41",
+      "publishedAt": "2026-12-24T13:17:21Z",
+      "summary": "chore(gateway): stop-chat test no longer fails when a queued run starts late (#232048) ## What Problem This Solves Fixes: two cases of the Gateway test for stopping a chat with queued child runs can still fail when a queued run starts late. Follow-up to #232008, which fixed the same race at another check in this test. ## User Impact No user-visible change. This only touches a test; contributors see fewer false failures. ## Why This Change Was Made A queued child run starts asynchronously once a slot is free. In the \"all foreign\" and \"all foreign hidden\" cases the stop request is rejected, so the test never reaches the wait added in #232008 and checks right away that the run has started. The final check now waits for the same start signal. All existing checks are unchanged. ## Evidence The 12 ownership cases were run with a temporary 200 ms delay before a queued run starts, on Node 24.22.1 and the pinned Bun build, with the same result on both: | | Result | | --- | --- | | `main` (b9be413dd081) | 2 of 12 fail: \"all foreign\" and \"all foreign hidden\" | | With this change | 12 of 12 pass | This was found with the forced delay; these two cases have not been seen failing in CI. Without the delay, the whole test file passes on Node and Bun. If a queued run never starts, the two cases still fail, checked on Node with a 15 s test limit. They then fail by timeout instead of at the final check, like the wait from #232008; with the default limits the runner may stop the silent test run first. The Gateway test type check and lint of the changed file pass. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：chore(Gateway): stop-chat test no longer fails when a queued run star…",
+      "summaryZh": "重點：chore(Gateway): stop-chat test no longer fails when a queued run starts late (#232048) ## What Problem This Solves 修正: t..."
+    },
+    {
+      "id": 2,
+      "title": "fix(cli): save replacement MCP tool filters when clearing old selections",
+      "link": "https://github.com/openclaw/openclaw/commit/d7e1046efe510790dce3b6f2a3033c451e3ec6ca",
+      "publishedAt": "2026-12-24T13:11:50Z",
+      "summary": "fix(cli): save replacement MCP tool filters when clearing old selections Co-authored-by: sallyom Co-authored-by: Alix-007",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(cli): save replacement MCP tool filters when clearing old selections",
+      "summaryZh": "重點：修正(cli): save replacement MCP tool filters when clearing old selections Co-authored-by: sallyom Co-authored-by: Alix-007..."
+    },
+    {
+      "id": 3,
+      "title": "fix(automations): name the missing planId or slotId in incomplete bin…",
+      "link": "https://github.com/openclaw/openclaw/commit/f9f61036a225c8bd7cafcdfe9d90aa8acc7f38fa",
+      "publishedAt": "2026-12-24T13:11:11Z",
+      "summary": "fix(automations): name the missing planId or slotId in incomplete bindings (#224721) * fix(automations): name the missing planId or slotId in incomplete bindings Related: #224674 * fix(automations): suggest position alone only when it binds a slot",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(automations): name the missing planId or slotId in incomplete bin…",
+      "summaryZh": "重點：修正(automations): name the missing planId or slotId in incomplete bindings (#224721) * 修正(automations): name the missing ..."
+    },
+    {
+      "id": 4,
+      "title": "docs: use single-branch blobless clones for source installs (#227372)",
+      "link": "https://github.com/openclaw/openclaw/commit/c2827736f8a55391b3f5d5b031a9b2b1d665934e",
+      "publishedAt": "2026-12-24T13:08:44Z",
+      "summary": "docs: use single-branch blobless clones for source installs (#227372) * docs: use a blobless single-branch clone and disable auto maintenance The README and the install pages still showed a plain git clone. That command advertises every branch and downloads historical blobs. Use one branch, omit historical blobs, and turn off foreground auto maintenance. The existing pr-tooling clone gets the same maintenance flag, and CONTRIBUTING points at those commands. Related: #227371 Signed-off-by: Sebastien Tardif * docs: simplify contributor clone guidance Signed-off-by: sallyom --------- Signed-off-by: Sebastien Tardif Signed-off-by: sallyom Co-authored-by: sallyom",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 文件更新：文件: use single-branch blobless clones for source installs (#227372)",
+      "summaryZh": "重點：文件: use single-branch blobless clones for source installs (#227372) * 文件: use a blobless single-branch clone and disable..."
+    },
+    {
+      "id": 5,
       "title": "SAP擬收購AI企業規劃平臺新創Pigment，金額可能高達30億歐元",
       "link": "https://www.ithome.com.tw/news/181645",
       "publishedAt": "2026-12-24 12:12:59",
@@ -11,7 +55,7 @@
       "tag": "繁中"
     },
     {
-      "id": 2,
+      "id": 6,
       "title": "Palo Alto Networks併購Terra Security，迎戰AI自動化網攻",
       "link": "https://www.ithome.com.tw/news/181642",
       "publishedAt": "2026-12-24 12:12:55",
@@ -20,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 3,
+      "id": 7,
       "title": "OpenAI推出支援全雙工視訊的模型GPT-Live-1.2",
       "link": "https://www.ithome.com.tw/news/181641",
       "publishedAt": "2026-12-24 12:12:37",
@@ -29,16 +73,16 @@
       "tag": "繁中"
     },
     {
-      "id": 4,
+      "id": 8,
       "title": "ServiceNow AI平臺沙箱逃逸漏洞已遭利用，攻擊者無須登入就可能執行任意程式碼",
       "link": "https://www.ithome.com.tw/news/181640",
       "publishedAt": "2026-12-24 12:12:23",
-      "summary": "企業工作流程管理平臺ServiceNow於12月16日指出，旗下AI平臺ServiceNow AI Platform存在3個漏洞，涵蓋未經身分驗證的沙箱逃逸、不當存取控制及跨網站指令碼（XSS）等問題。其中，最嚴重的是CVE-2026-138442，ServiceNow特別提及在修補之前已發現出現少數利用行為，該公司已直接通知受影響的客戶。",
+      "summary": "企業工作流程管理平臺ServiceNow於12月16日指出，旗下AI平臺ServiceNow AI Platform存在3個漏洞，涵蓋未經身分驗證的沙箱逃逸、不當存取控制及跨網站指令碼（XSS）等問題。其中，最嚴重的是CVE-2026-138442，ServiceNow特別提及修補前已發現少數利用此漏洞的行為，已直接通知受影響的客戶。",
       "source": "iThome",
       "tag": "繁中"
     },
     {
-      "id": 5,
+      "id": 9,
       "title": "Unit 42與多所大學合作發現DNSSEC快取汙染漏洞，偽造回應可能通過驗證",
       "link": "https://www.ithome.com.tw/news/181646",
       "publishedAt": "2026-12-24 12:12:14",
@@ -47,57 +91,13 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 10,
       "title": "Google公布多代理人研究系統Model Specializer協助領域專家調校LLM",
       "link": "https://www.ithome.com.tw/news/181647",
       "publishedAt": "2026-12-24 12:12:09",
       "summary": "Google Research於12月18日揭示正在開發的實驗性自主代理人系統（Experimental Autonomous Agent System）Model Specializer，協助缺乏機器學習工程背景的醫療、法務、政策等領域專家以自有資料透過自動化工具來調校LLM。",
       "source": "iThome",
       "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "fix: stop recounting PostgreSQL audit history on every write",
-      "link": "https://github.com/openclaw/openclaw/commit/427eaa811a2571ab79ce098ea8bf46f5b463320b",
-      "publishedAt": "2026-12-24T05:41:46Z",
-      "summary": "fix: stop recounting PostgreSQL audit history on every write Co-authored-by: etzelm",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: stop recounting PostgreSQL audit history on every write",
-      "summaryZh": "重點：修正: stop recounting PostgreSQL audit history on every write Co-authored-by: etzelm..."
-    },
-    {
-      "id": 8,
-      "title": "fix(gateway): show a plugin's rewritten failure in the session list a…",
-      "link": "https://github.com/openclaw/openclaw/commit/4236bd8eae3d532a92059a17314d02d4856f8fcd",
-      "publishedAt": "2026-12-24T05:40:19Z",
-      "summary": "fix(gateway): show a plugin's rewritten failure in the session list after a timeout (#228037) Use the plugin's failure notice when all fallback models time out. Keep the timeout status so the user can retry. Co-authored-by: daniel-lxs",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Gateway): show a plugin's rewritten failure in the session list a…",
-      "summaryZh": "重點：修正(Gateway): show a plugin's rewritten failure in the session list after a timeout (#228037) Use the plugin's failure no..."
-    },
-    {
-      "id": 9,
-      "title": "fix: omit absent media digests from message records (#231787)",
-      "link": "https://github.com/openclaw/openclaw/commit/b2cb34e5c85389fb7ee58fe24b524b0af8f5cd49",
-      "publishedAt": "2026-12-24T05:28:57Z",
-      "summary": "fix: omit absent media digests from message records (#231787)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: omit absent media digests from message records (#231787)",
-      "summaryZh": "重點：修正: omit absent media digests from message records (#231787)..."
-    },
-    {
-      "id": 10,
-      "title": "fix(agents): skip compacted history when forking a session (#231751)",
-      "link": "https://github.com/openclaw/openclaw/commit/a787b178f079b8142c0d268c6b55a88cb0124f42",
-      "publishedAt": "2026-12-24T05:27:24Z",
-      "summary": "fix(agents): skip compacted history when forking a session (#231751) In a chat with several hundred thousand rows, /btw and other forked runs scanned every row's navigation data in a worker with a 512 MB heap. The read failed with ERR_WORKER_OUT_OF_MEMORY and could abort the whole Gateway. Forks now use the same compacted read as normal turns. Limits stay off, so tool results stay whole, and tool-result projections saved before the compaction are carried along. If the compacted read does not apply, the full read is used as before. Proof: in an isolated Gateway with a synthetic chat of that size, five /btw went from 0 of 5 (worker heap 533 MB) to 5 of 5 (63 MB). A live-model /btw answered from the compaction summary. 114 focused tests passed. Accepted limits: between a compaction and the next model reply, forks still read the full history and can run out of memory. Looking up the latest message does the same when a compaction kept no messages. History-only forks do one token estimate they don't use. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(agents): skip compacted history when forking a session (#231751)",
-      "summaryZh": "重點：修正(agents): skip compacted history when forking a session (#231751) In a chat with several hundred thousand rows, /btw a..."
     }
   ]
 }
