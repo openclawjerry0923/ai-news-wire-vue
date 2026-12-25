@@ -1,8 +1,52 @@
 {
-  "generatedAt": "2026-12-25T05:20:12.759Z",
+  "generatedAt": "2026-12-25T13:12:32.536Z",
   "items": [
     {
       "id": 1,
+      "title": "fix(gateway): show sender names and avoid duplicate creators on chat …",
+      "link": "https://github.com/openclaw/openclaw/commit/3499a96f0396123db886f5632aa8f7a2998907da",
+      "publishedAt": "2026-12-25T13:08:41Z",
+      "summary": "fix(gateway): show sender names and avoid duplicate creators on chat info cards (#232757) Include the saved sender name in session rows. Reuse a participant identity when exactly one person matches the creator ID on the messenger named by the session key. Co-authored-by: daniel-lxs",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(Gateway): show sender names and avoid duplicate creators on chat …",
+      "summaryZh": "重點：修正(Gateway): show sender names and avoid duplicate creators on chat info cards (#232757) Include the saved sender name i..."
+    },
+    {
+      "id": 2,
+      "title": "fix: let owners put a skill back in the Telegram menu and show the na…",
+      "link": "https://github.com/openclaw/openclaw/commit/0e62f800ed1e739c6dad1feea129203979933758",
+      "publishedAt": "2026-12-25T13:06:42Z",
+      "summary": "fix: let owners put a skill back in the Telegram menu and show the name to type (#232797) A skill could not be put back in Telegram's / menu: a customCommands entry with its name was skipped as a conflict with a native command. Such an entry is now a menu entry with the owner's description, and the skill still runs. Built-in names stay reserved. Where inline buttons are off, the skill list now shows the name to type for skills with spaces in their name, for example daily_brief (Daily Brief). Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正: let owners put a skill back in the Telegram menu and show the na…",
+      "summaryZh": "重點：修正: let owners put a skill back in the Telegram menu and show the name to type (#232797) A skill could not be put back i..."
+    },
+    {
+      "id": 3,
+      "title": "v2026.11.35",
+      "link": "https://github.com/openclaw/openclaw/releases/tag/v2026.11.35",
+      "publishedAt": "2026-12-25T13:02:10Z",
+      "summary": "OpenClaw 2026.11.35",
+      "source": "OpenClaw Releases",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 最新動態：v2026.11.35",
+      "summaryZh": "重點：OpenClaw 2026.11.35..."
+    },
+    {
+      "id": 4,
+      "title": "fix(cli): reject empty secret store scopes before targeting team entr…",
+      "link": "https://github.com/openclaw/openclaw/commit/316abf640c86254a8b810970bcba8e9ab8bb3ba8",
+      "publishedAt": "2026-12-25T13:01:05Z",
+      "summary": "fix(cli): reject empty secret store scopes before targeting team entries (#232703) Reject an explicitly empty --scope before reading or changing team entries. Omitting the option still selects the team store. Closes #232702 Thanks to @Alix-007 for the fix. Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(cli): reject empty secret store scopes before targeting team entr…",
+      "summaryZh": "重點：修正(cli): reject empty secret store scopes before targeting team entries (#232703) Reject an explicitly empty --scope bef..."
+    },
+    {
+      "id": 5,
       "title": "微軟揭露AI代理人網攻手法，5天網攻推論成本僅30美元",
       "link": "https://www.ithome.com.tw/news/181673",
       "publishedAt": "2026-12-25 12:12:44",
@@ -11,7 +55,7 @@
       "tag": "繁中"
     },
     {
-      "id": 2,
+      "id": 6,
       "title": "Anthropic以AI掃描開源軟體兩個月，協助修補逾4,300個高風險與重大漏洞",
       "link": "https://www.ithome.com.tw/news/181668",
       "publishedAt": "2026-12-25 12:12:43",
@@ -20,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 3,
+      "id": 7,
       "title": "荷蘭法院下令Meta立即停售智慧眼鏡",
       "link": "https://www.ithome.com.tw/news/181672",
       "publishedAt": "2026-12-25 12:12:01",
@@ -29,73 +73,29 @@
       "tag": "繁中"
     },
     {
-      "id": 4,
-      "title": "Arctic Wolf將併購RAD Security，擴大AI安全布局，強化企業AI工具與代理的使用管控能力",
-      "link": "https://www.ithome.com.tw/news/181604",
-      "publishedAt": "2026-12-25 08:12:00",
-      "summary": "資安營運服務業者Arctic Wolf於12月21日宣布，已簽署正式協議，將併購專精於AI使用管控技術的資安新創公司RAD Security，並計畫將該公司的AgentKeeper技術整合至旗下資安平臺Aurora，藉此將防護範圍延伸至企業使用的AI工具及代理。雙方未公布交易金額。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 5,
-      "title": "docs: clarify history deletion and safety-setting defaults (#232517)",
-      "link": "https://github.com/openclaw/openclaw/commit/2578d6dcb41598566186339ebacddea13245c78e",
-      "publishedAt": "2026-12-25T05:13:40Z",
-      "summary": "docs: clarify history deletion and safety-setting defaults (#232517) * docs(sessions): warn that disk cleanup can delete history * docs(exec): explain omitted elevated permission gates * docs(plugins): name the explicit ClickClack enable exception * docs(hooks): describe the saved Gmail Tailscale mode * docs(gateway): scope loopback defaults to regular hosts * docs(exec): explain pending-result retention exceptions * docs(sandbox): say Crabbox refuses Docker binds * docs(security): align audit advice with current checks * docs(matrix): name the account DM approver fallback * docs: align elevated overview and table formatting * docs: clarify elevated channel allowlist fallbacks * docs: qualify account approval and pending output defaults",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：文件: clarify history deletion and safety-setting defaults (#232517)",
-      "summaryZh": "重點：文件: clarify history deletion and safety-setting defaults (#232517) * 文件(sessions): warn that disk cleanup can delete his..."
-    },
-    {
-      "id": 6,
-      "title": "fix(anthropic): long Claude chats no longer re-save their history whe…",
-      "link": "https://github.com/openclaw/openclaw/commit/0cb34f481dc038d61c9fb39d0a6a1fb87e2d7590",
-      "publishedAt": "2026-12-25T05:11:07Z",
-      "summary": "fix(anthropic): long Claude chats no longer re-save their history when old tool results are cleared (#232350) On a direct Anthropic API key, OpenClaw asked Anthropic to remove old tool results as a chat grew. Each removal changes the start of the conversation, so Anthropic had to save much of the remaining history to its cache again, without any check that this would pay off. Keep tool results until compaction by default, including on existing installations with contextPruning.mode \"cache-ttl\". Set agents.defaults.contextPruning.anthropicToolClearing: true to restore removal. Local trimming stays off on this route, so the cached prompt and Claude's earlier thinking are kept. Other routes are unchanged. Known tradeoff: chats can compact sooner, and very long chats that are mostly tool output can cost more, because each request reads the full history from cache. In a scripted chat through a real Gateway, the new default was 7% cheaper at a 200k window (3 pairs) and 36% more expensive at 1M (1 pair). Tests cover the default, both switch values and a proxy route. The default and false cases fail with the previous condition restored. Related: #195680 Co-authored-by: RomneyDa Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(anthropic): long Claude chats no longer re-save their history whe…",
-      "summaryZh": "重點：修正(anthropic): long Claude chats no longer re-save their history when old tool results are cleared (#232350) On a direct..."
-    },
-    {
-      "id": 7,
-      "title": "腸道菌毒素導致 DNA 損傷，可能童年就種下大腸癌的病因",
-      "link": "https://technews.tw/2026/12/25/gut-bacterial-toxins-damage-dna-and-increase-colorectal-cancer-risk/",
-      "publishedAt": "Fri, 25 Dec 2026 05:00:27 +0000",
-      "summary": "近年來，大腸癌有年輕化的趨勢，愈來愈多人三、四十歲就罹患大腸癌。過去，科學家多半從飲食、肥胖及生活習慣尋找原因 [&#8230;]",
+      "id": 8,
+      "title": "禁廚餘養豬新制元旦上路，違規罰高達 100 萬、哪些業者迎商機？",
+      "link": "https://technews.tw/2026/12/25/food-waste-pig-farming-regulations-fines-business-opportunities/",
+      "publishedAt": "Fri, 25 Dec 2026 09:23:11 +0000",
+      "summary": "2027 年 1 月 1 日起，台灣將全面禁止廚餘養豬，若同時違規搬運廚餘及使用廚餘餵養豬隻，首次即合計開罰 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     },
     {
-      "id": 8,
-      "title": "fix(cli): include onboarding JSON diagnostics for invalid gateway por…",
-      "link": "https://github.com/openclaw/openclaw/commit/e3bbb585a8f5dc80b7f6682180ef438663dd1292",
-      "publishedAt": "2026-12-25T04:56:01Z",
-      "summary": "fix(cli): include onboarding JSON diagnostics for invalid gateway ports (#232466) Report the onboarding phase and message in JSON when setup or onboard rejects an invalid Gateway port. Preserve text diagnostics and valid input handling. Thanks to @Alix-007 for the fix. Co-authored-by: VACInc",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(cli): include onboarding JSON diagnostics for invalid Gateway por…",
-      "summaryZh": "重點：修正(cli): include onboarding JSON diagnostics for invalid Gateway ports (#232466) Report the onboarding phase and message..."
-    },
-    {
       "id": 9,
-      "title": "chore(ui): refresh control ui locales (#231771)",
-      "link": "https://github.com/openclaw/openclaw/commit/42dfb35ce68f78f241bd87ab364e4519a0ec3ccb",
-      "publishedAt": "2026-12-25T04:53:30Z",
-      "summary": "chore(ui): refresh control ui locales (#231771) Co-authored-by: github-actions[bot]",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：chore(ui): refresh control ui locales (#231771)",
-      "summaryZh": "重點：chore(ui): refresh control ui locales (#231771) Co-authored-by: github-actions[bot]..."
+      "title": "研究：與 AI 對話五分鐘，29% 受試者放棄錯誤信念",
+      "link": "https://technews.tw/2026/12/25/just-5-minutes-with-ai-changed-nearly-1-in-3-peoples-minds/",
+      "publishedAt": "Fri, 25 Dec 2026 09:00:20 +0000",
+      "summary": "一項刊登於《PNAS Nexus》的線上實驗發現，與 AI 聊天機器人對話五分鐘後，29% 的受試者放棄原本的 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
     },
     {
       "id": 10,
-      "title": "微軟揭露駭客 AI 代理實戰紀錄：5 天狂攻 25 個金融主機僅花 30 美元，卻也頻現誤解與造假",
-      "link": "https://infosecu.technews.tw/2026/12/25/what-agentic-attackers-own-conversations-reveal/",
-      "publishedAt": "Fri, 25 Dec 2026 04:30:20 +0000",
-      "summary": "微軟（Microsoft）安全研究團隊於 2026 年 12 月 23 日發表報告，指出他們在數百台攻擊者控制 [&#8230;]",
+      "title": "靠「遊客地圖」還原 158 公尺恐龍足跡，澳洲學者揭 1.1 億年前幼年高棘龍步態之謎",
+      "link": "https://technews.tw/2026/12/25/australian-scholars-remote-research-dinosaur-footprints/",
+      "publishedAt": "Fri, 25 Dec 2026 08:30:02 +0000",
+      "summary": "澳洲昆士蘭大學學者利用美國德州恐龍谷州立公園的公開遊客地圖，分析一條長 158 公尺的恐龍足跡，發現這隻年幼肉 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     }
