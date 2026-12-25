@@ -1,102 +1,102 @@
 {
-  "generatedAt": "2026-12-24T23:56:39.190Z",
+  "generatedAt": "2026-12-25T05:20:12.759Z",
   "items": [
     {
       "id": 1,
-      "title": "fix: keep npm installs from adding two extra OpenTelemetry copies (#2…",
-      "link": "https://github.com/openclaw/openclaw/commit/6412819ee70e70ec69fe009d1b7bcc42de82183d",
-      "publishedAt": "2026-12-24T23:52:35Z",
-      "summary": "fix: keep npm installs from adding two extra OpenTelemetry copies (#232342) The MCP client and server need @opentelemetry/api ~1.9.0, while npm resolves the Anthropic SDK's wider range to 1.10.0. npm then nests a separate copy in each MCP package and pushes the installed tree over its entry budget. Declare the version the lockfile already uses so all three share one copy.",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep npm installs from adding two extra OpenTelemetry copies (#2…",
-      "summaryZh": "重點：修正: keep npm installs from adding two extra OpenTelemetry copies (#232342) The MCP client and server need @opentelemetry..."
+      "title": "微軟揭露AI代理人網攻手法，5天網攻推論成本僅30美元",
+      "link": "https://www.ithome.com.tw/news/181673",
+      "publishedAt": "2026-12-25 12:12:44",
+      "summary": "微軟周三（12/23）公布最新資安研究，指出該公司發現數百臺因配置不當而曝露於網際網路的駭客伺服器，透過分析駭客與AI代理人的對話、配置及工作檔案，揭露AI網攻的運作方式、自主性及超低廉的攻擊成本。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 2,
-      "title": "fix: let a reconnect restore a device's full access after a read-only…",
-      "link": "https://github.com/openclaw/openclaw/commit/7543eaf02441d715b631b29b79621ca8cb9a22e4",
-      "publishedAt": "2026-12-24T23:52:11Z",
-      "summary": "fix: let a reconnect restore a device's full access after a read-only command (#232257) Restore saved device scopes on a full-access reconnect with the same device token. Preserve wider scopes across read-only commands and let Doctor recognize equivalent grants. Co-authored-by: daniel-lxs",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: let a reconnect restore a device's full access after a read-only…",
-      "summaryZh": "重點：修正: let a reconnect restore a device's full access after a read-only command (#232257) Restore saved device scopes on a ..."
+      "title": "Anthropic以AI掃描開源軟體兩個月，協助修補逾4,300個高風險與重大漏洞",
+      "link": "https://www.ithome.com.tw/news/181668",
+      "publishedAt": "2026-12-25 12:12:43",
+      "summary": "Anthropic於12月22日公布開源軟體漏洞掃描工具OSS Scanner的初步成果，該工具在兩個月內通報12,253個經Anthropic評為高風險或重大等級的漏洞，開源專案維護者已修補其中4,378個，修補率達36%。 從10月15日發送首批報告至12月15日，OSS Scanner共通報85,077個問題，除了資安漏洞，也包括一般程式錯誤及安全強化建議。維護者已處理其中21,337個問題，整體修補率約25%。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 3,
-      "title": "fix(telegram): send a refused voice message as a file (#232343)",
-      "link": "https://github.com/openclaw/openclaw/commit/732333714c060a143eb31dbd997d93591f8da2ae",
-      "publishedAt": "2026-12-24T23:47:26Z",
-      "summary": "fix(telegram): send a refused voice message as a file (#232343) People who block voice messages in Telegram lost a voice file the agent had chosen: Telegram refused it, and OpenClaw sent only the text. The file now goes out again as a document, with its caption, reply, topic, buttons and silent mode. An answer read aloud still falls back to text only. Sends from the message tool now carry a mark for speech, without the spoken text, so hooks and saved history stay the same. Audio made with the tts tool arrives as a document too, because the agent chose to make it. If Telegram refuses the voice message and the agent's final answer includes the same file again, the person now gets it twice. On `main`, that already happens when Telegram accepts the voice message or the file is sent as ordinary audio. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Telegram): send a refused voice message as a file (#232343)",
-      "summaryZh": "重點：修正(Telegram): send a refused voice message as a file (#232343) People who block voice messages in Telegram lost a voice ..."
+      "title": "荷蘭法院下令Meta立即停售智慧眼鏡",
+      "link": "https://www.ithome.com.tw/news/181672",
+      "publishedAt": "2026-12-25 12:12:01",
+      "summary": "荷蘭阿姆斯特丹地方法院周四（12/24）發布臨時禁令，要求Meta立即停止在荷蘭銷售旗下涉案智慧眼鏡，原因是認為這些智慧眼鏡的設計可預見將導致大規模及系統性的隱私侵害。路透社（Reuters）則報導，Meta已決定提出上訴。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 4,
-      "title": "refactor(test): share Xiaomi off-turn request capture (#232222)",
-      "link": "https://github.com/openclaw/openclaw/commit/a2646628f419dc4d10c407cd33bb8936789f9704",
-      "publishedAt": "2026-12-24T23:46:47Z",
-      "summary": "refactor(test): share Xiaomi off-turn request capture (#232222) Co-authored-by: hannesrudolph",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：refactor(test): share Xiaomi off-turn request capture (#232222)",
-      "summaryZh": "重點：refactor(test): share Xiaomi off-turn request capture (#232222) Co-authored-by: hannesrudolph..."
+      "title": "Arctic Wolf將併購RAD Security，擴大AI安全布局，強化企業AI工具與代理的使用管控能力",
+      "link": "https://www.ithome.com.tw/news/181604",
+      "publishedAt": "2026-12-25 08:12:00",
+      "summary": "資安營運服務業者Arctic Wolf於12月21日宣布，已簽署正式協議，將併購專精於AI使用管控技術的資安新創公司RAD Security，並計畫將該公司的AgentKeeper技術整合至旗下資安平臺Aurora，藉此將防護範圍延伸至企業使用的AI工具及代理。雙方未公布交易金額。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 5,
-      "title": "哈伯太空望遠鏡 20 年觀測揭開妊神星內部結構，岩石核心外裹約 160 公里厚冰層",
-      "link": "https://technews.tw/2026/12/25/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
-      "publishedAt": "Thu, 24 Dec 2026 16:00:16 +0000",
-      "summary": "天文學家利用 NASA 哈伯太空望遠鏡長達 20 年的觀測資料，透過分析妊神星（Haumea）及其衛星的軌道變 [&#8230;]",
+      "title": "docs: clarify history deletion and safety-setting defaults (#232517)",
+      "link": "https://github.com/openclaw/openclaw/commit/2578d6dcb41598566186339ebacddea13245c78e",
+      "publishedAt": "2026-12-25T05:13:40Z",
+      "summary": "docs: clarify history deletion and safety-setting defaults (#232517) * docs(sessions): warn that disk cleanup can delete history * docs(exec): explain omitted elevated permission gates * docs(plugins): name the explicit ClickClack enable exception * docs(hooks): describe the saved Gmail Tailscale mode * docs(gateway): scope loopback defaults to regular hosts * docs(exec): explain pending-result retention exceptions * docs(sandbox): say Crabbox refuses Docker binds * docs(security): align audit advice with current checks * docs(matrix): name the account DM approver fallback * docs: align elevated overview and table formatting * docs: clarify elevated channel allowlist fallbacks * docs: qualify account approval and pending output defaults",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 文件更新：文件: clarify history deletion and safety-setting defaults (#232517)",
+      "summaryZh": "重點：文件: clarify history deletion and safety-setting defaults (#232517) * 文件(sessions): warn that disk cleanup can delete his..."
+    },
+    {
+      "id": 6,
+      "title": "fix(anthropic): long Claude chats no longer re-save their history whe…",
+      "link": "https://github.com/openclaw/openclaw/commit/0cb34f481dc038d61c9fb39d0a6a1fb87e2d7590",
+      "publishedAt": "2026-12-25T05:11:07Z",
+      "summary": "fix(anthropic): long Claude chats no longer re-save their history when old tool results are cleared (#232350) On a direct Anthropic API key, OpenClaw asked Anthropic to remove old tool results as a chat grew. Each removal changes the start of the conversation, so Anthropic had to save much of the remaining history to its cache again, without any check that this would pay off. Keep tool results until compaction by default, including on existing installations with contextPruning.mode \"cache-ttl\". Set agents.defaults.contextPruning.anthropicToolClearing: true to restore removal. Local trimming stays off on this route, so the cached prompt and Claude's earlier thinking are kept. Other routes are unchanged. Known tradeoff: chats can compact sooner, and very long chats that are mostly tool output can cost more, because each request reads the full history from cache. In a scripted chat through a real Gateway, the new default was 7% cheaper at a 200k window (3 pairs) and 36% more expensive at 1M (1 pair). Tests cover the default, both switch values and a proxy route. The default and false cases fail with the previous condition restored. Related: #195680 Co-authored-by: RomneyDa Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(anthropic): long Claude chats no longer re-save their history whe…",
+      "summaryZh": "重點：修正(anthropic): long Claude chats no longer re-save their history when old tool results are cleared (#232350) On a direct..."
+    },
+    {
+      "id": 7,
+      "title": "腸道菌毒素導致 DNA 損傷，可能童年就種下大腸癌的病因",
+      "link": "https://technews.tw/2026/12/25/gut-bacterial-toxins-damage-dna-and-increase-colorectal-cancer-risk/",
+      "publishedAt": "Fri, 25 Dec 2026 05:00:27 +0000",
+      "summary": "近年來，大腸癌有年輕化的趨勢，愈來愈多人三、四十歲就罹患大腸癌。過去，科學家多半從飲食、肥胖及生活習慣尋找原因 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     },
     {
-      "id": 6,
-      "title": "SAP擬收購AI企業規劃平臺新創Pigment，金額可能高達30億歐元",
-      "link": "https://www.ithome.com.tw/news/181645",
-      "publishedAt": "2026-12-24 12:12:59",
-      "summary": "德國ERP大廠SAP宣佈和法國AI企業規劃平臺Pigment的股東展開排他性收購談判，計畫讓AI代理人串聯企業ERP、CRM、HR等系統加速決策。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "Palo Alto Networks併購Terra Security，迎戰AI自動化網攻",
-      "link": "https://www.ithome.com.tw/news/181642",
-      "publishedAt": "2026-12-24 12:12:55",
-      "summary": "資安業者Palo Alto Networks周三（12/23）宣布將併購以色列AI資安新創Terra Security，計畫將AI代理人驅動的攻擊性資安（Offensive Security）技術整合至旗下資安平臺，以迎戰日益猖獗的AI自動化網路攻擊。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
       "id": 8,
-      "title": "OpenAI推出支援全雙工視訊的模型GPT-Live-1.2",
-      "link": "https://www.ithome.com.tw/news/181641",
-      "publishedAt": "2026-12-24 12:12:37",
-      "summary": "OpenAI於12月18日公布全雙工（full-duplex）模型GPT-Live-1.2，不但能在互動中聽、說，也能察看螢幕或鏡頭拍攝到的人事物，做出即時回應，特別適合視訊互動。OpenAI也針對免費ChatGPT用戶提供支援純語音互動的GPT-Live-1.2 Quip。",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "fix(cli): include onboarding JSON diagnostics for invalid gateway por…",
+      "link": "https://github.com/openclaw/openclaw/commit/e3bbb585a8f5dc80b7f6682180ef438663dd1292",
+      "publishedAt": "2026-12-25T04:56:01Z",
+      "summary": "fix(cli): include onboarding JSON diagnostics for invalid gateway ports (#232466) Report the onboarding phase and message in JSON when setup or onboard rejects an invalid Gateway port. Preserve text diagnostics and valid input handling. Thanks to @Alix-007 for the fix. Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(cli): include onboarding JSON diagnostics for invalid Gateway por…",
+      "summaryZh": "重點：修正(cli): include onboarding JSON diagnostics for invalid Gateway ports (#232466) Report the onboarding phase and message..."
     },
     {
       "id": 9,
-      "title": "ServiceNow AI平臺沙箱逃逸漏洞已遭利用，攻擊者無須登入就可能執行任意程式碼",
-      "link": "https://www.ithome.com.tw/news/181640",
-      "publishedAt": "2026-12-24 12:12:23",
-      "summary": "企業工作流程管理平臺ServiceNow於12月16日指出，旗下AI平臺ServiceNow AI Platform存在3個漏洞，涵蓋未經身分驗證的沙箱逃逸、不當存取控制及跨網站指令碼（XSS）等問題。其中，最嚴重的是CVE-2026-138442，ServiceNow特別提及修補前已發現少數利用此漏洞的行為，已直接通知受影響的客戶。",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "chore(ui): refresh control ui locales (#231771)",
+      "link": "https://github.com/openclaw/openclaw/commit/42dfb35ce68f78f241bd87ab364e4519a0ec3ccb",
+      "publishedAt": "2026-12-25T04:53:30Z",
+      "summary": "chore(ui): refresh control ui locales (#231771) Co-authored-by: github-actions[bot]",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：chore(ui): refresh control ui locales (#231771)",
+      "summaryZh": "重點：chore(ui): refresh control ui locales (#231771) Co-authored-by: github-actions[bot]..."
     },
     {
       "id": 10,
-      "title": "Unit 42與多所大學合作發現DNSSEC快取汙染漏洞，偽造回應可能通過驗證",
-      "link": "https://www.ithome.com.tw/news/181646",
-      "publishedAt": "2026-12-24 12:12:14",
-      "summary": "Palo Alto Networks威脅研究團隊Unit 42與美國多所大學合作，發現DNS安全擴充協定（DNSSEC）存在多項安全缺陷，可能讓攻擊者透過快取汙染，讓偽造的DNS回應通過驗證。DNSSEC原本是為了防止DNS紀錄遭到竄改，透過數位簽章讓DNS解析器驗證回應來源及完整性，並以Authenticated Data（AD）旗標告知用戶端回應是否通過驗證。不過，研究人員指出，DNSSEC的驗證機制分散在多份RFC標準中，各項規則個別看似安全，卻可能在解析器整合處理及快取資料時產生缺口。",
-      "source": "iThome",
+      "title": "微軟揭露駭客 AI 代理實戰紀錄：5 天狂攻 25 個金融主機僅花 30 美元，卻也頻現誤解與造假",
+      "link": "https://infosecu.technews.tw/2026/12/25/what-agentic-attackers-own-conversations-reveal/",
+      "publishedAt": "Fri, 25 Dec 2026 04:30:20 +0000",
+      "summary": "微軟（Microsoft）安全研究團隊於 2026 年 12 月 23 日發表報告，指出他們在數百台攻擊者控制 [&#8230;]",
+      "source": "TechNews",
       "tag": "繁中"
     }
   ]
