@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-26T17:25:51.204Z",
+  "generatedAt": "2026-12-26T21:28:21.545Z",
   "items": [
     {
       "id": 1,
-      "title": "fix(doctor): rename reserved session keys in all linked tables (#233497)",
-      "link": "https://github.com/openclaw/openclaw/commit/2b6c5341caad5686ec70343d489c7ad7f9649582",
-      "publishedAt": "2026-12-26T17:24:45Z",
-      "summary": "fix(doctor): rename reserved session keys in all linked tables (#233497) ## What Problem This Solves Older versions could save a normal chat under a name that is now reserved for incognito chats. Doctor renames such chats. When the chat had participants, suggestions, reactions, a progress card or queued input, `openclaw doctor --fix` stopped with `FOREIGN KEY constraint failed`. The chat kept its reserved name and its messages could not be opened. ## Why This Change Was Made The rename used a fixed list of tables, and tables added later were missing from it. Doctor now reads the session key columns from the database schema, as it already does for the shared state database. A test compares them with every foreign key to a session key, so a new table can't be missed. Three tables without such a foreign key are left alone on purpose, as before: transcript archives, goal operations and the list of chats waiting for validation. In the last two, a leftover row under the new name could otherwise stop the whole repair. ## User Impact `openclaw doctor --fix` finishes, and the chat opens with its messages, participants and access unchanged. Limits, the first two as on main: - A chat's older transcript archives stay under its old name. - Doctor doesn't check whether an old archive already uses the new name. - Usage totals keep the old group name until the chat is next saved. ## Evidence Updated a published 2026.12.20 install to this change and to main, using a chat with real messages. The reserved name was written into the database to recreate the old state. No agent folders were moved. The run with this change also had an archive of the chat and one of another, deleted chat. | | main | this change | | --- | --- | --- | | `openclaw doctor --fix`, first and second run | exit 1, `FOREIGN KEY constraint failed` | exit 0 | | Chat after a Gateway restart | messages do not open | opens with its messages under the new name | | Participants and member access | unchanged | unchanged | | Both archives | not part of the run | names unchanged | - The repair tests pass on Node and Bun. On the previous code the rename test fails with the same `FOREIGN KEY` error. - The other `doctor-session-*` tests pass. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
+      "title": "docs(onboard): clarify quickstart keeps token, password, or trusted-p…",
+      "link": "https://github.com/openclaw/openclaw/commit/2911491a9e591868f47a8e7a12af94c0a3d26d5d",
+      "publishedAt": "2026-12-26T21:27:03Z",
+      "summary": "docs(onboard): clarify quickstart keeps token, password, or trusted-proxy auth, not explicit none (#233334) Clarify that QuickStart keeps token, password and trusted-proxy authentication by default, but not explicit none. Explain that token generation is conditional. Closes #233332 Thanks to @SunnyShu0925 for the fix. Thanks to @shuisadev for reporting the documentation mismatch. Co-authored-by: VACInc",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：修正(文件tor): rename reserved session keys in all linked tables (#233497)",
-      "summaryZh": "重點：修正(文件tor): rename reserved session keys in all linked tables (#233497) ## What Problem This Solves Older versions could ..."
+      "titleZh": "OpenClaw 文件更新：文件(onboard): clarify quickstart keeps token, password, or trusted-p…",
+      "summaryZh": "重點：文件(onboard): clarify quickstart keeps token, password, or trusted-proxy auth, not explicit none (#233334) Clarify that Q..."
     },
     {
       "id": 2,
-      "title": "fix(test): keep the offline message recovery check from failing on bu…",
-      "link": "https://github.com/openclaw/openclaw/commit/7a3ded66f8bbf922f15deb8b61a4aabc8059887c",
-      "publishedAt": "2026-12-26T17:14:19Z",
-      "summary": "fix(test): keep the offline message recovery check from failing on busy CI (#233529) The check gave the recovery request one second to arrive. That request sits behind dynamic imports, and in Vitest each one waits for a reply from the runner's main process, so a busy runner failed it with nothing wrong in chat. Wait for the request itself, or for the drain to end without sending it.",
+      "title": "test(agents): check what the configured prompt and tool budgets measu…",
+      "link": "https://github.com/openclaw/openclaw/commit/d2b42323a2dfa0888bffb6ad5d01d21cc64403d7",
+      "publishedAt": "2026-12-26T21:18:49Z",
+      "summary": "test(agents): check what the configured prompt and tool budgets measure (#233635)",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(test): keep the offline message recovery check from failing on bu…",
-      "summaryZh": "重點：修正(test): keep the offline message recovery check from failing on busy CI (#233529) The check gave the recovery request ..."
+      "titleZh": "OpenClaw 程式碼更新：test(agents): check what the configured prompt and tool budgets measu…",
+      "summaryZh": "重點：test(agents): check what the configured prompt and tool budgets measure (#233635)..."
     },
     {
       "id": 3,
-      "title": "feat(ios): open long code, JSON and diagrams in a sheet (#220172)",
-      "link": "https://github.com/openclaw/openclaw/commit/05f62df97e546bc4c79a91de893d82366a78130b",
-      "publishedAt": "2026-12-26T17:12:34Z",
-      "summary": "feat(ios): open long code, JSON and diagrams in a sheet (#220172) On iPhone, long code, JSON and large diagrams now show their start in the reply and open in a sheet, instead of unfolding in the conversation with no way back. JSON can also be read as a tree, and a diagram can switch to its source. A wide left-to-right flowchart is drawn top to bottom when that makes it larger. The renderer reports diagrams over its size limits as too large, not as a syntax error. Closes #220171",
+      "title": "fix: keep a direct WebRTC Talk call quiet when Stop cancels its looku…",
+      "link": "https://github.com/openclaw/openclaw/commit/31fbb6dea71e615b871f6ee0a0507c13a749fa40",
+      "publishedAt": "2026-12-26T21:17:36Z",
+      "summary": "fix: keep a direct WebRTC Talk call quiet when Stop cancels its lookup (#233413) Record the cancelled lookup without asking for a new spoken response when Stop in the same chat tab ends it. Keep the call open for the next request. Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：新功能(ios): open long code, JSON and diagrams in a sheet (#220172)",
-      "summaryZh": "重點：新功能(ios): open long code, JSON and diagrams in a sheet (#220172) On iPhone, long code, JSON and large diagrams now show ..."
+      "titleZh": "OpenClaw 程式碼更新：修正: keep a direct WebRTC Talk call quiet when Stop cancels its looku…",
+      "summaryZh": "重點：修正: keep a direct WebRTC Talk call quiet when Stop cancels its lookup (#233413) Record the cancelled lookup without aski..."
     },
     {
       "id": 4,
-      "title": "fix: let slow worktree checks finish and explain setup failures (#231…",
-      "link": "https://github.com/openclaw/openclaw/commit/e1135ad218db3e3773e2b73dc5e9fe65b71d920e",
-      "publishedAt": "2026-12-26T17:11:55Z",
-      "summary": "fix: let slow worktree checks finish and explain setup failures (#231146) Keep the five-second budget for cleanup. Give source scans 30 seconds, report the preparation cause to the runtime, and show the next step in chat and the CLI.",
+      "title": "test(update): let the update failure tests run on their own (#233662)",
+      "link": "https://github.com/openclaw/openclaw/commit/3048357bff6327df2cd6459b121b636be614cac6",
+      "publishedAt": "2026-12-26T21:15:19Z",
+      "summary": "test(update): let the update failure tests run on their own (#233662) Running `src/update/prepare-failure.test.ts` by itself failed because its compiled test worker was missing. It was listed as needing only the runtime build. It now gets the normal test build. Co-authored-by: obviyus Co-authored-by: Ayaan Zaidi",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: let slow worktree checks finish and explain setup failures (#231…",
-      "summaryZh": "重點：修正: let slow worktree checks finish and explain setup failures (#231146) Keep the five-second budget for cleanup. Give s..."
+      "titleZh": "OpenClaw 程式碼更新：test(update): let the update failure tests run on their own (#233662)",
+      "summaryZh": "重點：test(update): let the update failure tests run on their own (#233662) Running `src/update/prepare-failure.test.ts` by it..."
     },
     {
       "id": 5,
