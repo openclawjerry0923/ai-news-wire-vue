@@ -1,52 +1,61 @@
 {
-  "generatedAt": "2026-12-27T08:20:10.936Z",
+  "generatedAt": "2026-12-27T15:54:53.106Z",
   "items": [
     {
       "id": 1,
-      "title": "fix: use edited Discord quotes in idle chats (#233957)",
-      "link": "https://github.com/openclaw/openclaw/commit/637b8c7cbc493dc0485cbb0f22fb019b0d3e1bf6",
-      "publishedAt": "2026-12-27T08:18:25Z",
-      "summary": "fix: use edited Discord quotes in idle chats (#233957) Use the observed edit when rendering a native Discord quote for the first turn after batching. Keep the earlier answered turn and queued quote refresh intact. Co-authored-by: daniel-lxs",
+      "title": "improve: allocate less memory when refreshing session diffs (#234115)",
+      "link": "https://github.com/openclaw/openclaw/commit/001810f34419baa056a412775b7dfa777e6c3602",
+      "publishedAt": "2026-12-27T15:53:06Z",
+      "summary": "improve: allocate less memory when refreshing session diffs (#234115) * perf(gateway): avoid per-file arrays when polling session diffs * fix(gateway): separate private path sorting from the return value",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: use edited Discord quotes in idle chats (#233957)",
-      "summaryZh": "重點：修正: use edited Discord quotes in idle chats (#233957) Use the observed edit when rendering a native Discord quote for th..."
+      "titleZh": "OpenClaw 程式碼更新：improve: allocate less 記憶 when refreshing session diffs (#234115)",
+      "summaryZh": "重點：improve: allocate less 記憶 when refreshing session diffs (#234115) * perf(Gateway): avoid per-file arrays when polling se..."
     },
     {
       "id": 2,
-      "title": "fix: keep messages visible while scrolling long chats (#231598)",
-      "link": "https://github.com/openclaw/openclaw/commit/bc6033a0efde9044d54ef77857b3b36383bffb74",
-      "publishedAt": "2026-12-27T08:12:21Z",
-      "summary": "fix: keep messages visible while scrolling long chats (#231598) Fast scrolling in a long Control UI chat could leave the message area empty, because the browser scrolls without waiting for the page to mount new rows. Mounted rows now sit in a sticky layer, so the browser keeps them on screen until the next ones are ready. A bounded buffer of about one screen above and below replaces the scroll forecast. Closes #231557",
+      "title": "fix(ios): keep the chat width fixed while the sidebar slides (#234102)",
+      "link": "https://github.com/openclaw/openclaw/commit/9eac1c010f9e7c79c59d719dfc339f0c1a3a3b42",
+      "publishedAt": "2026-12-27T15:51:25Z",
+      "summary": "fix(ios): keep the chat width fixed while the sidebar slides (#234102) Sliding the sidebar moved the trailing safe area, so the open chat measured a new width and laid itself out again on every frame. The root layout now passes down the resting inset, and the chat ignores the moving trailing inset during the slide. The leading inset is untouched. Proof: about a third less app processor time in slow swipes on a folded iPhone Duo simulator, measured on an earlier revision. The chat settles on the same layout as before after aborted swipes, rotating and unfolding mid-swipe, and with the keyboard open. Co-authored-by: obviyus",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep messages visible while scrolling long chats (#231598)",
-      "summaryZh": "重點：修正: keep messages visible while scrolling long chats (#231598) Fast scrolling in a long Control UI chat could leave the ..."
+      "titleZh": "OpenClaw 程式碼更新：修正(ios): keep the chat width 修正 while the sidebar slides (#234102)",
+      "summaryZh": "重點：修正(ios): keep the chat width 修正 while the sidebar slides (#234102) Sliding the sidebar moved the trailing safe area, so ..."
     },
     {
       "id": 3,
-      "title": "fix(ui): keep a mention's invitation level when its chip is pasted (#…",
-      "link": "https://github.com/openclaw/openclaw/commit/8caf5072f77fd7fbfb3717aa6bd29f83a6030675",
-      "publishedAt": "2026-12-27T08:08:42Z",
-      "summary": "fix(ui): keep a mention's invitation level when its chip is pasted (#233940) Reuse the draft’s current invitation level for each person when paste or drop rebuilds the mention list. Cover both composers and a second person with no invitation. Co-authored-by: daniel-lxs",
+      "title": "fix(doctor): warn that QQBot toolPolicy restricted blocks no tools (#…",
+      "link": "https://github.com/openclaw/openclaw/commit/a9468384c9fad5015f4270d3fb799ddc49d2e407",
+      "publishedAt": "2026-12-27T15:42:05Z",
+      "summary": "fix(doctor): warn that QQBot toolPolicy restricted blocks no tools (#234072) With QQBot plugin versions 2.0.3 to 2.0.5, `toolPolicy: \"restricted\"` doesn't block any tools in a group. `openclaw doctor` now names the groups where that setting is in effect and says how to turn tools off. It only warns and leaves the setting as it is. There's no warning for disabled accounts, accounts without an `appId` in the config, or other plugin versions. Tested with a real Gateway, the published plugin and a stand-in QQ server, and with 64 Doctor runs across plugins 2.0.2 and 2.0.5. 2.0.4 was compared by reading only. Co-authored-by: obviyus",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(ui): keep a mention's invitation level when its chip is pasted (#…",
-      "summaryZh": "重點：修正(ui): keep a mention's invitation level when its chip is pasted (#233940) Reuse the draft’s current invitation level f..."
+      "titleZh": "OpenClaw 文件更新：修正(文件tor): warn that QQBot toolPolicy restricted blocks no tools (#…",
+      "summaryZh": "重點：修正(文件tor): warn that QQBot toolPolicy restricted blocks no tools (#234072) With QQBot plugin versions 2.0.3 to 2.0.5, `t..."
     },
     {
       "id": 4,
-      "title": "fix(tests): seed restored outbox messages before startup (#233945)",
-      "link": "https://github.com/openclaw/openclaw/commit/94f65f70edc200da1236b93909f559f029204ad9",
-      "publishedAt": "2026-12-27T08:02:39Z",
-      "summary": "fix(tests): seed restored outbox messages before startup (#233945)",
+      "title": "fix: keep quoted chat messages in view when rows resize during a jump…",
+      "link": "https://github.com/openclaw/openclaw/commit/a6e5fa3aa03d21c59b85f9c60da68793568de5b4",
+      "publishedAt": "2026-12-27T15:39:45Z",
+      "summary": "fix: keep quoted chat messages in view when rows resize during a jump (#234119) Co-authored-by: daniel-lxs",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(tests): seed restored outbox messages before startup (#233945)",
-      "summaryZh": "重點：修正(tests): seed restored outbox messages before startup (#233945)..."
+      "titleZh": "OpenClaw 程式碼更新：修正: keep quoted chat messages in view when rows resize during a jump…",
+      "summaryZh": "重點：修正: keep quoted chat messages in view when rows resize during a jump (#234119) Co-authored-by: daniel-lxs..."
     },
     {
       "id": 5,
+      "title": "慢性病患者「久病成良醫」，自己開發穿戴裝置 Juno Band 用語音記錄症狀",
+      "link": "https://technews.tw/2026/12/27/an-oxford-genomic-medicine-grad-couldnt-figure-out-his-own-disabling-illness-so-he-built-the-wearable-he-needed/",
+      "publishedAt": "Sun, 27 Dec 2026 08:30:00 +0000",
+      "summary": "牛津大學基因體醫學背景的 Marshall Gould 罹患慢性疲勞症候群後，與夥伴打造 AI 健康助理 Ju [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
       "title": "大腦深處的視丘，是掌握靈活應變的關鍵？",
       "link": "https://technews.tw/2026/12/27/a-tiny-structure-deep-in-the-brain-may-be-key-to-intelligent-flexible-behavior/",
       "publishedAt": "Sun, 27 Dec 2026 07:30:00 +0000",
@@ -55,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
+      "id": 7,
       "title": "人類子宮並非漆黑一片，研究：胎兒所處環境其實亮如「月光」",
       "link": "https://technews.tw/2026/12/27/human-uterus-not-dark-as-we-think/",
       "publishedAt": "Sun, 27 Dec 2026 07:00:50 +0000",
@@ -64,7 +73,7 @@
       "tag": "繁中"
     },
     {
-      "id": 7,
+      "id": 8,
       "title": "教人型機器人走路該靠物理還是資料？UCLA 教授：兩派各有價值",
       "link": "https://technews.tw/2026/12/27/the-fight-over-how-to-teach-a-robot-to-walk/",
       "publishedAt": "Sun, 27 Dec 2026 06:30:31 +0000",
@@ -73,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 8,
+      "id": 9,
       "title": "「被蒸餾」有錢拿！成千上萬人頭戴攝影機，訓練機器人幹活",
       "link": "https://infosecu.technews.tw/2026/12/27/thousands-of-india-workers-are-helping-ai-firms-train-robots-to-replace-them/",
       "publishedAt": "Sun, 27 Dec 2026 06:00:05 +0000",
@@ -82,20 +91,11 @@
       "tag": "繁中"
     },
     {
-      "id": 9,
+      "id": 10,
       "title": "美國民眾對 AI 態度轉冷，調查：30 歲以下成反彈主力，逾七成批發展過快",
       "link": "https://technews.tw/2026/12/27/us-ai-perception-negative-youth-environment-jobs/",
       "publishedAt": "Sun, 27 Dec 2026 05:30:54 +0000",
       "summary": "皮尤研究中心（Pew Research Center）最新調查顯示，美國民眾在 2026 年對人工智慧（AI） [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 10,
-      "title": "264 億參數 AI 模型壓縮到 4.8GB，MacBook Air 也能跑",
-      "link": "https://technews.tw/2026/12/27/llm-zip/",
-      "publishedAt": "Sun, 27 Dec 2026 05:00:45 +0000",
-      "summary": "隨著 AI 模型規模持續擴大，記憶體容量及運算效能也成為裝置端 AI 普及的一大挑戰。AI 新創公司 Ferm [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     }
