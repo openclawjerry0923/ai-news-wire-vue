@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-30T15:50:23.065Z",
+  "generatedAt": "2026-12-30T21:51:02.948Z",
   "items": [
     {
       "id": 1,
-      "title": "docs: fix Gateway startup in starter configs and the EasyRunner guide…",
-      "link": "https://github.com/openclaw/openclaw/commit/43ddc87eba47195af9726e30f4a2785388322fe2",
-      "publishedAt": "2026-12-30T15:47:11Z",
-      "summary": "docs: fix Gateway startup in starter configs and the EasyRunner guide (#232169) Docs-only verification passed against live CLI, config schema, startup, auth, and WhatsApp code; tests appropriately skipped. Co-authored-by: VACInc",
+      "title": "fix: keep exec spans in the trace that launched the command",
+      "link": "https://github.com/openclaw/openclaw/commit/e3a4ad7642dca67c47240f9f1e80d64290b19f21",
+      "publishedAt": "2026-12-30T21:49:55Z",
+      "summary": "fix: keep exec spans in the trace that launched the command Co-authored-by: etzelm",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：文件: 修正 Gateway startup in starter configs and the EasyRunner guide…",
-      "summaryZh": "重點：文件: 修正 Gateway startup in starter configs and the EasyRunner guide (#232169) 文件-only verification passed against live CL..."
+      "titleZh": "OpenClaw 程式碼更新：修正: keep exec spans in the trace that launched the command",
+      "summaryZh": "重點：修正: keep exec spans in the trace that launched the command Co-authored-by: etzelm..."
     },
     {
       "id": 2,
-      "title": "fix(cli): reject missing or non-array node.list collections before re…",
-      "link": "https://github.com/openclaw/openclaw/commit/199df9e7784205aa040557c273d35f323aaa048f",
-      "publishedAt": "2026-12-30T15:44:16Z",
-      "summary": "fix(cli): reject missing or non-array node.list collections before reporting empty inventory (#234560) Supplied sandbox run passed rpc.test.ts (14/14 tests); inspected changed code, callers, and CLI error handling. Co-authored-by: VACInc",
+      "title": "fix(infra): preserve spaced macOS gateway discovery metadata (#189479…",
+      "link": "https://github.com/openclaw/openclaw/commit/cb32f9d123c68bd2b5bfa32dcce364573635b60d",
+      "publishedAt": "2026-12-30T21:46:03Z",
+      "summary": "fix(infra): preserve spaced macOS gateway discovery metadata (#189479) (#190525) * fix(infra): preserve spaced macOS gateway discovery metadata (#189479) Tokenize native DNS-SD TXT on unescaped whitespace and decode the ShowTXTRecord representation once, including four-backslash literals and two-backslash control escapes. Recognize authentic TXT records without txtvers while retaining DNS-name and non-Darwin decoding. Real gateway discover before/after proof uses native macOS publishers and isolated state; 29 focused/consumer tests, core and infra-test types, lint, formatting, growth checks, and independent P0-P2 review pass. Thanks to @jerome-queck for the report and source analysis. * fix(discovery): preserve nonbreaking spaces and fields after TXT flags Split Darwin TXT fields at unescaped ASCII spaces. A valueless flag does not invalidate later key/value pairs. Co-authored-by: obviyus * fix(discovery): ignore lookup banners when reading Bonjour metadata Read TXT only in the record following a successful resolve. Ignore the lookup banner and preserve the instance when TXT is absent. Co-authored-by: obviyus * fix(discovery): require native TXT framing and escape chooser labels Distinguish status callbacks from TXT records. Format terminal labels without changing structured discovery values. Co-authored-by: obviyus * fix(discovery): exclude padded resolver timestamps from TXT records A single-digit hour also starts with a space. A later status callback must not supply metadata for the preceding resolve. Co-authored-by: obviyus --------- Co-authored-by: obviyus",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(cli): reject missing or non-array node.list collections before re…",
-      "summaryZh": "重點：修正(cli): reject missing or non-array node.list collections before reporting empty inventory (#234560) Supplied sandbox r..."
+      "titleZh": "OpenClaw 程式碼更新：修正(infra): preserve spaced macOS Gateway discovery metadata (#189479…",
+      "summaryZh": "重點：修正(infra): preserve spaced macOS Gateway discovery metadata (#189479) (#190525) * 修正(infra): preserve spaced macOS Gatew..."
     },
     {
       "id": 3,
-      "title": "fix(agents): allow deleting a large agent while the Gateway is stoppe…",
-      "link": "https://github.com/openclaw/openclaw/commit/df187196b97890199ede17cd0d6821dc7c4342e1",
-      "publishedAt": "2026-12-30T15:44:02Z",
-      "summary": "fix(agents): allow deleting a large agent while the Gateway is stopped (#232348) Sandboxed agents.delete.test.ts passed (exit 0, 52.30s); verified the regression fixture exercises the real config writer and preserves surviving configuration. Co-authored-by: VACInc",
+      "title": "fix: summarize long chats at their real size after a pause (#236574)",
+      "link": "https://github.com/openclaw/openclaw/commit/243b503a0032a931831bc778657f13edfa6b9aab",
+      "publishedAt": "2026-12-30T21:43:55Z",
+      "summary": "fix: summarize long chats at their real size after a pause (#236574) ## What Problem This Solves When you come back to a long chat after a pause, OpenClaw may continue with a shortened copy of its history. From then on, it no longer used the size the provider had reported for that chat and guessed it from the text on every new message. The guess could be wrong in both directions. If it was too high, the chat was summarized although there was still room, and you waited for that summary. If it was too low, a chat that was really full was sent without a summary, which risks a rejection by the provider. ## What Changed The shortened copy removes the reported size from every earlier reply, because older replies were measured with the full history. That also removed it from replies given after the history was shortened, where the size is correct. OpenClaw now uses the recorded size again for replies that came after the start of the current history, and only when it has seen that this history is unchanged. Replies from before that point still don't count. ## User Impact Long chats that continue after a pause are summarized when they are really full: no longer too early because of a high guess, and no longer too late because of a low one. Nothing to configure. After a Gateway restart the size of such a chat is still estimated on the first message, as before. Two Gateway tests cover both directions. A shortened chat that still has room answers without a summary, and one that is full is summarized first. Both fail without this change. How much waiting this saves in daily use hasn't been measured yet. Co-authored-by: obviyus",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(agents): allow deleting a large agent while the Gateway is stoppe…",
-      "summaryZh": "重點：修正(agents): allow deleting a large agent while the Gateway is stopped (#232348) Sandboxed agents.delete.test.ts passed (..."
+      "titleZh": "OpenClaw 程式碼更新：修正: summarize long chats at their real size after a pause (#236574)",
+      "summaryZh": "重點：修正: summarize long chats at their real size after a pause (#236574) ## What Problem This Solves When you come back to a ..."
     },
     {
       "id": 4,
-      "title": "fix(telegram): deliver approval prompts when the gateway's public ori…",
-      "link": "https://github.com/openclaw/openclaw/commit/4d217e3080bad0358b62a1227ba44b7b565bca75",
-      "publishedAt": "2026-12-30T15:39:04Z",
-      "summary": "fix(telegram): deliver approval prompts when the gateway's public origin is localhost (#210920) ## What Problem This Solves When `gateway.publicOrigin` is a loopback address such as `http://localhost:18789`, OpenClaw change approvals lose their buttons on Telegram. The prompt includes a \"Review in OpenClaw\" link built from that address. Telegram rejects the link with `400: Bad Request: inline keyboard button URL ... is invalid: Wrong HTTP URL` and drops the whole message, including Allow Once and Deny. The operator only gets a plain-text fallback asking them to type an `/approve` command. ## User Impact The approval prompt arrives with Allow Once and Deny. It leaves out the review link, which a phone could not open anyway. Nothing changes for a public address that isn't loopback. ## Why This Change Was Made The link is the only part of the prompt that depends on the address, so Telegram's prompt builder leaves it out for loopback hosts, using the existing `isLoopbackHost` check. Exec and plugin approvals build their buttons elsewhere, without this link, and are unchanged. ## Evidence - **Real Telegram:** the author ran this change on production Telegram with their own bot and a loopback `gateway.publicOrigin`, on a fork build of 2026.12.8. The card arrived in a DM with both buttons. Allow Once applied `ui.seamColor`, Deny left it unchanged, and the Gateway's approval history recorded Telegram as the resolver for each decision. - **The failure:** the same install logged seven rejected approval prompts on 2026-12-01 with the error above. - **Regression test:** `approval-handler.runtime.test.ts` covers `localhost`, `127.0.0.1` and `[::1]`. Without the fix, those 3 cases fail and 38 pass. With it, all 41 pass. - **Maintainer update:** merged current main and removed the added 330-line Gateway test and its helper option. The prompt-builder test catches the same fault, and the real Telegram run covers delivery and both decisions. The author's product change is unchanged. - **Not tested:** the exact merged commit has not run on live Telegram. Thanks @amittell for finding, fixing and proving this. Co-authored-by: obviyus",
+      "title": "fix: show billing guidance for Google depleted prepayment 402 (#226858)",
+      "link": "https://github.com/openclaw/openclaw/commit/398919fd0c4111f9ff7eaa5ef2ef90a73a5bade9",
+      "publishedAt": "2026-12-30T21:41:01Z",
+      "summary": "fix: show billing guidance for Google depleted prepayment 402 (#226858) Both sandboxed Vitest shards passed with exit 0; targeted coverage verifies Google depleted-credit billing classification and preserves transient HTTP 402 handling. Co-authored-by: VACInc",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(Telegram): deliver approval prompts when the Gateway's public ori…",
-      "summaryZh": "重點：修正(Telegram): deliver approval prompts when the Gateway's public origin is localhost (#210920) ## What Problem This Solv..."
+      "titleZh": "OpenClaw 程式碼更新：修正: show billing guidance for Google depleted prepayment 402 (#226858)",
+      "summaryZh": "重點：修正: show billing guidance for Google depleted prepayment 402 (#226858) Both sandboxed Vitest shards passed with exit 0; ..."
     },
     {
       "id": 5,
