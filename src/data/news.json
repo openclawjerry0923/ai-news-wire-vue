@@ -1,8 +1,52 @@
 {
-  "generatedAt": "2026-12-30T07:40:16.247Z",
+  "generatedAt": "2026-12-30T15:50:23.065Z",
   "items": [
     {
       "id": 1,
+      "title": "docs: fix Gateway startup in starter configs and the EasyRunner guide…",
+      "link": "https://github.com/openclaw/openclaw/commit/43ddc87eba47195af9726e30f4a2785388322fe2",
+      "publishedAt": "2026-12-30T15:47:11Z",
+      "summary": "docs: fix Gateway startup in starter configs and the EasyRunner guide (#232169) Docs-only verification passed against live CLI, config schema, startup, auth, and WhatsApp code; tests appropriately skipped. Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 文件更新：文件: 修正 Gateway startup in starter configs and the EasyRunner guide…",
+      "summaryZh": "重點：文件: 修正 Gateway startup in starter configs and the EasyRunner guide (#232169) 文件-only verification passed against live CL..."
+    },
+    {
+      "id": 2,
+      "title": "fix(cli): reject missing or non-array node.list collections before re…",
+      "link": "https://github.com/openclaw/openclaw/commit/199df9e7784205aa040557c273d35f323aaa048f",
+      "publishedAt": "2026-12-30T15:44:16Z",
+      "summary": "fix(cli): reject missing or non-array node.list collections before reporting empty inventory (#234560) Supplied sandbox run passed rpc.test.ts (14/14 tests); inspected changed code, callers, and CLI error handling. Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(cli): reject missing or non-array node.list collections before re…",
+      "summaryZh": "重點：修正(cli): reject missing or non-array node.list collections before reporting empty inventory (#234560) Supplied sandbox r..."
+    },
+    {
+      "id": 3,
+      "title": "fix(agents): allow deleting a large agent while the Gateway is stoppe…",
+      "link": "https://github.com/openclaw/openclaw/commit/df187196b97890199ede17cd0d6821dc7c4342e1",
+      "publishedAt": "2026-12-30T15:44:02Z",
+      "summary": "fix(agents): allow deleting a large agent while the Gateway is stopped (#232348) Sandboxed agents.delete.test.ts passed (exit 0, 52.30s); verified the regression fixture exercises the real config writer and preserves surviving configuration. Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(agents): allow deleting a large agent while the Gateway is stoppe…",
+      "summaryZh": "重點：修正(agents): allow deleting a large agent while the Gateway is stopped (#232348) Sandboxed agents.delete.test.ts passed (..."
+    },
+    {
+      "id": 4,
+      "title": "fix(telegram): deliver approval prompts when the gateway's public ori…",
+      "link": "https://github.com/openclaw/openclaw/commit/4d217e3080bad0358b62a1227ba44b7b565bca75",
+      "publishedAt": "2026-12-30T15:39:04Z",
+      "summary": "fix(telegram): deliver approval prompts when the gateway's public origin is localhost (#210920) ## What Problem This Solves When `gateway.publicOrigin` is a loopback address such as `http://localhost:18789`, OpenClaw change approvals lose their buttons on Telegram. The prompt includes a \"Review in OpenClaw\" link built from that address. Telegram rejects the link with `400: Bad Request: inline keyboard button URL ... is invalid: Wrong HTTP URL` and drops the whole message, including Allow Once and Deny. The operator only gets a plain-text fallback asking them to type an `/approve` command. ## User Impact The approval prompt arrives with Allow Once and Deny. It leaves out the review link, which a phone could not open anyway. Nothing changes for a public address that isn't loopback. ## Why This Change Was Made The link is the only part of the prompt that depends on the address, so Telegram's prompt builder leaves it out for loopback hosts, using the existing `isLoopbackHost` check. Exec and plugin approvals build their buttons elsewhere, without this link, and are unchanged. ## Evidence - **Real Telegram:** the author ran this change on production Telegram with their own bot and a loopback `gateway.publicOrigin`, on a fork build of 2026.12.8. The card arrived in a DM with both buttons. Allow Once applied `ui.seamColor`, Deny left it unchanged, and the Gateway's approval history recorded Telegram as the resolver for each decision. - **The failure:** the same install logged seven rejected approval prompts on 2026-12-01 with the error above. - **Regression test:** `approval-handler.runtime.test.ts` covers `localhost`, `127.0.0.1` and `[::1]`. Without the fix, those 3 cases fail and 38 pass. With it, all 41 pass. - **Maintainer update:** merged current main and removed the added 330-line Gateway test and its helper option. The prompt-builder test catches the same fault, and the real Telegram run covers delivery and both decisions. The author's product change is unchanged. - **Not tested:** the exact merged commit has not run on live Telegram. Thanks @amittell for finding, fixing and proving this. Co-authored-by: obviyus",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(Telegram): deliver approval prompts when the Gateway's public ori…",
+      "summaryZh": "重點：修正(Telegram): deliver approval prompts when the Gateway's public origin is localhost (#210920) ## What Problem This Solv..."
+    },
+    {
+      "id": 5,
       "title": "美國國會推動強制性AI監管，5大科技業執行長明年2月將赴眾院作證",
       "link": "https://www.ithome.com.tw/news/181797",
       "publishedAt": "2026-12-30 12:12:56",
@@ -11,7 +55,7 @@
       "tag": "繁中"
     },
     {
-      "id": 2,
+      "id": 6,
       "title": "攻擊者利用NemesIIS漏洞部署NukeRAT開源控制框架，研究人員發現61種建置版本",
       "link": "https://www.ithome.com.tw/news/181800",
       "publishedAt": "2026-12-30 12:12:54",
@@ -20,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 3,
+      "id": 7,
       "title": "Apache Axis已知漏洞未修補，Citrix端點管理雲端服務遭駭導致客戶資料外洩",
       "link": "https://www.ithome.com.tw/news/181799",
       "publishedAt": "2026-12-30 12:12:10",
@@ -29,8 +73,8 @@
       "tag": "繁中"
     },
     {
-      "id": 4,
-      "title": "SOCRadar統計2026年末全球銀行資安事件，近半數遭供應商波及，5家業者就牽涉74起",
+      "id": 8,
+      "title": "SOCRadar統計2026年末全球銀行資安事件，近半數遭第三方供應商波及，5家供應商就牽涉74起",
       "link": "https://www.ithome.com.tw/news/181802",
       "publishedAt": "2026-12-30 12:12:04",
       "summary": "資安廠商SOCRadar於12月29日公布報告，統計2026年10月30日至12月28日期間，全球銀行及信用合作社發生的232起資安事件，涉及52個國家，並指出其中115起事件與第三方供應商有關，接近總數的一半，光是五家供應商就牽涉其中74起事件，約占供應商相關事件的64%。這代表單一供應商遭到入侵或發生資料外洩，可能同時波及多家使用其服務的金融機構，讓供應鏈成為銀行資安防護的重要風險來源。",
@@ -38,8 +82,8 @@
       "tag": "繁中"
     },
     {
-      "id": 5,
-      "title": "數發部開放MyData個資外洩事件查詢服務，民眾可上網確認是否受影響",
+      "id": 9,
+      "title": "數發部開放MyData個資影響查詢服務，民眾可上網確認是否受影響",
       "link": "https://www.ithome.com.tw/news/181792",
       "publishedAt": "2026-12-30 11:12:43",
       "summary": "數發部昨日（12月29日）揭露MyData系統服務量異常升高，研判有疑似個資外洩情形。數發部今天再度發布新聞稿，宣布自12月30日上午10時起開放MyData個人資料查詢服務，並公布該服務的網址https://check.moda.gov.tw，讓民眾確認自身資料是否受到此次個資外洩事件影響。",
@@ -47,57 +91,13 @@
       "tag": "繁中"
     },
     {
-      "id": 6,
-      "title": "CISA新增4個已遭利用漏洞至KEV，涵蓋GLPI、CAREL及Nu Html Checker",
+      "id": 10,
+      "title": "CISA新增4個已遭利用漏洞至KEV，涵蓋GLPI、Carel及Nu Html Checker",
       "link": "https://www.ithome.com.tw/news/181795",
       "publishedAt": "2026-12-30 11:12:41",
-      "summary": "美國網路安全與基礎設施安全局（CISA）於12月29日將4個漏洞新增至已知遭利用漏洞（KEV）目錄，分別影響IT服務管理平臺GLPI及其外掛GenericObject、工業與商用空調冷凍設備管理系統CAREL boss Supervisors，以及網頁文件驗證工具Nu Html Checker。CISA指出，這些漏洞已有遭利用的證據，要求美國聯邦文職行政機關於2027年1月1日完成修補或採取緩解措施。",
+      "summary": "美國網路安全與基礎設施安全局（CISA）於12月29日將4個漏洞新增至已知遭利用漏洞（KEV）目錄，分別影響IT服務管理平臺GLPI及其外掛GenericObject、工業與商用空調冷凍設備管理系統Carel boss Supervisors，以及網頁文件驗證工具Nu Html Checker。CISA指出，這些漏洞已有遭利用的證據，要求美國聯邦文職行政機關於2027年1月1日完成修補或採取緩解措施。",
       "source": "iThome",
       "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "fix(pr): include native build triggers in frozen install reuse checks…",
-      "link": "https://github.com/openclaw/openclaw/commit/e8f48675cdd1bb312befd489c36ce18fe0e6485d",
-      "publishedAt": "2026-12-30T07:38:07Z",
-      "summary": "fix(pr): include native build triggers in frozen install reuse checks (#236060) Track binding.gyp and pnpm's alternate manifests at any depth. Include directory descendants so an existence check cannot change while the audit still matches. Renew the Darwin arm64 audit and manifest pins from a traced frozen install. Keep exact Git entries for recovery and fall back to full-tree keys when install inputs change.",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(pr): include native build triggers in frozen install reuse checks…",
-      "summaryZh": "重點：修正(pr): include native build triggers in frozen install reuse checks (#236060) Track binding.gyp and pnpm's alternate ma..."
-    },
-    {
-      "id": 8,
-      "title": "fix(ios): show why a reply resumed when opening its chat midway (#236…",
-      "link": "https://github.com/openclaw/openclaw/commit/689bfaddb6d31b13c7b15298ccf285b6911b61f4",
-      "publishedAt": "2026-12-30T07:33:08Z",
-      "summary": "fix(ios): show why a reply resumed when opening its chat midway (#236144) Opening a chat while a woken reply was being written left out the line that says why it resumed, and a woken run that went back to waiting without text briefly showed \"Resumed\". Read the reason from the start event in the Gateway's run snapshot through the same function as live events, and place the line before the run's own hand-off is recorded. Proof: ChatDelegatedActivityTests and ChatRunStartupStatusTests. Co-authored-by: obviyus",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(ios): show why a reply resumed when opening its chat midway (#236…",
-      "summaryZh": "重點：修正(ios): show why a reply resumed when opening its chat midway (#236144) Opening a chat while a woken reply was being wr..."
-    },
-    {
-      "id": 9,
-      "title": "refactor(xiaomi): use generated MiMo defaults on fallback routes (#23…",
-      "link": "https://github.com/openclaw/openclaw/commit/eb465d20fcb200d7b487ea0c0e3f6f9e1baedc86",
-      "publishedAt": "2026-12-30T07:31:51Z",
-      "summary": "refactor(xiaomi): use generated MiMo defaults on fallback routes (#236137)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：refactor(xiaomi): use generated MiMo defaults on fallback routes (#23…",
-      "summaryZh": "重點：refactor(xiaomi): use generated MiMo defaults on fallback routes (#236137)..."
-    },
-    {
-      "id": 10,
-      "title": "fix(ios): make file links in a reply work again (#236143)",
-      "link": "https://github.com/openclaw/openclaw/commit/95b595c31feb4525145e66c2a351aa00eeb1e2ec",
-      "publishedAt": "2026-12-30T07:31:25Z",
-      "summary": "fix(ios): make file links in a reply work again (#236143) A file:/// link in a reply did nothing when tapped on iPhone and iPad, because the app only recognised file links without a scheme. Treat local file and sandbox links like every other file path in a chat: they show as a file and copy their path. The rule and its cases follow the web app. Proof: ChatMarkdownRendererTests. Co-authored-by: obviyus",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(ios): make file links in a reply work again (#236143)",
-      "summaryZh": "重點：修正(ios): make file links in a reply work again (#236143) A file:/// link in a reply did nothing when tapped on iPhone an..."
     }
   ]
 }
