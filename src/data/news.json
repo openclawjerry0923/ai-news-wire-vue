@@ -1,103 +1,103 @@
 {
-  "generatedAt": "2026-12-30T00:10:03.603Z",
+  "generatedAt": "2026-12-30T07:40:16.247Z",
   "items": [
     {
       "id": 1,
-      "title": "test: restart the Gateway with the participant turn still running (#2…",
-      "link": "https://github.com/openclaw/openclaw/commit/1489e5995dbe6f4114267325c86003d89ede5e35",
-      "publishedAt": "2026-12-30T00:08:43Z",
-      "summary": "test: restart the Gateway with the participant turn still running (#235892)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：test: restart the Gateway with the participant turn still running (#2…",
-      "summaryZh": "重點：test: restart the Gateway with the participant turn still running (#235892)..."
+      "title": "美國國會推動強制性AI監管，5大科技業執行長明年2月將赴眾院作證",
+      "link": "https://www.ithome.com.tw/news/181797",
+      "publishedAt": "2026-12-30 12:12:56",
+      "summary": "美國眾議院能源暨商務委員會準主席Frank Pallone周二（12/29）宣布，明年2月9日將舉行AI聽證會，OpenAI、Anthropic、Google、Meta及SpaceX等5家科技業者的執行長將出席作證。民主黨已將制定具有法律約束力的AI監管規範，列為新一屆國會的優先立法事項。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 2,
-      "title": "AI 幻覺攻進法庭，連律師都被騙",
-      "link": "https://finance.technews.tw/2026/12/30/atty-admits-to-ai-citation-errors-in-fenwick-ftx-deal-fight/",
-      "publishedAt": "Wed, 30 Dec 2026 00:00:06 +0000",
-      "summary": "如果律師在書狀引用的判決確實存在，案號正確、法院與法官姓名都查得到，唯獨翻遍整份判決書後，卻找不到律師所主張的 [&#8230;]",
-      "source": "TechNews",
+      "title": "攻擊者利用NemesIIS漏洞部署NukeRAT開源控制框架，研究人員發現61種建置版本",
+      "link": "https://www.ithome.com.tw/news/181800",
+      "publishedAt": "2026-12-30 12:12:54",
+      "summary": "針對Microsoft IIS伺服器漏洞NemesIIS（CVE-2026-142748）的攻擊活動，出現新的演變，資安研究人員發現，攻擊者開始利用這個漏洞部署開源遠端控制與命令及控制（C2）框架NukeRAT。資安公司ReversingLabs於12月23日公布分析報告指出，該框架於今年11月6日GitHub公開上架，研究人員分析今年8月29日至12月23日觀察到的118個相關檔案，依據程式碼特徵歸納出61種不同建置版本，顯示NukeRAT已被持續測試及修改。",
+      "source": "iThome",
       "tag": "繁中"
     },
     {
       "id": 3,
-      "title": "fix(codex): let Stop finish while the chat's thread is being saved (#…",
-      "link": "https://github.com/openclaw/openclaw/commit/e686be8182d3d05ca722164989cdf66da003841d",
-      "publishedAt": "2026-12-29T23:59:43Z",
-      "summary": "fix(codex): let Stop finish while the chat's thread is being saved (#235899) When you pressed Stop in a chat that uses Codex while OpenClaw was saving that chat's thread, the reply stopped but you got \"Parent run stopped, but descendant cancellation was incomplete: Plugin state authority is unavailable\". Work that Codex had started in the background could then keep running. Stop now checks what is being saved. If the chat keeps the same Codex thread and connection, Stop continues instead of failing, without a retry. It still refuses when the thread or connection changes, and when it can't tell what is being saved, such as a pending deletion. New tests hold the save open while Stop runs. A changed model name and a changed connection fail without the fix and pass with it. Stopping 200 replies in a row with a real Codex 0.180.0 process and a local stand-in model gave 6 Stop errors before and none with the fix. Limits: - If the save is already running when you press Stop, Stop first waits for it to finish, as before. - One earlier run with the fix ended after 160 stops, with no Stop errors, because Node crashed with `init_done_ &amp;&amp; \"close before init\"`. #195222 reports the same assertion. The cause of the crash in this run isn't proven. - The message sent after the 200 stops fails with and without this fix. The likely cause is the test: by then Codex wants to compact the thread first, and the stand-in model can't answer that request. Related: #195222 Co-authored-by: obviyus",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(codex): let Stop finish while the chat's thread is being saved (#…",
-      "summaryZh": "重點：修正(codex): let Stop finish while the chat's thread is being saved (#235899) When you pressed Stop in a chat that uses Co..."
+      "title": "Apache Axis已知漏洞未修補，Citrix端點管理雲端服務遭駭導致客戶資料外洩",
+      "link": "https://www.ithome.com.tw/news/181799",
+      "publishedAt": "2026-12-30 12:12:10",
+      "summary": "Citrix本週一（12月28日）公告，聖誕假期內Citrix Endpoint Management（CEM）雲端服務營運環境遭駭客利用Apache Axis漏洞入侵，部分客戶資料遭複製。業者已經移除攻擊者的存取管道、在新伺服器上重建CEM雲端環境、輪替金鑰，並通知受影響的客戶。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 4,
-      "title": "當 ChatGPT 走進房仲業，下一場房地產產業革命即將展開？",
-      "link": "https://finance.technews.tw/2026/12/30/openai-launches-real-estate-agent-tool-for-property-market/",
-      "publishedAt": "Tue, 29 Dec 2026 23:50:17 +0000",
-      "summary": "長期以來，房地產仲介被視為高度仰賴人力與經驗的傳統服務業。從撰寫吸引眼球的房屋銷售文案、協調攝影與修圖，到篩選 [&#8230;]",
-      "source": "TechNews",
+      "title": "SOCRadar統計2026年末全球銀行資安事件，近半數遭供應商波及，5家業者就牽涉74起",
+      "link": "https://www.ithome.com.tw/news/181802",
+      "publishedAt": "2026-12-30 12:12:04",
+      "summary": "資安廠商SOCRadar於12月29日公布報告，統計2026年10月30日至12月28日期間，全球銀行及信用合作社發生的232起資安事件，涉及52個國家，並指出其中115起事件與第三方供應商有關，接近總數的一半，光是五家供應商就牽涉其中74起事件，約占供應商相關事件的64%。這代表單一供應商遭到入侵或發生資料外洩，可能同時波及多家使用其服務的金融機構，讓供應鏈成為銀行資安防護的重要風險來源。",
+      "source": "iThome",
       "tag": "繁中"
     },
     {
       "id": 5,
-      "title": "fix(cli): keep selected profile in completion cache refresh hint afte…",
-      "link": "https://github.com/openclaw/openclaw/commit/422ec2fae8ef1678b3c5c5ffc324c4e79b62bec6",
-      "publishedAt": "2026-12-29T23:41:07Z",
-      "summary": "fix(cli): keep selected profile in completion cache refresh hint after update (#235704) Keep the selected profile or container in the completion-cache recovery command after an update. Closes #235703 Thanks to @shuisadev for the fix and @vinny4820 for upgrade verification. Co-authored-by: VACInc",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(cli): keep selected profile in completion cache refresh hint afte…",
-      "summaryZh": "重點：修正(cli): keep selected profile in completion cache refresh hint after update (#235704) Keep the selected profile or cont..."
+      "title": "數發部開放MyData個資外洩事件查詢服務，民眾可上網確認是否受影響",
+      "link": "https://www.ithome.com.tw/news/181792",
+      "publishedAt": "2026-12-30 11:12:43",
+      "summary": "數發部昨日（12月29日）揭露MyData系統服務量異常升高，研判有疑似個資外洩情形。數發部今天再度發布新聞稿，宣布自12月30日上午10時起開放MyData個人資料查詢服務，並公布該服務的網址https://check.moda.gov.tw，讓民眾確認自身資料是否受到此次個資外洩事件影響。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 6,
-      "title": "refactor(agents): simplify extra parameter test fixtures (#235813)",
-      "link": "https://github.com/openclaw/openclaw/commit/9d79e218a8786c23b54c1035707da23b57d6e8a2",
-      "publishedAt": "2026-12-29T23:40:53Z",
-      "summary": "refactor(agents): simplify extra parameter test fixtures (#235813) Co-authored-by: hannesrudolph",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：refactor(agents): simplify extra parameter test 修正tures (#235813)",
-      "summaryZh": "重點：refactor(agents): simplify extra parameter test 修正tures (#235813) Co-authored-by: hannesrudolph..."
+      "title": "CISA新增4個已遭利用漏洞至KEV，涵蓋GLPI、CAREL及Nu Html Checker",
+      "link": "https://www.ithome.com.tw/news/181795",
+      "publishedAt": "2026-12-30 11:12:41",
+      "summary": "美國網路安全與基礎設施安全局（CISA）於12月29日將4個漏洞新增至已知遭利用漏洞（KEV）目錄，分別影響IT服務管理平臺GLPI及其外掛GenericObject、工業與商用空調冷凍設備管理系統CAREL boss Supervisors，以及網頁文件驗證工具Nu Html Checker。CISA指出，這些漏洞已有遭利用的證據，要求美國聯邦文職行政機關於2027年1月1日完成修補或採取緩解措施。",
+      "source": "iThome",
+      "tag": "繁中"
     },
     {
       "id": 7,
-      "title": "刪掉對話還不夠！ChatGPT 記憶功能要另外檢查，已刪紀錄最長可能留 30 天",
-      "link": "https://infosecu.technews.tw/2026/12/30/chatgpts-memory-feature-raises-privacy-concerns/",
-      "publishedAt": "Tue, 29 Dec 2026 23:40:12 +0000",
-      "summary": "彭博社（Bloomberg）記者戴維·艾芭（Davey Alba）於 2026 年 12 月 27 日接受《B [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
+      "title": "fix(pr): include native build triggers in frozen install reuse checks…",
+      "link": "https://github.com/openclaw/openclaw/commit/e8f48675cdd1bb312befd489c36ce18fe0e6485d",
+      "publishedAt": "2026-12-30T07:38:07Z",
+      "summary": "fix(pr): include native build triggers in frozen install reuse checks (#236060) Track binding.gyp and pnpm's alternate manifests at any depth. Include directory descendants so an existence check cannot change while the audit still matches. Renew the Darwin arm64 audit and manifest pins from a traced frozen install. Keep exact Git entries for recovery and fall back to full-tree keys when install inputs change.",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(pr): include native build triggers in frozen install reuse checks…",
+      "summaryZh": "重點：修正(pr): include native build triggers in frozen install reuse checks (#236060) Track binding.gyp and pnpm's alternate ma..."
     },
     {
       "id": 8,
-      "title": "GitHub 出現假修補真 ClickFix 的惡意留言，使用者恐不疑有他下載惡意程式碼",
-      "link": "https://infosecu.technews.tw/2026/12/30/github-fake-fix-clickfix-malicious-comments-malware/",
-      "publishedAt": "Tue, 29 Dec 2026 23:30:52 +0000",
-      "summary": "GitHub 早已成為研究人員回報漏洞與程式錯誤，並提供解決方案、緩解措施或替代方法的園地。如今，資安研究人員 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
+      "title": "fix(ios): show why a reply resumed when opening its chat midway (#236…",
+      "link": "https://github.com/openclaw/openclaw/commit/689bfaddb6d31b13c7b15298ccf285b6911b61f4",
+      "publishedAt": "2026-12-30T07:33:08Z",
+      "summary": "fix(ios): show why a reply resumed when opening its chat midway (#236144) Opening a chat while a woken reply was being written left out the line that says why it resumed, and a woken run that went back to waiting without text briefly showed \"Resumed\". Read the reason from the start event in the Gateway's run snapshot through the same function as live events, and place the line before the run's own hand-off is recorded. Proof: ChatDelegatedActivityTests and ChatRunStartupStatusTests. Co-authored-by: obviyus",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(ios): show why a reply resumed when opening its chat midway (#236…",
+      "summaryZh": "重點：修正(ios): show why a reply resumed when opening its chat midway (#236144) Opening a chat while a woken reply was being wr..."
     },
     {
       "id": 9,
-      "title": "把討論錄成 Podcast 餵給 AI 代理，瑞典新創辦公室電話亭被擠爆",
-      "link": "https://technews.tw/2026/12/30/all-my-employees-talk-to-ai-out-loud-our-phone-booths-are-always-full/",
-      "publishedAt": "Tue, 29 Dec 2026 23:20:52 +0000",
-      "summary": "開發以 AI 代理人為核心的電腦瑞典新創公司 Vesence 共同創辦人 Ludvig Swanström 表 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
+      "title": "refactor(xiaomi): use generated MiMo defaults on fallback routes (#23…",
+      "link": "https://github.com/openclaw/openclaw/commit/eb465d20fcb200d7b487ea0c0e3f6f9e1baedc86",
+      "publishedAt": "2026-12-30T07:31:51Z",
+      "summary": "refactor(xiaomi): use generated MiMo defaults on fallback routes (#236137)",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：refactor(xiaomi): use generated MiMo defaults on fallback routes (#23…",
+      "summaryZh": "重點：refactor(xiaomi): use generated MiMo defaults on fallback routes (#236137)..."
     },
     {
       "id": 10,
-      "title": "BMW 第六代大圓柱電池的產業突圍與豪賭",
-      "link": "https://technews.tw/2026/12/30/bmw-sixth-generation-cylindrical-batteries-breakthrough-gamble/",
-      "publishedAt": "Tue, 29 Dec 2026 23:00:18 +0000",
-      "summary": "BMW 公布第六代高壓動力電池的核心細節，宣布捨棄沿用多年的方形電芯，轉向直徑 46mm 大圓柱路線（有 46 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
+      "title": "fix(ios): make file links in a reply work again (#236143)",
+      "link": "https://github.com/openclaw/openclaw/commit/95b595c31feb4525145e66c2a351aa00eeb1e2ec",
+      "publishedAt": "2026-12-30T07:31:25Z",
+      "summary": "fix(ios): make file links in a reply work again (#236143) A file:/// link in a reply did nothing when tapped on iPhone and iPad, because the app only recognised file links without a scheme. Treat local file and sandbox links like every other file path in a chat: they show as a file and copy their path. The rule and its cases follow the web app. Proof: ChatMarkdownRendererTests. Co-authored-by: obviyus",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(ios): make file links in a reply work again (#236143)",
+      "summaryZh": "重點：修正(ios): make file links in a reply work again (#236143) A file:/// link in a reply did nothing when tapped on iPhone an..."
     }
   ]
 }
