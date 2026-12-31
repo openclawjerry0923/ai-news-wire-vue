@@ -1,8 +1,61 @@
 {
-  "generatedAt": "2026-12-31T10:17:26.193Z",
+  "generatedAt": "2026-12-31T18:27:16.043Z",
   "items": [
     {
       "id": 1,
+      "title": "fix(agents): leave old photos out instead of compacting a chat that s…",
+      "link": "https://github.com/openclaw/openclaw/commit/dab6028b805957525c438ec349f1fdc0e32a030f",
+      "publishedAt": "2026-12-31T18:26:48Z",
+      "summary": "fix(agents): leave old photos out instead of compacting a chat that still fits (#237215) The history guard compacts a chat once its stored history reaches 80% of a fixed 16 MiB. Photos count there with their full encoded size, so a chat with about 50 photos compacted every few messages although its token window was far from full. A stored marker now leaves the oldest photos out of what the model receives. Stored messages and the visible chat keep them. Above about 51 MiB of stored history the chat compacts as before. There is no new setting and no rule per provider. Co-authored-by: obviyus",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(agents): leave old photos out instead of compacting a chat that s…",
+      "summaryZh": "重點：修正(agents): leave old photos out instead of compacting a chat that still fits (#237215) The history guard compacts a cha..."
+    },
+    {
+      "id": 2,
+      "title": "fix(memory): index readable notes alongside unreadable folders (#237390)",
+      "link": "https://github.com/openclaw/openclaw/commit/2d8c23ad11f4769fda277b6c3890a03179fd4ae2",
+      "publishedAt": "2026-12-31T18:24:36Z",
+      "summary": "fix(memory): index readable notes alongside unreadable folders (#237390) Keep previously indexed notes when a folder cannot be listed and warn about incomplete search results. Stop rebuilds that would discard those notes. Co-authored-by: daniel-lxs",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(記憶): index readable notes alongside unreadable folders (#237390)",
+      "summaryZh": "重點：修正(記憶): index readable notes alongside unreadable folders (#237390) Keep previously indexed notes when a folder cannot b..."
+    },
+    {
+      "id": 3,
+      "title": "perf(sessions): honor touched-files projection and reuse navigation i…",
+      "link": "https://github.com/openclaw/openclaw/commit/2ad6b7efee8a2e3b22b7b4c6b000874e19856575",
+      "publishedAt": "2026-12-31T18:19:26Z",
+      "summary": "perf(sessions): honor touched-files projection and reuse navigation in actor visible deltas (#237516) 10WH (10x Win Hunt) ## Problem When opening the Files panel on an active actor-owned conversation (`sessions.files` / `loadSessionTouchedFiles`), `readSessionActorMemoryVisibleDelta` ignored `limits.projection === \"touched-files\"`, rebuilt `createSessionActorMemoryHistoryNavigation(window)` on every 1 MiB page, scanned linearly from message 0, and charged unrelated `toolResult` / `user` / plain-text payloads against `maxBytes`. ## Fix - Widen `SessionActorMemoryHistoryReads[\"session.history.visible-delta\"]` and `readSessionActorMemoryVisibleDelta` to accept `VisibleMessageDeltaReadOptions`, and register `src/config/sessions/session-touched-file-tools.ts` in `scripts/pr-lib/wrapper-components.txt`. - Skip non-assistant messages and assistant messages failing `mayContainTouchedFileTool(row.eventJson)` before byte/message output accounting while still advancing `lastEventSeq` / `lastMessagePosition` and bounding inspected rows (`maxMessages`) and inspected bytes (`4x maxBytes`) per page for SQLite parity. - Cache derived visible navigation in a `WeakMap` keyed by `window.hot.transcript.version` and `readFence?.beforeRawSeq`, validate cursor anchors in O(1), and resume directly from the cursor position (or binary-search `resetMessages`) instead of scanning from index 0. - Preserve reset boundaries, read fences, anchor validation, and oversized-row `requiredBytes` retries; add SQLite parity, bounded continuation, and interleaved multi-reader cache regression tests. ## User Impact Clicking the Files tab on active, large actor-owned conversations finishes in a single fast pass instead of rebuilding transcript navigation across dozens of 1 MiB pages of unrelated messages. ## Verification - Benchmark (7 warm rounds, 1,200-message / ~24 MB actor conversation with 1,180 non-file messages and 20 `edit` calls, `maxBytes: 1 MiB`, `maxMessages: 1000`): - Before: `78.32 ms` median (`75.47`–`79.12 ms`), `24` pages, `1,200` events, `24,226,307 B` serialized - After: **`3.86 ms` median (`3.50`–`4.70 ms`, `20.3×` faster)**, **`1` page (`24×` fewer)**, **`20` events (`60×` fewer)**, **`5,024 B` (`4,822×` less data)** - Tests: `session-transcript-memory-read.test.ts` (14/14), `eager-import-closure.test.ts` PR wrapper tests (2/2), `session-accessor.sqlite-active-events.test.ts` &amp; `session-actor-memory-history.test.ts` pass; `oxlint --type-aware` 0 errors; full CI green. Co-authored-by: obviyus",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：perf(sessions): honor touched-files projection and reuse navigation i…",
+      "summaryZh": "重點：perf(sessions): honor touched-files projection and reuse navigation in actor visible deltas (#237516) 10WH (10x Win Hunt..."
+    },
+    {
+      "id": 4,
+      "title": "fix(test): expect the full session id in exec completion notices (#23…",
+      "link": "https://github.com/openclaw/openclaw/commit/7b392a66c921387365fc0dc9034da0171599fb53",
+      "publishedAt": "2026-12-31T18:18:03Z",
+      "summary": "fix(test): expect the full session id in exec completion notices (#237755)",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(test): expect the full session id in exec completion notices (#23…",
+      "summaryZh": "重點：修正(test): expect the full session id in exec completion notices (#237755)..."
+    },
+    {
+      "id": 5,
+      "title": "新理論模型指早期宇宙重力塌縮曾短暫形成「天然時光機」，最終穩定為宇宙弦",
+      "link": "https://technews.tw/2027/01/01/early-universe-time-machine/",
+      "publishedAt": "Thu, 31 Dec 2026 16:00:58 +0000",
+      "summary": "墨西哥瓜達拉哈拉大學理論物理學家 Jaime Mendoza Hernández 在最新論文中提出數學模型，顯 [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
       "title": "Snap以最高5億美元和解青少年安全案，將限制每日使用時間",
       "link": "https://www.ithome.com.tw/news/181831",
       "publishedAt": "2026-12-31 12:12:47",
@@ -11,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 2,
+      "id": 7,
       "title": "Apache軟體基金會遭駭，Syncope展示環境成入侵破口，備份與憑證遭存取",
       "link": "https://www.ithome.com.tw/news/181828",
       "publishedAt": "2026-12-31 12:12:28",
@@ -20,7 +73,7 @@
       "tag": "繁中"
     },
     {
-      "id": 3,
+      "id": 8,
       "title": "和泰汽車委外教育訓練平臺遭駭，部分員工個資外洩",
       "link": "https://www.ithome.com.tw/news/181830",
       "publishedAt": "2026-12-31 12:12:26",
@@ -29,7 +82,7 @@
       "tag": "繁中"
     },
     {
-      "id": 4,
+      "id": 9,
       "title": "國際刑警組織協調跨國執法行動HAECHI-VII打擊網路詐騙，查扣1.42億美元資產",
       "link": "https://www.ithome.com.tw/news/181832",
       "publishedAt": "2026-12-31 12:12:11",
@@ -38,66 +91,13 @@
       "tag": "繁中"
     },
     {
-      "id": 5,
+      "id": 10,
       "title": "日本數位廳電子申請系統、檔案共享系統接連被駭，恐有大量個資外洩",
       "link": "https://www.ithome.com.tw/news/181833",
       "publishedAt": "2026-12-31 12:12:06",
       "summary": "日本數位廳本週分別公告，透過公眾服務入口網站MyNaportal使用的電子申請系統及法人設立等一站式服務，以及政府解決方案服務（Government Solution Service，GSS）的檔案共享服務遭到未經授權的存取，警告可能有大量個資外洩。",
       "source": "iThome",
       "tag": "繁中"
-    },
-    {
-      "id": 6,
-      "title": "CISA新增8項已遭利用漏洞至KEV，涵蓋Trellix、PaperCut與VMware vCenter",
-      "link": "https://www.ithome.com.tw/news/181827",
-      "publishedAt": "2026-12-31 11:12:53",
-      "summary": "美國網路安全與基礎設施安全局（CISA）於12月30日將8個漏洞新增至已知遭利用漏洞（KEV）目錄，涵蓋端點安全管理設備Trellix HX Console、列印管理系統PaperCut NG/MF，以及VMware vCenter。",
-      "source": "iThome",
-      "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "docs: use batched setup for source review (#237133)",
-      "link": "https://github.com/openclaw/openclaw/commit/08bf8cacf3cf0aa7b88d263836d79f75650209f1",
-      "publishedAt": "2026-12-31T10:15:58Z",
-      "summary": "docs: use batched setup for source review (#237133)",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：文件: use batched setup for source review (#237133)",
-      "summaryZh": "重點：文件: use batched setup for source review (#237133)..."
-    },
-    {
-      "id": 8,
-      "title": "fix: find memory words that fall where a long line is split into chunks",
-      "link": "https://github.com/openclaw/openclaw/commit/e07aa093f6f744704d179fe97ce07ec4c5d05199",
-      "publishedAt": "2026-12-31T10:15:38Z",
-      "summary": "fix: find memory words that fall where a long line is split into chunks Join overlapping pieces of the same source line without inserting a newline so keyword search can match the whole word. Keep line breaks between separate lines. Co-authored-by: daniel-lxs",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: find 記憶 words that fall where a long line is split into chunks",
-      "summaryZh": "重點：修正: find 記憶 words that fall where a long line is split into chunks Join overlapping pieces of the same source line witho..."
-    },
-    {
-      "id": 9,
-      "title": "fix(ios): use the complete reply for actions in older history (#219213)",
-      "link": "https://github.com/openclaw/openclaw/commit/f703d245243e6a4175d93d6fb94cf12e11f04c27",
-      "publishedAt": "2026-12-31T10:10:35Z",
-      "summary": "fix(ios): use the complete reply for actions in older history (#219213) Use the complete edited reply when opening actions on a split message outside the current page. Co-authored-by: vyctorbrzezowski",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(ios): use the complete reply for actions in older history (#219213)",
-      "summaryZh": "重點：修正(ios): use the complete reply for actions in older history (#219213) Use the complete edited reply when opening action..."
-    },
-    {
-      "id": 10,
-      "title": "fix(ci): keep PostgreSQL checks running when Docker Hub limits downlo…",
-      "link": "https://github.com/openclaw/openclaw/commit/50ada2144b72622cfee0b476a93b6c1a1d6033ab",
-      "publishedAt": "2026-12-31T10:08:30Z",
-      "summary": "fix(ci): keep PostgreSQL checks running when Docker Hub limits downloads (#237108) Related: #225315 ## What Problem This Solves PostgreSQL conformance jobs can fail before running any test because Docker Hub refuses the image download. In [this job](https://github.com/openclaw/openclaw/actions/runs/51627065927/job/159577910100), shard 4/6 stopped with `toomanyrequests: You have reached your unauthenticated pull rate limit`. All seven PostgreSQL jobs passed on the rerun. Root cause: `.github/actions/postgres-conformance/action.yml:26` pulls only from Docker Hub, without a login. Docker Hub limits those pulls by IP address, and hosted runners do not control theirs. #225315 removed the rejected runner login and noted that this limit still applied. ## What Changed The shared action first pulls the image from `mirror.gcr.io`, Google's Docker Hub mirror. If that fails or takes longer than 120 seconds, it uses Docker Hub as before. The image digest is unchanged, so both registries must serve the same image. ## User Impact Contributors should see fewer PostgreSQL CI failures unrelated to their change. No new secret or setup is needed, and there is no product change. A job can still hit the Docker Hub limit if the mirror fails at the same time. A mirror that hangs can add up to two minutes. ## Evidence The action's start step was run against the real registries with the pinned PostgreSQL 17 image, on Linux arm64 Docker, using a different container name and port: - **Mirror available:** the image came from `mirror.gcr.io`. - **Image missing from the mirror:** the step fell back to Docker Hub. - **Mirror unreachable:** the step fell back to Docker Hub. All seven PostgreSQL jobs passed in this PR's hosted CI. The logs for shards 4/6, 5/6 and the PostgreSQL 16 job show the pinned image coming from `mirror.gcr.io`. In the local runs, PostgreSQL 17.11 started with `unaccent`, `pg_trgm` and `vector` in all three runs. The mirror also returned the pinned PostgreSQL 16, 17, 18 and 19 digests. Merge danger: low. This changes one CI action and its test. Co-authored-by: obviyus",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：修正(ci): keep PostgreSQL checks running when 文件ker Hub limits downlo…",
-      "summaryZh": "重點：修正(ci): keep PostgreSQL checks running when 文件ker Hub limits downloads (#237108) Related: #225315 ## What Problem This S..."
     }
   ]
 }
