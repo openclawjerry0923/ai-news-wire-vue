@@ -1,102 +1,102 @@
 {
-  "generatedAt": "2026-12-30T21:51:02.948Z",
+  "generatedAt": "2026-12-31T02:13:39.766Z",
   "items": [
     {
       "id": 1,
-      "title": "fix: keep exec spans in the trace that launched the command",
-      "link": "https://github.com/openclaw/openclaw/commit/e3a4ad7642dca67c47240f9f1e80d64290b19f21",
-      "publishedAt": "2026-12-30T21:49:55Z",
-      "summary": "fix: keep exec spans in the trace that launched the command Co-authored-by: etzelm",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep exec spans in the trace that launched the command",
-      "summaryZh": "重點：修正: keep exec spans in the trace that launched the command Co-authored-by: etzelm..."
-    },
-    {
-      "id": 2,
-      "title": "fix(infra): preserve spaced macOS gateway discovery metadata (#189479…",
-      "link": "https://github.com/openclaw/openclaw/commit/cb32f9d123c68bd2b5bfa32dcce364573635b60d",
-      "publishedAt": "2026-12-30T21:46:03Z",
-      "summary": "fix(infra): preserve spaced macOS gateway discovery metadata (#189479) (#190525) * fix(infra): preserve spaced macOS gateway discovery metadata (#189479) Tokenize native DNS-SD TXT on unescaped whitespace and decode the ShowTXTRecord representation once, including four-backslash literals and two-backslash control escapes. Recognize authentic TXT records without txtvers while retaining DNS-name and non-Darwin decoding. Real gateway discover before/after proof uses native macOS publishers and isolated state; 29 focused/consumer tests, core and infra-test types, lint, formatting, growth checks, and independent P0-P2 review pass. Thanks to @jerome-queck for the report and source analysis. * fix(discovery): preserve nonbreaking spaces and fields after TXT flags Split Darwin TXT fields at unescaped ASCII spaces. A valueless flag does not invalidate later key/value pairs. Co-authored-by: obviyus * fix(discovery): ignore lookup banners when reading Bonjour metadata Read TXT only in the record following a successful resolve. Ignore the lookup banner and preserve the instance when TXT is absent. Co-authored-by: obviyus * fix(discovery): require native TXT framing and escape chooser labels Distinguish status callbacks from TXT records. Format terminal labels without changing structured discovery values. Co-authored-by: obviyus * fix(discovery): exclude padded resolver timestamps from TXT records A single-digit hour also starts with a space. A later status callback must not supply metadata for the preceding resolve. Co-authored-by: obviyus --------- Co-authored-by: obviyus",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(infra): preserve spaced macOS Gateway discovery metadata (#189479…",
-      "summaryZh": "重點：修正(infra): preserve spaced macOS Gateway discovery metadata (#189479) (#190525) * 修正(infra): preserve spaced macOS Gatew..."
-    },
-    {
-      "id": 3,
-      "title": "fix: summarize long chats at their real size after a pause (#236574)",
-      "link": "https://github.com/openclaw/openclaw/commit/243b503a0032a931831bc778657f13edfa6b9aab",
-      "publishedAt": "2026-12-30T21:43:55Z",
-      "summary": "fix: summarize long chats at their real size after a pause (#236574) ## What Problem This Solves When you come back to a long chat after a pause, OpenClaw may continue with a shortened copy of its history. From then on, it no longer used the size the provider had reported for that chat and guessed it from the text on every new message. The guess could be wrong in both directions. If it was too high, the chat was summarized although there was still room, and you waited for that summary. If it was too low, a chat that was really full was sent without a summary, which risks a rejection by the provider. ## What Changed The shortened copy removes the reported size from every earlier reply, because older replies were measured with the full history. That also removed it from replies given after the history was shortened, where the size is correct. OpenClaw now uses the recorded size again for replies that came after the start of the current history, and only when it has seen that this history is unchanged. Replies from before that point still don't count. ## User Impact Long chats that continue after a pause are summarized when they are really full: no longer too early because of a high guess, and no longer too late because of a low one. Nothing to configure. After a Gateway restart the size of such a chat is still estimated on the first message, as before. Two Gateway tests cover both directions. A shortened chat that still has room answers without a summary, and one that is full is summarized first. Both fail without this change. How much waiting this saves in daily use hasn't been measured yet. Co-authored-by: obviyus",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: summarize long chats at their real size after a pause (#236574)",
-      "summaryZh": "重點：修正: summarize long chats at their real size after a pause (#236574) ## What Problem This Solves When you come back to a ..."
-    },
-    {
-      "id": 4,
-      "title": "fix: show billing guidance for Google depleted prepayment 402 (#226858)",
-      "link": "https://github.com/openclaw/openclaw/commit/398919fd0c4111f9ff7eaa5ef2ef90a73a5bade9",
-      "publishedAt": "2026-12-30T21:41:01Z",
-      "summary": "fix: show billing guidance for Google depleted prepayment 402 (#226858) Both sandboxed Vitest shards passed with exit 0; targeted coverage verifies Google depleted-credit billing classification and preserves transient HTTP 402 handling. Co-authored-by: VACInc",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: show billing guidance for Google depleted prepayment 402 (#226858)",
-      "summaryZh": "重點：修正: show billing guidance for Google depleted prepayment 402 (#226858) Both sandboxed Vitest shards passed with exit 0; ..."
-    },
-    {
-      "id": 5,
-      "title": "美國國會推動強制性AI監管，5大科技業執行長明年2月將赴眾院作證",
-      "link": "https://www.ithome.com.tw/news/181797",
-      "publishedAt": "2026-12-30 12:12:56",
-      "summary": "美國眾議院能源暨商務委員會準主席Frank Pallone周二（12/29）宣布，明年2月9日將舉行AI聽證會，OpenAI、Anthropic、Google、Meta及SpaceX等5家科技業者的執行長將出席作證。民主黨已將制定具有法律約束力的AI監管規範，列為新一屆國會的優先立法事項。",
+      "title": "美國保險比價平臺支援MCP，AI代理可取得多家車險的核實費率",
+      "link": "https://www.ithome.com.tw/news/181816",
+      "publishedAt": "2026-12-31 08:12:28",
+      "summary": "美國保險比價平臺業者Jerry近日宣布支援MCP，開放個人AI代理代為提交投保資料，只需填寫一次資料，就能取得不同保險公司的汽車保險報價。這項服務不只讓AI代理取得初步估算的價格，還可以獲得保險公司核實資料後的費率，最後購買保單及付款仍須由消費者本人完成。 Jerry表示，AI代理代辦車險比價常見兩種做法，一是AI代理到比價網站取得初步估價，但實際投保時的保費可能有所不同；另一種是AI代理逐一到各家保險公司官網填寫資料取得報價，相當費時，也不易直接比較各家保單的保障內容。",
       "source": "iThome",
       "tag": "繁中"
     },
     {
-      "id": 6,
-      "title": "攻擊者利用NemesIIS漏洞部署NukeRAT開源控制框架，研究人員發現61種建置版本",
-      "link": "https://www.ithome.com.tw/news/181800",
-      "publishedAt": "2026-12-30 12:12:54",
-      "summary": "針對Microsoft IIS伺服器漏洞NemesIIS（CVE-2026-142748）的攻擊活動，出現新的演變，資安研究人員發現，攻擊者開始利用這個漏洞部署開源遠端控制與命令及控制（C2）框架NukeRAT。資安公司ReversingLabs於12月23日公布分析報告指出，該框架於今年11月6日GitHub公開上架，研究人員分析今年8月29日至12月23日觀察到的118個相關檔案，依據程式碼特徵歸納出61種不同建置版本，顯示NukeRAT已被持續測試及修改。",
+      "id": 2,
+      "title": "微軟分析2027年AI資安趨勢，AI代理安全控管、網路犯罪自動化與AI輔助犯罪調查成焦點",
+      "link": "https://www.ithome.com.tw/news/181812",
+      "publishedAt": "2026-12-31 08:12:00",
+      "summary": "隨著AI代理逐漸深入企業營運流程，其身分、存取權限及操作行為也成為企業須關注的資安議題。微軟近期分析2027年AI發展趨勢，在資安方面，特別關注AI代理的安全管理、犯罪分子利用AI將詐騙作業自動化的情況，以及AI在網路犯罪調查方面的應用。 AI代理需要存取企業資料、應用程式、工具及其他AI代理才能執行任務，但這些存取權限也使其成為企業內部新的資安風險來源。即使AI代理起初能正常執行任務，也可能因輸入資料或任務情境改變而出現非預期行為。",
       "source": "iThome",
+      "tag": "繁中"
+    },
+    {
+      "id": 3,
+      "title": "Proofpoint完成63億美元併購Varonis，擴大企業資料與AI代理安全布局",
+      "link": "https://www.ithome.com.tw/news/181789",
+      "publishedAt": "2026-12-31 08:12:00",
+      "summary": "資安業者Proofpoint已完成對資料安全業者Varonis的併購，交易金額約63億美元，比原定的2027年上半年提前交割。Varonis已成為Proofpoint全資子公司，其股票也已停止在那斯達克市場交易。",
+      "source": "iThome",
+      "tag": "繁中"
+    },
+    {
+      "id": 4,
+      "title": "分析2027年資安發展趨勢，Forcepoint點出AI代理治理缺口、軟體供應鏈攻擊與雲端服務集中化風險",
+      "link": "https://www.ithome.com.tw/news/181772",
+      "publishedAt": "2026-12-31 08:12:00",
+      "summary": "資安業者Forcepoint公布2027年四大資安趨勢預測，從AI代理管理、軟體供應鏈安全、法規遵循及雲端資安架構等面向，分析企業導入AI及雲端服務後，既有管理制度、存取權限及資安防護機制所面臨的挑戰。",
+      "source": "iThome",
+      "tag": "繁中"
+    },
+    {
+      "id": 5,
+      "title": "fix: keep replies working when an unrelated channel reloads (#218940)",
+      "link": "https://github.com/openclaw/openclaw/commit/6c8850d8669df5c5295ea255473678e7f1d2fb79",
+      "publishedAt": "2026-12-31T02:11:46Z",
+      "summary": "fix: keep replies working when an unrelated channel reloads (#218940) * fix: keep replies working when an unrelated channel reloads Reading a retired channel view to compare IDs can throw before the outbound handler reaches the intended channel. Keep the normalized ID on the registration and use it for both scoped and bootstrapped lookups. Older registrations still use their plugin ID field. The selected adapter remains subject to its original lifetime checks. Reproduced with a retired prepared view ahead of a live adapter. The outbound handler now sends through the second adapter and still refuses the first. * fix: select channels by registration ID during outbound bootstrap A partial or empty scope still reached two runtime ID scans before the final adapter lookup. Reuse the same registration selector in both. Exercise full, partial and empty scopes and preserve refusal for the retired target. Reproduced with a prepared IRC view and the Signal adapter on a loopback Gateway. Verified matching RPC receipts after draining IRC and fresh IRC refusal in both paths. * fix: match registration metadata during outbound admission A normal outbound send runs deferred-delivery admission before it builds a channel handler. Admission resolved the destination by reading each scoped plugin's ID and aliases, so a retired borrowed IRC view ahead of Signal threw before Signal could send. Keep the channel aliases on the registration beside its ID, carry them through registry adoption, and match on that metadata in the runtime-visible lookups, reply delivery and account status. The selected adapter keeps its lifetime checks, so a fresh send to the retired channel is still refused. Reproduced on an in-process Gateway with bundled IRC and Signal adopted into a prepared registry: after draining IRC, a normal send to Signal failed in findChannelPluginInRegistry. With this change it returned one receipt matching the single loopback signal-cli send, and IRC was still refused with no transport request. * fix: keep channel aliases readable on loader-projected registrations The prepared loader borrows a retained channel through projectPluginContributions, which wraps the whole registration. When that projected entry was ahead of a live channel and its owner had stopped accepting calls, admission called .some() on the wrapped alias list and threw before reaching the live channel. Keep the registrar's alias snapshot outside the wrapper here too, as registry adoption does. These are the only two producers that put wrapped entries into registry.channels. Reproduced on an in-process Gateway whose prepared registry borrowed IRC and Signal through the loader projection: after IRC stopped, a normal send to Signal failed at the alias match. With this change it returned one receipt matching the single loopback signal-cli send, and IRC was still refused with no transport request. --------- Co-authored-by: obviyus",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正: keep replies working when an unrelated channel reloads (#218940)",
+      "summaryZh": "重點：修正: keep replies working when an unrelated channel reloads (#218940) * 修正: keep replies working when an unrelated channe..."
+    },
+    {
+      "id": 6,
+      "title": "iOS 28 三大傳聞搶先看：多工與通知中心大改版、Siri 升級 AI 代理",
+      "link": "https://technews.tw/2026/12/31/ios-28-three-new-features/",
+      "publishedAt": "Thu, 31 Dec 2026 02:10:27 +0000",
+      "summary": "蘋果（Apple）下一代行動作業系統 iOS 28 預計 2027 年 6 月初在全球開發者大會（WWDC）發 [&#8230;]",
+      "source": "TechNews",
       "tag": "繁中"
     },
     {
       "id": 7,
-      "title": "Apache Axis已知漏洞未修補，Citrix端點管理雲端服務遭駭導致客戶資料外洩",
-      "link": "https://www.ithome.com.tw/news/181799",
-      "publishedAt": "2026-12-30 12:12:10",
-      "summary": "Citrix本週一（12月28日）公告，聖誕假期內Citrix Endpoint Management（CEM）雲端服務營運環境遭駭客利用Apache Axis漏洞入侵，部分客戶資料遭複製。業者已經移除攻擊者的存取管道、在新伺服器上重建CEM雲端環境、輪替金鑰，並通知受影響的客戶。",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "fix(config): resolve role model policy aliases for mixed-case source …",
+      "link": "https://github.com/openclaw/openclaw/commit/03eaeee0701f56494dbd471bac4c1df96134b3c1",
+      "publishedAt": "2026-12-31T02:06:54Z",
+      "summary": "fix(config): resolve role model policy aliases for mixed-case source agents (#231752) Sandboxed gateway-auth Vitest shard passed (exit 0); static review confirmed normalized agent lookup, mixed-case allow/deny alias resolution, and unknown-alias rejection. Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(config): resolve role 模型 policy aliases for mixed-case source …",
+      "summaryZh": "重點：修正(config): resolve role 模型 policy aliases for mixed-case source agents (#231752) Sandboxed Gateway-auth Vitest shard pa..."
     },
     {
       "id": 8,
-      "title": "SOCRadar統計2026年末全球銀行資安事件，近半數遭第三方供應商波及，5家供應商就牽涉74起",
-      "link": "https://www.ithome.com.tw/news/181802",
-      "publishedAt": "2026-12-30 12:12:04",
-      "summary": "資安廠商SOCRadar於12月29日公布報告，統計2026年10月30日至12月28日期間，全球銀行及信用合作社發生的232起資安事件，涉及52個國家，並指出其中115起事件與第三方供應商有關，接近總數的一半，光是五家供應商就牽涉其中74起事件，約占供應商相關事件的64%。這代表單一供應商遭到入侵或發生資料外洩，可能同時波及多家使用其服務的金融機構，讓供應鏈成為銀行資安防護的重要風險來源。",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "fix: keep memory notes that start with a CR or CRLF line break exactl…",
+      "link": "https://github.com/openclaw/openclaw/commit/37f04b03850a19d10be56ac3aa0f4308101b4307",
+      "publishedAt": "2026-12-31T02:06:25Z",
+      "summary": "fix: keep memory notes that start with a CR or CRLF line break exactly as written (#200759) Sandboxed targeted Vitest shard passed (exit 0), covering CR and CRLF preservation on both host and sandbox bridge paths alongside existing regression cases. Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正: keep 記憶 notes that start with a CR or CRLF line break exactl…",
+      "summaryZh": "重點：修正: keep 記憶 notes that start with a CR or CRLF line break exactly as written (#200759) Sandboxed targeted Vitest shard p..."
     },
     {
       "id": 9,
-      "title": "數發部開放MyData個資影響查詢服務，民眾可上網確認是否受影響",
-      "link": "https://www.ithome.com.tw/news/181792",
-      "publishedAt": "2026-12-30 11:12:43",
-      "summary": "數發部昨日（12月29日）揭露MyData系統服務量異常升高，研判有疑似個資外洩情形。數發部今天再度發布新聞稿，宣布自12月30日上午10時起開放MyData個人資料查詢服務，並公布該服務的網址https://check.moda.gov.tw，讓民眾確認自身資料是否受到此次個資外洩事件影響。",
-      "source": "iThome",
-      "tag": "繁中"
+      "title": "fix: keep the latest session model when an earlier run finishes (#233…",
+      "link": "https://github.com/openclaw/openclaw/commit/7e1bdca70ea520f413bb0e7958d30e9aa14cd182",
+      "publishedAt": "2026-12-31T02:06:06Z",
+      "summary": "fix: keep the latest session model when an earlier run finishes (#233375) When an agent switched a chat's model, the way back to the previous model outlived a newer choice made through `session_status`. If the first run on the earlier model had used a tool and then failed, it undid that choice and blamed the new model in a note; a late success could change where the next failed switch went back to. A newer model or account choice now clears the earlier way back, and a new switch ignores runs that started before it. Automatic model changes and `/model @account` alone keep it as before. Co-authored-by: obviyus",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正: keep the latest session 模型 when an earlier run finishes (#233…",
+      "summaryZh": "重點：修正: keep the latest session 模型 when an earlier run finishes (#233375) When an agent switched a chat's 模型, the way back t..."
     },
     {
       "id": 10,
-      "title": "CISA新增4個已遭利用漏洞至KEV，涵蓋GLPI、Carel及Nu Html Checker",
-      "link": "https://www.ithome.com.tw/news/181795",
-      "publishedAt": "2026-12-30 11:12:41",
-      "summary": "美國網路安全與基礎設施安全局（CISA）於12月29日將4個漏洞新增至已知遭利用漏洞（KEV）目錄，分別影響IT服務管理平臺GLPI及其外掛GenericObject、工業與商用空調冷凍設備管理系統Carel boss Supervisors，以及網頁文件驗證工具Nu Html Checker。CISA指出，這些漏洞已有遭利用的證據，要求美國聯邦文職行政機關於2027年1月1日完成修補或採取緩解措施。",
-      "source": "iThome",
+      "title": "川普攻打古巴牽動 2028 為盧比歐問鼎白宮添籌碼",
+      "link": "https://technews.tw/2026/12/31/trumps-cuba-strikes-raise-stakes-for-rubio-in-2028/",
+      "publishedAt": "Thu, 31 Dec 2026 02:00:18 +0000",
+      "summary": "美軍空襲古巴，為 2028 年美國總統大選投下變數。外媒披露，部分共和黨金主正積極勸進國務卿盧比歐（Marco [&#8230;]",
+      "source": "TechNews",
       "tag": "繁中"
     }
   ]
