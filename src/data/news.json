@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2027-01-01T16:25:45.238Z",
+  "generatedAt": "2027-01-01T22:33:58.144Z",
   "items": [
     {
       "id": 1,
-      "title": "fix: explain restricted skill listings without failing background rev…",
-      "link": "https://github.com/openclaw/openclaw/commit/695ab5cf4eaab7cac695bba1f0c8f393092bbb77",
-      "publishedAt": "2027-01-01T16:23:31Z",
-      "summary": "fix: explain restricted skill listings without failing background reviews (#236194) Related: #200907 ## What Problem This Solves A background Skill Workshop review can see the foreground instructions for `skills.list()` even when the review may only use `skill_workshop`. Asking for the list then produces an `invalid_input` failure in the Gateway log. The review gets no useful direction when the skill tools were never loaded. ## What Changed Code Mode checks the background execution allowlist before looking up the skill catalog binding. When that policy excludes `skills_search`, `skills.list()` returns `gated: true` and guidance about which tools are available. It does not enumerate skills or change permissions. When listing is allowed, a missing binding or invalid offset still produces an error. A denied listing returns guidance before either check. This covers the list operation only. #229621 handles search and read and explicitly leaves list unchanged. ## User Impact An expected restriction no longer looks like a broken review. The foreground tool definitions and the review's access stay the same. ## Before and after I built both revisions on Linux x86-64 with Node 24.19.0 and ran each in a fresh, network-isolated container. I started the Gateway on loopback and sent ten successful foreground turns through the agent CLI in one session. After the normal idle interval, Skill Workshop started its background review. A scripted local Responses endpoint requested one Code Mode cell, `return await skills.list();`, during the review and inspected the returned tool output. | Observation | Base `f4106c59ff` | Patch `546f202667` | | --- | --- | --- | | Background tool output | `invalid_input`, skill search unavailable | Gated result with guidance to use `skill_workshop` | | `skillsList` bridge failure diagnostics | 1 | 0 | | Synthetic skill content marker returned | No | No | The two regression cases failed on the original implementation and passed with the patch. All 66 focused tests passed on Linux. On Windows, the prepared skill directory identity test failed on both the clean base and the patch. I did not reproduce the other error categories in #200907. Co-authored-by: luoyanglang Co-authored-by: VACInc",
+      "title": "perf(ios): load skills and settings once when a new chat is sent (#23…",
+      "link": "https://github.com/openclaw/openclaw/commit/56e353c8ee88b1319019dba0eef6d024f1ac62a6",
+      "publishedAt": "2027-01-01T22:33:22Z",
+      "summary": "perf(ios): load skills and settings once when a new chat is sent (#238643) Sending the first message loaded skills, settings and tools before the Gateway knew the chat, so the tools request failed, and then loaded them all again when the chat got its ID. Keep the loaded ones until the ID arrives. Co-authored-by: obviyus",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: explain restricted skill listings without failing background rev…",
-      "summaryZh": "重點：修正: explain restricted skill listings without failing background reviews (#236194) Related: #200907 ## What Problem This..."
+      "titleZh": "OpenClaw 程式碼更新：perf(ios): load skills and settings once when a new chat is sent (#23…",
+      "summaryZh": "重點：perf(ios): load skills and settings once when a new chat is sent (#238643) Sending the first message loaded skills, sett..."
     },
     {
       "id": 2,
-      "title": "refactor(gateway): share transcript search page merging (#238548)",
-      "link": "https://github.com/openclaw/openclaw/commit/7a7588d1b46fd7b69504f4138c787fc14e8d26ac",
-      "publishedAt": "2027-01-01T16:21:49Z",
-      "summary": "refactor(gateway): share transcript search page merging (#238548) * refactor(gateway): share transcript search page merging * test(scripts): drop the removed sessions-read suppression from the lint inventory --------- Co-authored-by: VACInc",
+      "title": "improve(android): quote the exact lines of a code block in a draft (#…",
+      "link": "https://github.com/openclaw/openclaw/commit/fab73e3b27ea3aa07ad5d1293722b0ba8cbe4cb5",
+      "publishedAt": "2027-01-01T22:33:07Z",
+      "summary": "improve(android): quote the exact lines of a code block in a draft (#237740) * improve(android): quote the exact lines of a code block in a draft * fix(android): keep code left to right in Arabic, Hebrew and Persian * fix(android): keep colors in JSON code * fix(android): keep an open code reader complete and copy whole files again",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：refactor(Gateway): share transcript search page merging (#238548)",
-      "summaryZh": "重點：refactor(Gateway): share transcript search page merging (#238548) * refactor(Gateway): share transcript search page merg..."
+      "titleZh": "OpenClaw 程式碼更新：improve(android): quote the exact lines of a code block in a draft (#…",
+      "summaryZh": "重點：improve(android): quote the exact lines of a code block in a draft (#237740) * improve(android): quote the exact lines o..."
     },
     {
       "id": 3,
-      "title": "fix: keep the requester screenshot in Gemini CLI forks (#238557)",
-      "link": "https://github.com/openclaw/openclaw/commit/d25946b578970a810fba2bcb80405dd55b0f5411",
-      "publishedAt": "2027-01-01T16:19:52Z",
-      "summary": "fix: keep the requester screenshot in Gemini CLI forks (#238557) Give the spawning request first claim on the existing image budget while preserving screenshot numbers and captions. Co-authored-by: daniel-lxs",
+      "title": "improve(android): mention a participant without changing the message …",
+      "link": "https://github.com/openclaw/openclaw/commit/1d440751c64c1c581dd92fd2b10387cd282f192b",
+      "publishedAt": "2027-01-01T22:32:07Z",
+      "summary": "improve(android): mention a participant without changing the message recipient (#237720) * improve(android): mention a participant without changing the message recipient",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正: keep the requester screenshot in Gemini CLI forks (#238557)",
-      "summaryZh": "重點：修正: keep the requester screenshot in Gemini CLI forks (#238557) Give the spawning request first claim on the existing im..."
+      "titleZh": "OpenClaw 程式碼更新：improve(android): mention a participant without changing the message …",
+      "summaryZh": "重點：improve(android): mention a participant without changing the message recipient (#237720) * improve(android): mention a p..."
     },
     {
       "id": 4,
-      "title": "fix(auto-reply): resolve template placeholders only from own properti…",
-      "link": "https://github.com/openclaw/openclaw/commit/658517340a49687e8932fd4552c631ac8be3bc39",
-      "publishedAt": "2027-01-01T16:17:42Z",
-      "summary": "fix(auto-reply): resolve template placeholders only from own properties (#237534) Fixes #237533 ## What Problem This Solves A CLI argument configured as `{{toString}}` receives JavaScript function text when the message has no such field. The same happens for `constructor`, `valueOf` and `hasOwnProperty`. A missing field should expand to an empty string. The inherited `__proto__` already renders empty because the formatter omits objects. ## Fix Check `Object.hasOwn` before reading a placeholder in `applyTemplate`. Explicit values such as an own `toString` string still render. The existing avatar exclusion runs first. Both link and media CLI callers build plain contexts with object spread. ## Evidence BASE with the new inbound tests had 4 failures and 27 passes. HEAD passed 574 tests in 46 files across the inbound, link and media suites. The runner skipped 5 Windows-only cases in one additional file. Formatting, lint, type-aware lint, scoped TypeScript and whitespace checks passed. On Node v26.15.1, call `applyTemplate` with the placeholders below and a plain message context. Then run `applyLinkUnderstanding` with `Body` set to `hello` and `CommandBody` set to `https://example.com/`. Configure one CLI model using the current Node executable and these arguments. ```json [\"-e\", \"process.stdout.write(JSON.stringify(process.argv.slice(1)))\", \"{{toString}}\", \"{{constructor}}\", \"{{Body}}\"] ``` The production link handler fetched the page and spawned Node. The child reported its actual arguments through stdout, captured in `LinkUnderstanding`. Both runs on each revision produced byte-identical JSON without mocks. ### BASE ```json { \"node\": \"v26.15.1\", \"direct\": { \"toString\": \"function toString() { [native code] }\", \"constructor\": \"function Object() { [native code] }\", \"valueOf\": \"function valueOf() { [native code] }\", \"hasOwnProperty\": \"function hasOwnProperty() { [native code] }\", \"__proto__\": \"\", \"ConversationAvatar\": \"\", \"Body\": \"hello\", \"From\": \"sender\", \"SenderName\": \"Ada\", \"UnknownKey\": \"\" }, \"ownToString\": \"own\", \"childArgv\": [ \"function toString() { [native code] }\", \"function Object() { [native code] }\", \"hello\" ] } ``` ### HEAD ```json { \"node\": \"v26.15.1\", \"direct\": { \"toString\": \"\", \"constructor\": \"\", \"valueOf\": \"\", \"hasOwnProperty\": \"\", \"__proto__\": \"\", \"ConversationAvatar\": \"\", \"Body\": \"hello\", \"From\": \"sender\", \"SenderName\": \"Ada\", \"UnknownKey\": \"\" }, \"ownToString\": \"own\", \"childArgv\": [ \"\", \"\", \"hello\" ] } ``` Co-authored-by: Leon-SK668 Co-authored-by: VACInc",
+      "title": "improve(android): insert a skill prompt into a draft before sending (…",
+      "link": "https://github.com/openclaw/openclaw/commit/12b614a8f8c1a6eb6f12753991abdcb9738c2f98",
+      "publishedAt": "2027-01-01T22:29:27Z",
+      "summary": "improve(android): insert a skill prompt into a draft before sending (#237719) * improve(android): insert a skill prompt into a draft before sending",
       "source": "OpenClaw Commits",
       "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：修正(auto-reply): resolve template placeholders only from own properti…",
-      "summaryZh": "重點：修正(auto-reply): resolve template placeholders only from own properties (#237534) 修正 #237533 ## What Problem This Solves ..."
+      "titleZh": "OpenClaw 程式碼更新：improve(android): insert a skill prompt into a draft before sending (…",
+      "summaryZh": "重點：improve(android): insert a skill prompt into a draft before sending (#237719) * improve(android): insert a skill prompt ..."
     },
     {
       "id": 5,
