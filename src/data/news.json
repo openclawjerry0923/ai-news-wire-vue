@@ -1,8 +1,61 @@
 {
-  "generatedAt": "2027-01-01T07:54:24.264Z",
+  "generatedAt": "2027-01-01T16:25:45.238Z",
   "items": [
     {
       "id": 1,
+      "title": "fix: explain restricted skill listings without failing background rev…",
+      "link": "https://github.com/openclaw/openclaw/commit/695ab5cf4eaab7cac695bba1f0c8f393092bbb77",
+      "publishedAt": "2027-01-01T16:23:31Z",
+      "summary": "fix: explain restricted skill listings without failing background reviews (#236194) Related: #200907 ## What Problem This Solves A background Skill Workshop review can see the foreground instructions for `skills.list()` even when the review may only use `skill_workshop`. Asking for the list then produces an `invalid_input` failure in the Gateway log. The review gets no useful direction when the skill tools were never loaded. ## What Changed Code Mode checks the background execution allowlist before looking up the skill catalog binding. When that policy excludes `skills_search`, `skills.list()` returns `gated: true` and guidance about which tools are available. It does not enumerate skills or change permissions. When listing is allowed, a missing binding or invalid offset still produces an error. A denied listing returns guidance before either check. This covers the list operation only. #229621 handles search and read and explicitly leaves list unchanged. ## User Impact An expected restriction no longer looks like a broken review. The foreground tool definitions and the review's access stay the same. ## Before and after I built both revisions on Linux x86-64 with Node 24.19.0 and ran each in a fresh, network-isolated container. I started the Gateway on loopback and sent ten successful foreground turns through the agent CLI in one session. After the normal idle interval, Skill Workshop started its background review. A scripted local Responses endpoint requested one Code Mode cell, `return await skills.list();`, during the review and inspected the returned tool output. | Observation | Base `f4106c59ff` | Patch `546f202667` | | --- | --- | --- | | Background tool output | `invalid_input`, skill search unavailable | Gated result with guidance to use `skill_workshop` | | `skillsList` bridge failure diagnostics | 1 | 0 | | Synthetic skill content marker returned | No | No | The two regression cases failed on the original implementation and passed with the patch. All 66 focused tests passed on Linux. On Windows, the prepared skill directory identity test failed on both the clean base and the patch. I did not reproduce the other error categories in #200907. Co-authored-by: luoyanglang Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正: explain restricted skill listings without failing background rev…",
+      "summaryZh": "重點：修正: explain restricted skill listings without failing background reviews (#236194) Related: #200907 ## What Problem This..."
+    },
+    {
+      "id": 2,
+      "title": "refactor(gateway): share transcript search page merging (#238548)",
+      "link": "https://github.com/openclaw/openclaw/commit/7a7588d1b46fd7b69504f4138c787fc14e8d26ac",
+      "publishedAt": "2027-01-01T16:21:49Z",
+      "summary": "refactor(gateway): share transcript search page merging (#238548) * refactor(gateway): share transcript search page merging * test(scripts): drop the removed sessions-read suppression from the lint inventory --------- Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：refactor(Gateway): share transcript search page merging (#238548)",
+      "summaryZh": "重點：refactor(Gateway): share transcript search page merging (#238548) * refactor(Gateway): share transcript search page merg..."
+    },
+    {
+      "id": 3,
+      "title": "fix: keep the requester screenshot in Gemini CLI forks (#238557)",
+      "link": "https://github.com/openclaw/openclaw/commit/d25946b578970a810fba2bcb80405dd55b0f5411",
+      "publishedAt": "2027-01-01T16:19:52Z",
+      "summary": "fix: keep the requester screenshot in Gemini CLI forks (#238557) Give the spawning request first claim on the existing image budget while preserving screenshot numbers and captions. Co-authored-by: daniel-lxs",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正: keep the requester screenshot in Gemini CLI forks (#238557)",
+      "summaryZh": "重點：修正: keep the requester screenshot in Gemini CLI forks (#238557) Give the spawning request first claim on the existing im..."
+    },
+    {
+      "id": 4,
+      "title": "fix(auto-reply): resolve template placeholders only from own properti…",
+      "link": "https://github.com/openclaw/openclaw/commit/658517340a49687e8932fd4552c631ac8be3bc39",
+      "publishedAt": "2027-01-01T16:17:42Z",
+      "summary": "fix(auto-reply): resolve template placeholders only from own properties (#237534) Fixes #237533 ## What Problem This Solves A CLI argument configured as `{{toString}}` receives JavaScript function text when the message has no such field. The same happens for `constructor`, `valueOf` and `hasOwnProperty`. A missing field should expand to an empty string. The inherited `__proto__` already renders empty because the formatter omits objects. ## Fix Check `Object.hasOwn` before reading a placeholder in `applyTemplate`. Explicit values such as an own `toString` string still render. The existing avatar exclusion runs first. Both link and media CLI callers build plain contexts with object spread. ## Evidence BASE with the new inbound tests had 4 failures and 27 passes. HEAD passed 574 tests in 46 files across the inbound, link and media suites. The runner skipped 5 Windows-only cases in one additional file. Formatting, lint, type-aware lint, scoped TypeScript and whitespace checks passed. On Node v26.15.1, call `applyTemplate` with the placeholders below and a plain message context. Then run `applyLinkUnderstanding` with `Body` set to `hello` and `CommandBody` set to `https://example.com/`. Configure one CLI model using the current Node executable and these arguments. ```json [\"-e\", \"process.stdout.write(JSON.stringify(process.argv.slice(1)))\", \"{{toString}}\", \"{{constructor}}\", \"{{Body}}\"] ``` The production link handler fetched the page and spawned Node. The child reported its actual arguments through stdout, captured in `LinkUnderstanding`. Both runs on each revision produced byte-identical JSON without mocks. ### BASE ```json { \"node\": \"v26.15.1\", \"direct\": { \"toString\": \"function toString() { [native code] }\", \"constructor\": \"function Object() { [native code] }\", \"valueOf\": \"function valueOf() { [native code] }\", \"hasOwnProperty\": \"function hasOwnProperty() { [native code] }\", \"__proto__\": \"\", \"ConversationAvatar\": \"\", \"Body\": \"hello\", \"From\": \"sender\", \"SenderName\": \"Ada\", \"UnknownKey\": \"\" }, \"ownToString\": \"own\", \"childArgv\": [ \"function toString() { [native code] }\", \"function Object() { [native code] }\", \"hello\" ] } ``` ### HEAD ```json { \"node\": \"v26.15.1\", \"direct\": { \"toString\": \"\", \"constructor\": \"\", \"valueOf\": \"\", \"hasOwnProperty\": \"\", \"__proto__\": \"\", \"ConversationAvatar\": \"\", \"Body\": \"hello\", \"From\": \"sender\", \"SenderName\": \"Ada\", \"UnknownKey\": \"\" }, \"ownToString\": \"own\", \"childArgv\": [ \"\", \"\", \"hello\" ] } ``` Co-authored-by: Leon-SK668 Co-authored-by: VACInc",
+      "source": "OpenClaw Commits",
+      "tag": "OpenClaw",
+      "titleZh": "OpenClaw 程式碼更新：修正(auto-reply): resolve template placeholders only from own properti…",
+      "summaryZh": "重點：修正(auto-reply): resolve template placeholders only from own properties (#237534) 修正 #237533 ## What Problem This Solves ..."
+    },
+    {
+      "id": 5,
+      "title": "解讀月球 1 億年宇宙檔案，最新模型精準預測超新星「鐵-60」分布",
+      "link": "https://technews.tw/2027/01/02/lunar-soil-preserves-supernova-records-80-million-years/",
+      "publishedAt": "Fri, 01 Jan 2027 16:00:59 +0000",
+      "summary": "夏威夷大學馬諾阿分校（University of Hawaiʻi at Mānoa）研究員 Emily Cos [&#8230;]",
+      "source": "TechNews",
+      "tag": "繁中"
+    },
+    {
+      "id": 6,
       "title": "ChatGPT桌面版被爆違反隱私設定，擅自上傳本機程式碼",
       "link": "https://www.ithome.com.tw/news/181859",
       "publishedAt": "2027-01-01 12:01:07",
@@ -11,7 +64,7 @@
       "tag": "繁中"
     },
     {
-      "id": 2,
+      "id": 7,
       "title": "SpaceX發布Grok 5，於SpaceX及Tesla實際工程任務評測中超越其他AI模型",
       "link": "https://www.ithome.com.tw/news/181858",
       "publishedAt": "2027-01-01 11:01:19",
@@ -20,82 +73,29 @@
       "tag": "繁中"
     },
     {
-      "id": 3,
-      "title": "fix: keep Doctor's Gateway status commands on the selected profile (#…",
-      "link": "https://github.com/openclaw/openclaw/commit/5f617856199137a66fe5716705afe30ea175bf66",
-      "publishedAt": "2027-01-01T07:51:46Z",
-      "summary": "fix: keep Doctor's Gateway status commands on the selected profile (#236892) With a named profile, Doctor told people to run a plain `openclaw gateway status`, which checks the default profile instead of the one with the problem. Doctor's Gateway hints now name the selected profile. For a remote Gateway they point to `openclaw gateway call status`, which asks the configured Gateway. Only displayed text changes. Co-authored-by: obviyus",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 文件更新：修正: keep 文件tor's Gateway status commands on the selected profile (#…",
-      "summaryZh": "重點：修正: keep 文件tor's Gateway status commands on the selected profile (#236892) With a named profile, 文件tor told people to ru..."
-    },
-    {
-      "id": 4,
-      "title": "openclaw 2026.12.26",
-      "link": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26",
-      "publishedAt": "2027-01-01T07:51:36Z",
-      "summary": "OpenClaw v2026.12.26 106 commits · 98 pull requests · 73 contributors Changes included in this release The release notes and changelog contain the same content, presented in two formats: Release notes — formatted for people. Changelog — plain Markdown for AI agents and tools. Complete contribution record Upcoming deprecations Plugin authors: the dates below are compatibility deadlines, not a list of removals in this patch. Migrate affected integrations before upgrading to a release that removes these APIs. acp-session-sync-read (2026-12-31): Await readAcpSessionEntryAsync. Migration guide. agent-end-sync-side-effects (2026-12-31): Await runAgentEndSideEffectsAsync before releasing the turn lease. Migration guide. agent-harness-sync-tool-construction (2026-12-31): Await hostCapabilities.createToolSurfaceAsync, createOpenClawCodingToolsAsync, or createAgentHarnessToolSurfaceRuntimeAsync with the existing arguments. Migration guide. approval-event-sync-publication (2026-12-31): Await approvalEvents.publishRequestedAsync. Migration guide. approval-routing-sync-preparation (2026-12-31): Use the Async-suffixed approval factories and resolvers, then await their returned eligibility and routing callbacks. Migration guide. auth-profile-sync-operations (2026-12-31): Await the Async-suffixed auth-store, snapshot-publication, AuthStorage, profile-upsert, provider-availability, profile-metadata, model-auth, model-header, provider-selection, and TTS methods. Migration guide. channel-inbound-sync-envelope-timestamps (2026-12-31): Await readSessionUpdatedAtAsync, createChannelInboundEnvelopeBuilderAsync, or resolveInboundSessionEnvelopeContextAsync at each message's formatting boundary. Migration guide. channel-pairing-sync-allowlist (2026-12-31): Await readChannelAllowFromStore from channel-pairing. Migration guide. channel-policy-sync-preparation (2026-12-31): Await resolveCommandAuthorizationAsync, resolveStoredModelOverrideAsync, resolveCommandArgMenuAsync, inspectConversationBindingAsync, and loadExecApprovalsReadOnlyAsync. Migration guide. codex-transcript-sync-validation (2026-12-31): Await readCodexSessionContextProjection for retained worker projection and final validation. Migration guide. conversation-binding-sync-mutations (2026-12-31): Await getSessionBindingService().bind, unbind, inspectByConversationAsync, resolveByConversationAsync, touchAsync, resolveRuntimeConversationBindingRouteAsync, and the Async-suffixed thread-binding lifecycle setters. Migration guide. conversation-binding-sync-persistence (2026-12-31): Use createAccountScopedConversationBindingManagerV2, iMessage createIMessageConversationBindingManagerV2, registerSessionBindingAdapterV2, and awaited service list/resolve/touch methods. Migration guide. cron-store-sync-path (2026-12-31): Await resolveCronStorePathAsync(storePath) from openclaw/plugin-sdk/cron-store-runtime. Migration guide. debug-proxy-sync-capture (2026-12-31): Acquire acquireDebugProxyCaptureStoreAsync, await store operations, and await lease.release in finally. Migration guide. extension-session-sync-persistence (2026-12-31): Await ExtensionAPI.appendEntryAsync, setSessionNameAsync, and setLabelAsync, and AgentSession.setSessionNameAsync. Migration guide. github-publication-native-callbacks (2026-12-31): Use requestForSessionV2 and requestForClaimV2 with the host-provided GitHubPublicationRequesterV2, and requestPersonalForSessionV2 and confirmPersonalV2 with PersonalGitHubSessionActionV2. Migration guide. Thanks @RomneyDa. memory-manager-sync-status (2026-12-31): Implement and await MemorySearchManager.statusAsync. Migration guide. memory-session-sync-inventory (2026-12-31): Await loadArchivedSessionsAsync and resolveMemorySessionTargetsAsync from memory-core-host-engine-sessions. Migration guide. Thanks @RomneyDa. memory-session-sync-metadata (2026-12-31): Await loadMemorySessionMetadataAsync and loadMemorySessionMetadataBatchAsync from memory-core-host-engine-sessions. Migration guide. Thanks @RomneyDa. model-account-connect-sync-persistence (2026-12-31): Await modelAccountConnectService.listLinksAsync, linkAsync, unlinkAsync, listAsync, selectAsync, statusAsync, and cancelAsync with the existing arguments. Migration guide. native-session-binding-sync-persistence (2026-12-31): Use createNativeSessionBindingLifecycleV2 and resolvePreparedNativeSessionBinding with the worker-backed binding store, and release the prepared capture after terminal cleanup. Migration guide. native-session-deletion-unbound-callbacks (2026-12-31): Use createNativeSessionBindingLifecycleV2.withDeletion for reversible bindings or createNativeSessionCommitFinalizer for post-commit cleanup. Migration guide. native-session-generation-sync-authority (2026-12-31): Await retainNativeSessionGenerationAuthority, resolvePreparedNativeSessionBinding, and reclaimNativeSessionGenerationWithAuthority. Migration guide. node-workspace-sync-acquisition (2026-12-31): Await context.acquireManagedWorkspaceAsync(request) and release the returned lease in finally. Migration guide. pending-input-sync-completion (2026-12-31): Await SessionPendingInputReceipt.completeAsync or UserTurnTranscriptRecorder.completeProcessingAsync before publishing completion. Migration guide. plugin-state-sync-keyed-store (2026-12-31): Use api.runtime.state.openKeyedStoreV2 or createPluginStateKeyedStoreV2, await data-only operations, and replace update/deleteIf closures with observe/compareAndApply. Migration guide. provider-model-capabilities-sync-read (2026-12-31): Await loadOpenRouterModelCapabilities(modelId), then read getLoadedOpenRouterModelCapabilities(modelId). Migration guide. provider-replay-sync-persistence (2026-12-31): Use ProviderPlugin.sanitizeReplayHistoryAsync with ProviderSanitizeReplayHistoryContextV2 and await ProviderReplaySessionStateV2.appendCustomEntryAsync; use sanitizeGoogleGeminiReplayHistoryAsync for the shared Gemini implementation. Migration guide. reply-run-start-unprepared-transcript (2026-12-31): Use onPreparedAgentRunStart with a required transcriptStart field, forwarding the complete notification and synchronous return value. Migration guide. reply-tool-authority-sync-preparation (2026-12-31): Await the Async reply-operation, fingerprint, and V2 queue companions. Migration guide. runtime-config-sync-load (2026-12-31): Use readRuntimeConfig for the already prepared runtime snapshot. Migration guide. session-catalog-sync-preparation (2026-12-31): Await readSessionTranscriptCatalogTitleAsync, prepareSessionCatalogSourceActorProjector, and prepareSessionCatalogGitHubLinker from session-transcript-runtime. Migration guide. session-manager-sync-context-read (2026-12-31): Await SessionManager.readSessionContextAsync for full-fidelity context consumption. Migration guide. session-manager-sync-persistence (2026-12-31): Await the matching Async-suffixed SessionManager method, including the returned rewrite commit. Migration guide. session-observer-progress-sync-reads (2026-12-31): Await sessionObserver.handleEventAsync, getCompanionSnapshotAsync, and disposeAsync. Migration guide. session-reset-freshness-sync-read (2026-12-31): Await runtime.channel.session.resolveEntryResetFreshnessAsync. Migration guide. session-store-opaque-mutations (2026-12-31): Use prepareSessionEntryPatch for host preparation followed by an exact-snapshot conditional commit, applySessionEntryPatch for data-only patches, and updateLastRouteWithAuthority for guarded route updates. Migration guide. Thanks @RomneyDa. session-store-sync-listing (2026-12-31): Await listSessionEntriesAsync with an explicit agentId for read-only metadata; use getSessionEntryAsync for complete entries. Migration guide. session-store-sync-readers (2026-12-31): Await getSessionEntryAsync, getConversationSessionAsync, readAmbientTranscriptWatermarkAsync, and loadTranscriptEvents. Migration guide. session-transcript-sync-statistics (2026-12-31): Await readTranscriptStatsAsync from session-store-runtime, or readTranscriptStatsBatchReadOnlyAsync and statSessionEntry from memory-core-host-engine-sessions. Migration guide. Thanks @RomneyDa. session-transcript-sync-view (2026-12-31): Await loadCombinedSessionStoreForGatewayAsync from openclaw/plugin-sdk/session-transcript-hit. Migration guide. session-upstream-links-sync-persistence (2026-12-31): Await upsertSessionUpstreamLinkAsync and deleteSessionUpstreamLinkAsync from session-catalog. Migration guide. skill-command-discovery-sync (2026-12-31): Await prepareSkillCommandsForAgents or prepareSkillCommandsForWorkspace. Migration guide. sqlite-runtime-native-access (2026-12-31): Use openOpenClawAgentSqliteWorkerStoreV2 with required live authority and serializable domain commands. Migration guide. transcript-lock-sync-message-preparation (2026-12-31): Use withSessionTranscriptWrite (or withCodexSessionTranscriptMirrorWrite) with preparation.prepareMessage and preparation.source. Migration guide. transcript-session-key-sync-resolution (2026-12-31): Await resolveTranscriptSessionKeyBySessionIdAsync from session-store-runtime. Migration guide. transcript-strict-sync-message-preparation (2026-12-31): Use preparation.prepareMessage and preparation.source with appendSessionTranscriptMessageByIdentityStrict or appendSessionTranscriptMessageByIdentity. Migration guide. tts-preferences-sync-resolution (2026-12-31): Await resolveTtsPrefsPathAsync(config) for the machine-owned path. Migration guide. watched-sessions-sync-harness-context (2026-12-31): Await prepareWatchedSessionsHarnessContext with an assertCurrent callback bound to the current host capability. Migration guide. Thanks @RomneyDa. web-search-sync-provider-list (2026-12-31): Await runtime.webSearch.listProvidersAsync(params). Migration guide. workspace-mutation-guard-callback (2026-12-31): Await database preparation before ensureAgentWorkspace and use SQL-free guard.assertHost for live authority. Migration guide. agent-list-runtime-projection (2027-01-02): Use cfg.agents.entries, or listAgentIds / resolveAgentConfig from openclaw/plugin-sdk/agent-runtime. Migration guide. Thanks @8000cabbage @a9ia @alexph-dev @Alix-007 @Alyx-Learbott @AmelioMansour @amittell @anmol0b @Anurag-5ingh @anyech @brandon-julio-t @BrianPotter @brucexo @ceshihao @daniel-lxs @eleqtrizit @Glob111 @grootbro @hannesrudolph @he-yufeng @huwei-xydt @iamyusufgoktas @igs-rogenlo @indra622 @ivankuznetsov @IvanWng97 @Jackten @jaimeehenry @jaxonparrott @joncursi @KimGLee @kitiyeung @kybrcore @Leon-SK668 @lonexreb @masatohoshino @mbrengman @mlaihk @mushuiyu886 @namhnguyen @nicolasbiondic @nxmxbbd @obviyus @Oldrich333 @ooiuuii @Patrick-Erichsen @potterdigital @rabid67-hash @reddraggone9 @RomneyDa @saariuslystoned @samiralibabic @Satoshi-Kusumoto @sercada @Shizoqua @Solvely-Colin @sshnox @stealthybear @steipete @thatsrue @VACInc @vernmic @victor-gurbani @vincentkoc @vinny4820 @VIOLETee0 @vyctorbrzezowski @Wang-Zephyr @wangmiao0668000666 @wenwen-666 @wr-web @wyf027 @zhangkom Release verification npm package: https://www.npmjs.com/package/openclaw/v/2026.12.26 registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.12.26.tgz integrity: sha512-acO8vjAYGZmsyO2j4Y2nPfFZXH28qqJBVCTF6EsHTfBvVXasnVIpUAYxis35Ox9/DqdUxxCUbP/OwjrcwUZrqA== release SHA: 2272609b4932dfc1bf4c15f21f461d0b8bd059e0 full release CI report: https://github.com/openclaw/releases/blob/main/evidence/2026.12.26/release-evidence.md release publish: https://github.com/openclaw/openclaw/actions/runs/53090177144 npm preflight: https://github.com/openclaw/openclaw/actions/runs/53043776347 full release validation: https://github.com/openclaw/openclaw/actions/runs/53085278618 plugin npm publish: https://github.com/openclaw/openclaw/actions/runs/53091092548 ClawHub registry update: independent publication; see the release publish run summary for its status. OpenClaw npm publish: https://github.com/openclaw/openclaw/actions/runs/53093351872 npm Telegram beta E2E: not supplied Android APK: skipped — Android releases are independent of Gateway releases.",
-      "source": "OpenClaw Releases",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 版本更新：2026.12.26",
-      "summaryZh": "重點：OpenClaw v2026.12.26 106 提交 · 98 pull requests · 73 contributors Changes included in this 版本發布 The 版本發布 notes and change..."
-    },
-    {
-      "id": 5,
-      "title": "refactor(slack): share reload setup across interaction lifecycle test…",
-      "link": "https://github.com/openclaw/openclaw/commit/b700c83c0c8e6ccfb99f986343aaa8ef8e69278c",
-      "publishedAt": "2027-01-01T07:49:53Z",
-      "summary": "refactor(slack): share reload setup across interaction lifecycle tests (#238261) Co-authored-by: hannesrudolph",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：refactor(slack): share reload setup across interaction lifecycle test…",
-      "summaryZh": "重點：refactor(slack): share reload setup across interaction lifecycle tests (#238261) Co-authored-by: hannesrudolph..."
-    },
-    {
-      "id": 6,
-      "title": "通用型 AI 沒學過開車，Gemini 仍駕駛特斯拉跑完停車場路線",
-      "link": "https://technews.tw/2027/01/01/ai-models-are-teaching-themselves-to-drive-real-cars/",
-      "publishedAt": "Fri, 01 Jan 2027 07:45:45 +0000",
-      "summary": "未經駕駛專門訓練的通用人工智慧（AI）模型，已能在封閉場地操控真車。外媒 Axios 報導，任職 AI 新創公 [&#8230;]",
-      "source": "TechNews",
-      "tag": "繁中"
-    },
-    {
-      "id": 7,
-      "title": "chore(release): close out 2026.12.26 on main (#238274)",
-      "link": "https://github.com/openclaw/openclaw/commit/7ee12c1c93cbb190544e082b0b1feeed5f079dc7",
-      "publishedAt": "2027-01-01T07:44:54Z",
-      "summary": "chore(release): close out 2026.12.26 on main (#238274) * chore(release): close out 2026.12.26 on main Co-authored-by: RomneyDa * chore(release): refresh the shipped Plugin SDK baseline for v2026.12.26 Continue the removal guard from bf2ee5290c44 by generating from the signed stable tag, not main. The 167 typed subpaths and 3,983 named exports are unchanged; only the source commit and release advanced. Co-authored-by: RomneyDa --------- Co-authored-by: RomneyDa",
-      "source": "OpenClaw Commits",
-      "tag": "OpenClaw",
-      "titleZh": "OpenClaw 程式碼更新：chore(版本發布): close out 2026.12.26 on main (#238274)",
-      "summaryZh": "重點：chore(版本發布): close out 2026.12.26 on main (#238274) * chore(版本發布): close out 2026.12.26 on main Co-authored-by: RomneyDa..."
-    },
-    {
       "id": 8,
-      "title": "特斯拉無方向盤 Cybercab 交車實測：限速 80 公里、禁上高速公路且大雨低溫停駛",
-      "link": "https://ccc.technews.tw/2027/01/01/tesla-cybercab-youtuber-hands-on-test/",
-      "publishedAt": "Fri, 01 Jan 2027 07:30:35 +0000",
-      "summary": "特斯拉（Tesla）無方向盤電動車 Cybercab 開始少量交付私人車主，全球第三輛已交給頻道名稱為 MKB [&#8230;]",
+      "title": "全球主權基金縮減對美投資，轉向中國及其他亞洲市場",
+      "link": "https://finance.technews.tw/2027/01/01/global-swf-annual-report-2026/",
+      "publishedAt": "Fri, 01 Jan 2027 09:00:51 +0000",
+      "summary": "產業報告今天顯示，全球各國主權投資基金 2026 年投資美國的金額大幅下滑，轉而大舉增加對中國、其他亞洲市場及 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     },
     {
       "id": 9,
-      "title": "長毛象復活、太空旅館、載人登火星：這些喊出 2026 年達成的科技承諾全數跳票",
-      "link": "https://technews.tw/2027/01/01/space-hotels-and-wooly-mammoths-these-wild-2026-predictions-were-way-off/",
-      "publishedAt": "Fri, 01 Jan 2027 07:15:30 +0000",
-      "summary": "2026 年剛過去，《商業內幕》（Business Insider）回顧多項曾以這年為期限、最後未兌現的科技承 [&#8230;]",
+      "title": "金融時報：2027 年不致爆 AI 失業潮，估值修正方為隱憂",
+      "link": "https://finance.technews.tw/2027/01/01/ft-no-ai-unemployment-2027-valuation-correction-concern/",
+      "publishedAt": "Fri, 01 Jan 2027 08:45:48 +0000",
+      "summary": "英國《金融時報》最新的年度經濟學家訪查顯示，多數經濟學家認為全球主要經濟體 2027 年能抵禦 AI 衝擊，不 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     },
     {
       "id": 10,
-      "title": "失眠不是月光太亮，最新研究：月球引力悄悄左右入睡時間",
-      "link": "https://technews.tw/2027/01/01/lunar-gravity-controls-bedtime/",
-      "publishedAt": "Fri, 01 Jan 2027 07:00:45 +0000",
-      "summary": "每逢滿月就翻來覆去睡不著？過去科學界普遍認為是「月光」干擾生理時鐘，但華盛頓大學最新發表於《美國國家科學院院刊 [&#8230;]",
+      "title": "血液檢查可揪出 75% 阿茲海默症誤判，台灣參與跨國研究",
+      "link": "https://technews.tw/2027/01/01/a-simple-blood-test-catches-3-out-of-4-alzheimers-diagnostic-errors/",
+      "publishedAt": "Fri, 01 Jan 2027 08:30:56 +0000",
+      "summary": "美國華盛頓大學醫學院與瑞典隆德大學等機構的研究顯示，醫師僅憑臨床評估而誤判病因的案例，約 75% 可由一款阿茲 [&#8230;]",
       "source": "TechNews",
       "tag": "繁中"
     }
